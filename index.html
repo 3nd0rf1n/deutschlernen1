@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>DEUTSCH LERNEN — Німецька A1–A2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <section class="auth-page" id="authPage" aria-label="Авторизація">
+    <form class="auth-card" id="authForm" autocomplete="on">
+      <div class="auth-logo">🇩🇪</div>
+      <h1>Вхід до курсу</h1>
+      <p>Німецька мова A1–A2</p>
+      <label for="authLogin"><strong>Логін</strong></label>
+      <input class="input-field" id="authLogin" name="username" autocomplete="username" required>
+      <label for="authPassword" style="display:block;margin-top:12px;"><strong>Пароль</strong></label>
+      <div class="password-row">
+        <input class="input-field" id="authPassword" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Показати пароль">👁</button>
+      </div>
+      <div class="auth-error" id="authError">Неправильний логін або пароль</div>
+      <button class="btn btn-primary btn-block" type="submit" style="margin-top:14px;">Увійти</button>
+    </form>
+  </section>
+
+  <!-- ВЕРХНЯ ФІКСОВАНА ПАНЕЛЬ -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="icon-btn" id="burgerBtn" aria-label="Згорнути або розгорнути меню" title="Згорнути меню">☰</button>
+      <span class="header-brand-mark" aria-hidden="true">🇩🇪</span>
+      <div class="header-title" id="headerTitle" onclick="navigateTo('home')">Deutsch lernen</div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="notificationBtn" aria-label="Відкрити сповіщення" title="Сповіщення" onclick="NotificationManager.toggleCenter()">
+        🔔<span class="notification-count" id="notificationCount" hidden></span>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Змінити тему" title="Світла / Темна тема">🌓</button>
+      <button class="icon-btn" onclick="navigateTo('settings')" aria-label="Налаштування" title="Налаштування">⚙️</button>
+      <button class="icon-btn" onclick="logoutUser()" aria-label="Вийти" title="Вийти з акаунта">↪</button>
+    </div>
+  </header>
+
+  <!-- ОВЕРЛЕЙ ТА ВИЇЗНЕ БОКОВЕ МЕНЮ -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Навігація курсу">
+    <div class="drawer-header">
+      <div class="drawer-brand"><span>🇩🇪</span><span class="drawer-brand-label">Deutsch lernen</span></div>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Закрити меню">☰</button>
+    </div>
+    <nav class="drawer-list" id="drawerList" aria-label="Розділи застосунку"></nav>
+    <button class="drawer-profile" onclick="navigateTo('profile')" aria-label="Відкрити профіль">
+      <span class="user-avatar" id="drawerAvatar"></span>
+      <span class="drawer-profile-copy"><strong id="drawerProfileName">Мій профіль</strong><br><span id="drawerProfileLevel">Рівень A1</span></span>
+    </button>
+  </aside>
+
+  <!-- ГОЛОВНИЙ КОНТЕЙНЕР ЗАСТОСУНКУ -->
+  <main class="app-main" id="appMain"></main>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Основна навігація">
+    <button data-route="home" onclick="navigateTo('home')"><span>⌂</span><span>Головна</span></button>
+    <button data-route="learning-grammar" onclick="navigateTo('learning-grammar')"><span>📘</span><span>Навчання</span></button>
+    <button data-route="flashcards" onclick="navigateTo('flashcards')"><span>✦</span><span>Тренування</span></button>
+    <button data-route="exam-a1" onclick="navigateTo('exam-a1')"><span>📝</span><span>Іспити</span></button>
+    <button data-route="more" onclick="NavigationManager.toggleMore()"><span>•••</span><span>Ще</span></button>
+  </nav>
+  <div class="mobile-more-sheet" id="mobileMoreSheet" hidden aria-label="Інші розділи">
+    <div class="mobile-more-grid" id="mobileMoreGrid"></div>
+  </div>
+  <section class="notification-center" id="notificationCenter" hidden aria-label="Центр сповіщень"></section>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+  <div class="app-modal" id="appModal" hidden role="dialog" aria-modal="true" aria-labelledby="appModalTitle"></div>
+  <div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareDialogTitle">
+    <div class="share-dialog">
+      <h2 id="shareDialogTitle">Ваша картка досягнень</h2>
+      <p>Зображення створено локально на вашому пристрої.</p>
+      <img class="share-preview" id="sharePreview" alt="Попередній перегляд картки досягнень">
+      <div class="share-error" id="shareError" role="status" aria-live="polite"></div>
+      <div class="share-actions">
+        <button class="btn btn-primary" type="button" onclick="downloadProfileCard()">Завантажити PNG</button>
+        <button class="btn btn-outline" type="button" onclick="shareProfileCard()">Поділитися</button>
+        <button class="btn btn-outline" type="button" onclick="copyProfileCard()">Копіювати</button>
+      </div>
+      <button class="btn btn-outline btn-block" type="button" style="margin-top:10px;" data-modal-close onclick="closeShareModal()">Закрити</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
