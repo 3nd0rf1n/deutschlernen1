@@ -111,8 +111,8 @@
       right: 0;
       height: var(--header-height);
       background: var(--bg-header);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
@@ -168,9 +168,11 @@
     .drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       z-index: 190;
+      pointer-events: none;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -179,6 +181,7 @@
     .drawer-overlay.open {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
 
     .nav-drawer {
@@ -193,13 +196,16 @@
       z-index: 200;
       display: flex;
       flex-direction: column;
-      transform: translateX(-102%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      left: -102%;
+      transform: none;
+      transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: var(--shadow-lg);
+      pointer-events: none;
     }
 
     .nav-drawer.open {
-      transform: translateX(0);
+      left: 0;
+      pointer-events: auto;
     }
 
     .drawer-header {
@@ -1240,7 +1246,8 @@
       border: 2px solid var(--bg-card);
     }
     .nav-drawer {
-      width: var(--sidebar-width); max-width: none; transform: translateX(-102%);
+      width: var(--sidebar-width); max-width: none; left: -102%; transform: none;
+      transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       border-right: 1px solid var(--border-color); box-shadow: none; z-index: 130;
     }
     .drawer-header { min-height: var(--header-height); padding: 12px 16px; }
@@ -1353,6 +1360,7 @@
       .nav-drawer {
         top: 0; left: 0; bottom: 0; width: var(--sidebar-width); transform: none;
         background: var(--bg-card); display: flex; box-shadow: none;
+        pointer-events: auto;
       }
       .nav-drawer .drawer-header .icon-btn { display: none; }
       .nav-drawer .drawer-list { display: block; }
@@ -1376,7 +1384,16 @@
 
     @media (max-width: 899px) {
       .app-header { left: 0; }
-      .nav-drawer { top: 0; }
+      .nav-drawer {
+        top: 0;
+        left: -102%;
+        z-index: 220;
+        transform: none;
+        transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 12px 0 34px rgba(15, 23, 42, .16);
+      }
+      .nav-drawer.open { left: 0; }
+      .drawer-overlay { z-index: 210; }
       .header-title { max-width: 42vw; }
       .header-right { gap: 5px; }
       .header-right .icon-btn { min-width: 40px; min-height: 40px; }
@@ -1627,7 +1644,14 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      background: var(--bg-body);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, .96) 0, rgba(235, 246, 238, .78) 18%, transparent 38%),
+        linear-gradient(145deg, #edf5ee 0%, #f8f7f1 52%, #eef3e9 100%);
+    }
+    [data-theme="dark"] .loading-screen {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(66, 184, 131, .12), transparent 36%),
+        linear-gradient(145deg, #111713 0%, #171e18 52%, #101510 100%);
     }
     .loading-screen.hidden {
       opacity: 0;
@@ -1646,7 +1670,7 @@
       place-items: center;
       border-radius: 28px;
       background: #fff;
-      box-shadow: 0 18px 38px rgba(8, 127, 91, .22);
+      box-shadow: 0 18px 38px rgba(8, 127, 91, .16), 0 0 44px rgba(8, 127, 91, .08);
       animation: logoLaunch 2.8s cubic-bezier(.2,.85,.25,1) both;
     }
     .loading-mark img {
@@ -1660,27 +1684,48 @@
       margin-bottom: 4px !important;
     }
     @keyframes logoLaunch {
-      0% { opacity: 0; transform: scale(.85); filter: blur(4px); }
-      55% { opacity: 1; transform: scale(1.035); filter: blur(0); }
+      0% { opacity: 0; transform: scale(.88); }
+      55% { opacity: 1; transform: scale(1.035); }
       72% { transform: scale(.985); }
       100% { opacity: 1; transform: scale(1); }
     }
-    .loading-track .loading-fill {
-      width: 12%;
-      animation: loadingSweep 2.8s ease-in-out infinite;
+    .loading-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    @keyframes loadingSweep {
-      0% { width: 12%; }
-      55% { width: 72%; }
-      100% { width: 100%; }
+    .loading-progress-row .loading-track {
+      flex: 1;
+    }
+    .loading-percent {
+      min-width: 42px;
+      color: var(--text-muted);
+      font-size: .78rem;
+      font-weight: 800;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .loading-message {
+      height: 24px;
+      min-height: 24px;
+      margin: 12px 0 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: .86rem;
+      opacity: 1;
+      transition: opacity .32s ease, transform .32s ease;
+    }
+    .loading-message.changing {
+      opacity: 0;
+      transform: translateY(3px);
     }
     @media (prefers-reduced-motion: reduce) {
-      .loading-mark,
-      .loading-track .loading-fill {
+      .loading-mark {
         animation: none;
       }
       .loading-mark { opacity: 1; transform: none; }
-      .loading-track .loading-fill { width: 100%; }
     }
     .loading-card h1 { margin-bottom: 6px; }
     .loading-card p { min-height: 24px; margin-bottom: 16px; }
@@ -1691,13 +1736,14 @@
       background: var(--border-color);
     }
     .loading-fill {
-      width: 12%;
+      width: 0%;
       height: 100%;
       border-radius: 99px;
       background: var(--primary);
-      transition: width .35s ease;
+      transition: width .1s linear;
     }
     .loading-retry { margin: 18px auto 0; }
+    .loading-retry[hidden] { display: none !important; }
 
     body.lesson-test-mode,
     body.exam-mode {

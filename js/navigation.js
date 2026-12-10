@@ -3,19 +3,31 @@
        ========================================================================== */
     const drawer = document.getElementById('navDrawer');
     const overlay = document.getElementById('drawerOverlay');
+    const burgerBtn = document.getElementById('burgerBtn');
+
+    function syncBurgerButton() {
+      const desktop = window.matchMedia('(min-width: 900px)').matches;
+      const isExpanded = desktop
+        ? !document.body.classList.contains('sidebar-collapsed')
+        : drawer.classList.contains('open');
+      burgerBtn.setAttribute('aria-expanded', String(isExpanded));
+      burgerBtn.setAttribute('aria-label', isExpanded ? 'Згорнути навігаційне меню' : 'Відкрити навігаційне меню');
+    }
 
     function closeDrawer() {
       drawer.classList.remove('open');
       overlay.classList.remove('open');
+      syncBurgerButton();
     }
 
-    document.getElementById('burgerBtn').addEventListener('click', () => {
+    burgerBtn.addEventListener('click', () => {
       if (window.matchMedia('(min-width: 900px)').matches) {
         document.body.classList.toggle('sidebar-collapsed');
       } else {
-        drawer.classList.add('open');
-        overlay.classList.add('open');
+        const isOpen = drawer.classList.toggle('open');
+        overlay.classList.toggle('open', isOpen);
       }
+      syncBurgerButton();
     });
     document.getElementById('closeDrawerBtn').addEventListener('click', () => {
       if (window.matchMedia('(min-width: 900px)').matches) document.body.classList.toggle('sidebar-collapsed');

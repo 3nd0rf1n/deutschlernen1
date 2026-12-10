@@ -3842,20 +3842,112 @@
     }
 
     let appInitializationTimer = null;
+    let loadingWatchdogTimer = null;
+    let loadingProgressTimer = null;
+    let loadingMessageTimer = null;
+    let loadingMessageIndex = 0;
+    let loadingProgress = 0;
+    let loadingProgressTarget = 0;
     let appInitializationReady = false;
     let appLoadingStartedAt = 0;
-    const MIN_LOADING_DURATION = 2800;
+    const MIN_LOADING_DURATION = 3400;
+    const LOADING_MESSAGES = [
+      'Кожен день — ще один крок до вільної німецької.',
+      'Маленькі кроки ведуть до великих результатів.',
+      'Твоя наступна німецька перемога вже близько.',
+      'Навчайся у власному темпі.',
+      'Помилки — це частина навчання.',
+      'Сьогодні ти знаєш більше, ніж учора.',
+      'Нова мова відкриває нові можливості.',
+      'DeutschLernen — твій шлях до впевненої німецької.',
+      'Не поспішай. Головне — рухатися вперед.',
+      'Кожне нове слово наближає тебе до мети.'
+    ];
 
     function setLoadingProgress(percent, text) {
       const fill = document.getElementById('loadingFill');
       const label = document.getElementById('loadingText');
-      if (fill) fill.style.width = `${Math.max(8, Math.min(100, percent))}%`;
+      const percentLabel = document.getElementById('loadingPercent');
+      const track = document.querySelector('.loading-track');
+      loadingProgressTarget = Math.max(loadingProgressTarget, Math.max(0, Math.min(100, percent)));
+      if (fill) fill.style.width = `${loadingProgress}%`;
+      if (track) track.setAttribute('aria-valuenow', String(loadingProgress));
+      if (percentLabel) percentLabel.textContent = `${loadingProgress}%`;
       if (label) label.textContent = text;
+    }
+
+    function renderLoadingProgress() {
+      const fill = document.getElementById('loadingFill');
+      const track = document.querySelector('.loading-track');
+      const percentLabel = document.getElementById('loadingPercent');
+      if (fill) fill.style.width = `${loadingProgress}%`;
+      if (track) track.setAttribute('aria-valuenow', String(loadingProgress));
+      if (percentLabel) percentLabel.textContent = `${loadingProgress}%`;
+      if (loadingProgress === 100) {
+        window.clearInterval(loadingProgressTimer);
+        loadingProgressTimer = null;
+        finishAppInitialization();
+      }
+    }
+
+    function startLoadingProgress() {
+      window.clearInterval(loadingProgressTimer);
+      loadingProgress = 0;
+      loadingProgressTarget = 1;
+      renderLoadingProgress();
+      loadingProgressTimer = window.setInterval(() => {
+        if (loadingProgress < loadingProgressTarget) {
+          loadingProgress += 1;
+          renderLoadingProgress();
+        }
+      }, 35);
+    }
+
+    function startLoadingMessages() {
+      const message = document.getElementById('loadingMessage');
+      if (!message) return;
+      window.clearInterval(loadingMessageTimer);
+      loadingMessageIndex = 0;
+      loadingMessageTimer = window.setInterval(() => {
+        if (!document.getElementById('loadingScreen') || document.getElementById('loadingScreen').hidden) {
+          window.clearInterval(loadingMessageTimer);
+          return;
+        }
+        loadingMessageIndex = (loadingMessageIndex + 1) % LOADING_MESSAGES.length;
+        message.classList.add('changing');
+        window.setTimeout(() => {
+          message.textContent = LOADING_MESSAGES[loadingMessageIndex];
+          message.classList.remove('changing');
+        }, 320);
+      }, 2800);
+    }
+
+    function stopLoadingMessages() {
+      window.clearInterval(loadingMessageTimer);
+      loadingMessageTimer = null;
+    }
+
+    function ensureLoadingRetry() {
+      let retry = document.getElementById('loadingRetry');
+      if (!retry) {
+        retry = document.createElement('button');
+        retry.id = 'loadingRetry';
+        retry.type = 'button';
+        retry.className = 'btn btn-outline loading-retry';
+        retry.textContent = 'Спробувати ще раз';
+        retry.onclick = retryAppInitialization;
+        const card = document.querySelector('#loadingScreen .loading-card');
+        if (card) card.appendChild(retry);
+      }
+      retry.hidden = false;
+      return retry;
     }
 
     function finishAppInitialization() {
       const loader = document.getElementById('loadingScreen');
-      setLoadingProgress(100, 'Готово');
+      const label = document.getElementById('loadingText');
+      if (label) label.textContent = 'Готово';
+      stopLoadingMessages();
       window.setTimeout(() => {
         if (loader) {
           loader.classList.add('hidden');
@@ -3871,15 +3963,37 @@
       const elapsed = Date.now() - appLoadingStartedAt;
       const remaining = Math.max(0, MIN_LOADING_DURATION - elapsed);
       window.clearTimeout(appInitializationTimer);
-      appInitializationTimer = window.setTimeout(finishAppInitialization, remaining);
+      appInitializationTimer = window.setTimeout(() => {
+        setLoadingProgress(100, 'Готово');
+      }, remaining);
+    }
+
+    function failAppInitialization(message) {
+      window.clearTimeout(appInitializationTimer);
+      window.clearTimeout(loadingWatchdogTimer);
+      loadingWatchdogTimer = null;
+      window.clearInterval(loadingProgressTimer);
+      loadingProgressTimer = null;
+      appInitializationReady = false;
+      const label = document.getElementById('loadingText');
+      if (label) label.textContent = message;
+      stopLoadingMessages();
+      ensureLoadingRetry();
     }
 
     function initializeApp() {
       appLoadingStartedAt = Date.now();
       appInitializationReady = false;
-      const retry = document.getElementById('loadingRetry');
-      if (retry) retry.hidden = true;
-      setLoadingProgress(18, 'Завантажуємо налаштування…');
+      window.clearTimeout(appInitializationTimer);
+      window.clearTimeout(loadingWatchdogTimer);
+      loadingWatchdogTimer = window.setTimeout(() => {
+        failAppInitialization('Завантаження триває надто довго. Перевірте з’єднання та спробуйте ще раз.');
+      }, 15000);
+      const existingRetry = document.getElementById('loadingRetry');
+      if (existingRetry) existingRetry.remove();
+      startLoadingProgress();
+      setLoadingProgress(1, 'Перевіряємо налаштування та прогрес…');
+      startLoadingMessages();
       try {
         new ModalManager();
         loadState();
@@ -3914,22 +4028,24 @@
         setLoadingProgress(88, 'Майже готово…');
         const logo = new Image();
         logo.onload = () => {
+          window.clearTimeout(loadingWatchdogTimer);
+          loadingWatchdogTimer = null;
           appInitializationReady = true;
           completeAppLoadingWhenReady();
         };
         logo.onerror = () => {
-          setLoadingProgress(100, 'Не вдалося завантажити логотип.');
-          if (retry) retry.hidden = false;
+          failAppInitialization('Не вдалося завантажити логотип. Перевірте з’єднання та спробуйте ще раз.');
         };
         logo.src = 'assets/logo.png';
       } catch (error) {
         console.error('Помилка ініціалізації застосунку:', error);
-        setLoadingProgress(100, 'Не вдалося підготувати застосунок.');
-        if (retry) retry.hidden = false;
+        failAppInitialization('Не вдалося підготувати застосунок. Спробуйте ще раз.');
       }
     }
 
     function retryAppInitialization() {
+      const retry = document.getElementById('loadingRetry');
+      if (retry) retry.hidden = true;
       initializeApp();
     }
 

@@ -15,10 +15,13 @@
       <h1>DeutschLernen</h1>
       <p class="loading-slogan">Deutsch lernen. Schritt für Schritt.</p>
       <p id="loadingText">Перевіряємо налаштування та прогрес…</p>
-      <div class="loading-track" aria-label="Прогрес завантаження">
-        <div class="loading-fill" id="loadingFill"></div>
+      <div class="loading-progress-row">
+        <div class="loading-track" role="progressbar" aria-label="Прогрес завантаження" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="loading-fill" id="loadingFill"></div>
+        </div>
+        <span class="loading-percent" id="loadingPercent">0%</span>
       </div>
-      <button class="btn btn-outline loading-retry" id="loadingRetry" type="button" onclick="retryAppInitialization()" hidden>Спробувати ще раз</button>
+      <p class="loading-message" id="loadingMessage">Кожен день — ще один крок до вільної німецької.</p>
     </div>
   </section>
 
@@ -42,7 +45,7 @@
   <!-- ВЕРХНЯ ФІКСОВАНА ПАНЕЛЬ -->
   <header class="app-header">
     <div class="header-left">
-      <button class="icon-btn" id="burgerBtn" aria-label="Згорнути або розгорнути меню" title="Згорнути меню">☰</button>
+      <button class="icon-btn" id="burgerBtn" aria-label="Відкрити навігаційне меню" aria-controls="navDrawer" aria-expanded="false" title="Навігаційне меню">☰</button>
       <span class="header-brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
       <div class="header-title" id="headerTitle" onclick="navigateTo('home')">Deutsch lernen</div>
     </div>
