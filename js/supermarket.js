@@ -166,10 +166,8 @@
               <button class="supermarket-hero-link" type="button" onclick="SupermarketManager.openReview()">Мої слова й помилки</button>
             </div>
           </div>
-          <div class="supermarket-hero-scene" aria-hidden="true">
-            <div class="supermarket-sign">MARKT<br><span>Frisch · Gut · Nah</span></div>
-            <div class="supermarket-shelf"><span>🥕</span><span>🥖</span><span>🥛</span><span>🍎</span></div>
-            <div class="supermarket-basket">🛒</div>
+          <div class="supermarket-hero-scene">
+            <img class="supermarket-hero-illustration" src="assets/supermarket-scene.png" alt="Ілюстрація супермаркету з продуктовими полицями" width="1024" height="1024" decoding="async">
           </div>
         </section>
 
@@ -311,6 +309,7 @@
           </div>
         </header>
         <div class="supermarket-activity-progress" role="progressbar" aria-label="Прогрес сценарію" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>
+        ${difficulty === 'hard' && !session.feedback ? `<aside class="panda-learning-note is-thinking" role="note"><img src="assets/panda-thinking.png" alt="Панда зосереджено обмірковує складне завдання" width="64" height="64" loading="lazy" decoding="async"><p>Зробіть паузу, проаналізуйте німецьку фразу й дайте відповідь власними словами.</p></aside>` : ''}
         ${step.type === 'dialogue' ? `<section class="supermarket-dialogue">
           <div class="supermarket-character supermarket-character-${session.feedback ? session.feedback.correct ? 'happy' : 'thinking' : 'neutral'}" aria-hidden="true">${session.feedback ? session.feedback.correct ? '😊' : '🤔' : this.characterIcon(speaker)}</div>
           <div class="supermarket-bubble"><span class="supermarket-speaker">${this.escape(speaker)}</span><p class="supermarket-german">${this.escape(prompt)}</p>${translation}</div>
@@ -385,11 +384,16 @@
       const feedback = session.feedback;
       const expected = this.expectedAnswer(step);
       return `<section class="supermarket-feedback ${feedback.correct ? 'is-correct' : 'is-incorrect'}" role="status" aria-live="polite">
-        <div class="supermarket-feedback-heading"><span class="supermarket-character-reaction" aria-hidden="true">${feedback.correct ? '✓' : '↻'}</span><div><strong>${feedback.correct ? 'Добре сказано!' : 'Розберімо відповідь'}</strong><span>${feedback.correct ? 'Ви впоралися з цим кроком.' : 'Порівняйте свою відповідь із природним варіантом.'}</span></div></div>
-        ${feedback.reply ? `<div class="supermarket-reply-bubble"><span>${this.escape(feedback.replySpeaker || step.speaker)}</span><strong>${this.escape(feedback.reply)}</strong>${feedback.replyUa ? `<small>${this.escape(feedback.replyUa)}</small>` : ''}</div>` : ''}
-        ${!feedback.correct ? `<p class="supermarket-correction"><strong>Природно німецькою:</strong> ${this.escape(expected)}</p>` : ''}
-        ${step.translation ? `<p class="supermarket-feedback-translation">${this.escape(step.translation)}</p>` : ''}
-        <p class="supermarket-explanation">${this.escape(feedback.explanation || step.explanation || '')}</p>
+        <div class="panda-feedback-layout">
+          <img class="panda-feedback-image" src="assets/${feedback.correct ? 'panda-happy.png' : 'panda-encourage.png'}" alt="${feedback.correct ? 'Панда радіє правильній відповіді' : 'Панда підбадьорює після помилки'}" width="64" height="64" loading="lazy" decoding="async">
+          <div class="panda-feedback-copy">
+            <div class="supermarket-feedback-heading"><span class="supermarket-character-reaction" aria-hidden="true">${feedback.correct ? '✓' : '↻'}</span><div><strong>${feedback.correct ? 'Добре сказано!' : 'Розберімо відповідь'}</strong><span>${feedback.correct ? 'Ви впоралися з цим кроком.' : 'Порівняйте свою відповідь із природним варіантом.'}</span></div></div>
+            ${feedback.reply ? `<div class="supermarket-reply-bubble"><span>${this.escape(feedback.replySpeaker || step.speaker)}</span><strong>${this.escape(feedback.reply)}</strong>${feedback.replyUa ? `<small>${this.escape(feedback.replyUa)}</small>` : ''}</div>` : ''}
+            ${!feedback.correct ? `<p class="supermarket-correction"><strong>Природно німецькою:</strong> ${this.escape(expected)}</p>` : ''}
+            ${step.translation ? `<p class="supermarket-feedback-translation">${this.escape(step.translation)}</p>` : ''}
+            <p class="supermarket-explanation">${this.escape(feedback.explanation || step.explanation || '')}</p>
+          </div>
+        </div>
         <button class="btn btn-primary" type="button" onclick="SupermarketManager.nextStep(${reviewMode ? 'true' : 'false'})">${reviewMode ? 'Повернутися до повторення' : session.stepIndex + 1 === scenarioMap.get(session.scenarioId).steps.length ? 'Завершити сценарій' : 'Наступна ситуація →'}</button>
       </section>`;
     }

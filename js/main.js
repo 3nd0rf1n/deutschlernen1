@@ -1,6 +1,26 @@
     /* ==========================================================================
        7. РЕНДЕРИНГ ГОЛОВНОЇ СТОРІНКИ ТА ШВИДКОГО ПОШУКУ
        ========================================================================== */
+    function renderPandaFeedback(correct) {
+      const image = correct ? 'panda-happy.png' : 'panda-encourage.png';
+      const alt = correct ? 'Панда радіє правильній відповіді' : 'Панда підбадьорює після помилки';
+      return `<img class="panda-feedback-image" src="assets/${image}" alt="${alt}" width="64" height="64" loading="lazy" decoding="async">`;
+    }
+
+    function renderPandaStudyNote(alt, message) {
+      return `<aside class="panda-learning-note" role="note">
+        <img src="assets/panda-studying.png" alt="${escapeHtml(alt)}" width="64" height="64" loading="lazy" decoding="async">
+        <p>${escapeHtml(message)}</p>
+      </aside>`;
+    }
+
+    function renderPandaThinkingNote(message) {
+      return `<aside class="panda-learning-note is-thinking" role="note">
+        <img src="assets/panda-thinking.png" alt="Панда зосереджено обмірковує складне завдання" width="64" height="64" loading="lazy" decoding="async">
+        <p>${escapeHtml(message)}</p>
+      </aside>`;
+    }
+
     function renderHomeView() {
       const totalLessons = SECTIONS.filter(s => s.isLesson).length;
       const doneCount = SECTIONS.filter(s => s.isLesson && appState.completedLessons.includes(s.id)).length;
@@ -18,16 +38,19 @@
       const weakTopicCount = Array.isArray(appState.mistakes) ? appState.mistakes.length : 0;
       return `
         <div class="view-animate">
-          <div class="hero-card">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
-              ${getAvatarMarkup(appState.avatar, 'user-avatar')}
-              <span class="badge badge-hero">${escapeHtml(profileStats.level)} · ${streak.current} дн. поспіль</span>
+          <div class="hero-card home-hero">
+            <div class="home-hero-copy">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                ${getAvatarMarkup(appState.avatar, 'user-avatar')}
+                <span class="badge badge-hero">${escapeHtml(profileStats.level)} · ${streak.current} дн. поспіль</span>
+              </div>
+              <h1>Вітаємо, ${escapeHtml(appState.profileName)}</h1>
+              <p>Ключова мета сьогодні — пройти 15 хвилин практики та повторити нові слова.</p>
+              <button class="btn btn-white" onclick="continueLearning()">
+                Продовжити навчання →
+              </button>
             </div>
-            <h1>Вітаємо, ${escapeHtml(appState.profileName)}</h1>
-            <p>Ключова мета сьогодні — пройти 15 хвилин практики та повторити нові слова.</p>
-            <button class="btn btn-white" onclick="continueLearning()">
-              Продовжити навчання →
-            </button>
+            <img class="home-hero-illustration" src="assets/learning-hero.png" alt="Ілюстрація навчання німецької мови" width="1024" height="1024" decoding="async">
           </div>
           <div class="stat-grid" style="margin:16px 0">
             <div class="stat-box"><div class="stat-val">${doneCount}/${totalLessons}</div><div class="stat-lbl">Уроків завершено</div></div>
@@ -74,7 +97,10 @@
             </div>
 
             <div class="card">
-              <h2 style="margin-top:0;">Швидкий старт</h2>
+              <div class="panda-mascot-heading">
+                <h2 style="margin-top:0;">Швидкий старт</h2>
+                <img src="assets/panda-mascot.png" alt="Панда DeutschLernen — помічник у навчанні" width="48" height="48" loading="lazy" decoding="async">
+              </div>
               <div class="topics-grid">
                 <button class="topic-card" onclick="navigateTo('flashcards')"><span class="topic-info"><h4>Флешкартки</h4><span>Повторіть лексику</span></span><span class="topic-status">✦</span></button>
                 <button class="topic-card" onclick="navigateTo('everyday-german')"><span class="topic-info"><h4>Німецька на кожен день</h4><span>Числа, календар, погода й час</span></span><span class="topic-status">🌍</span></button>
@@ -905,12 +931,15 @@
       let feedbackHtml = '';
       if (exState.answered) {
         feedbackHtml = `
-          <div class="feedback-box ${exState.isCorrect ? 'ok' : 'err'} ${exState.isCorrect && appSettings.learning.xpAnimations ? 'xp-earned' : ''}">
-            <div style="font-weight:800; font-size:1rem; margin-bottom:4px; color:${exState.isCorrect ? 'var(--success)' : 'var(--danger)'};">
-              ${exState.isCorrect ? `🎉 Правильно!${appSettings.learning.xpAnimations ? '<span class="xp-reward">+10 XP</span>' : ''}` : '❌ Не зовсім так!'}
+          <div class="feedback-box panda-feedback-box ${exState.isCorrect ? 'ok' : 'err'} ${exState.isCorrect && appSettings.learning.xpAnimations ? 'xp-earned' : ''}">
+            ${renderPandaFeedback(exState.isCorrect)}
+            <div class="panda-feedback-copy">
+              <div style="font-weight:800; font-size:1rem; margin-bottom:4px; color:${exState.isCorrect ? 'var(--success)' : 'var(--danger)'};">
+                ${exState.isCorrect ? `🎉 Правильно!${appSettings.learning.xpAnimations ? '<span class="xp-reward">+10 XP</span>' : ''}` : '❌ Не зовсім так!'}
+              </div>
+              ${!exState.isCorrect ? `<div style="margin-bottom:6px;">Правильна відповідь: <strong>${currentEx.ans}</strong></div>` : ''}
+              <div style="color:var(--text-main);">${currentEx.exp}</div>
             </div>
-            ${!exState.isCorrect ? `<div style="margin-bottom:6px;">Правильна відповідь: <strong>${currentEx.ans}</strong></div>` : ''}
-            <div style="color:var(--text-main);">${currentEx.exp}</div>
           </div>
           <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="nextExercise()">
             Наступне завдання ➔
@@ -924,6 +953,7 @@
             <span class="badge">Розділ 18 • Тренажер</span>
             <h1>Практичні вправи</h1>
             ${renderDifficultyControl('exercises')}
+            ${appSettings.learning.difficulty === 'hard' ? renderPandaThinkingNote('Не поспішайте: знайдіть знайому граматичну конструкцію та обміркуйте відповідь.') : ''}
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
               <span style="font-size:0.92rem; color:var(--text-muted);">Загальний рахунок: <strong>${appState.exerciseScore.correct}</strong> правильних із <strong>${appState.exerciseScore.total}</strong></span>
               <button class="pill-btn" onclick="shuffleExercises()">🔀 Перемішати</button>
@@ -1360,11 +1390,12 @@
             <button class="btn btn-outline" type="button" onclick="openLessonTestExitConfirmation('${lessonId}')">Вийти</button>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+          ${state.difficulty === 'hard' ? renderPandaThinkingNote('Зосередьтеся на структурі речення й перевірте відповідь крок за кроком.') : ''}
           <section class="isolated-test-card" style="margin-top:16px">
             <span class="badge">${state.index + 1} / ${state.questions.length}</span>
             <h1>${escapeHtml(question.q)}</h1>
             ${answerHtml}
-            ${state.feedback ? `<div class="feedback-box ${state.feedback.correct ? 'ok' : 'err'}" style="margin-top:14px"><strong>${state.feedback.correct ? 'Правильно!' : 'Не зовсім так.'}</strong><br>${state.feedback.correct ? '' : `Правильна відповідь: ${escapeHtml(question.ans)}<br>`}${escapeHtml(state.feedback.explanation)}</div>
+            ${state.feedback ? `<div class="feedback-box panda-feedback-box ${state.feedback.correct ? 'ok' : 'err'}" style="margin-top:14px">${renderPandaFeedback(state.feedback.correct)}<div class="panda-feedback-copy"><strong>${state.feedback.correct ? 'Правильно!' : 'Не зовсім так.'}</strong><br>${state.feedback.correct ? '' : `Правильна відповідь: ${escapeHtml(question.ans)}<br>`}${escapeHtml(state.feedback.explanation)}</div></div>
               <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="nextLessonQuestion('${lessonId}')">${state.index === state.questions.length - 1 ? 'Завершити тест' : 'Наступне запитання →'}</button>` : ''}
           </section>
         </div>`;
@@ -1520,6 +1551,7 @@
           }).join('')}</div>`;
         }
         body = `
+          ${state.difficulty === 'hard' ? renderPandaThinkingNote('Зосередьтеся на структурі речення й перевірте відповідь крок за кроком.') : ''}
           <div class="progress-header">
             <span>Запитання ${state.index + 1} із ${state.questions.length}</span>
             <span>${progress}%</span>
@@ -1528,10 +1560,13 @@
           <h3 style="margin-top:16px;">${escapeHtml(question.q)}</h3>
           ${answerHtml}
           ${state.feedback ? `
-            <div class="feedback-box ${state.feedback.correct ? 'ok' : 'err'} lesson-test-feedback">
-              <strong>${state.feedback.correct ? 'Правильно!' : 'Неправильно.'}</strong>
-              ${!state.feedback.correct ? `<br>Правильна відповідь: <strong>${escapeHtml(question.ans)}</strong>` : ''}
-              <br>💡 ${escapeHtml(state.feedback.explanation)}
+            <div class="feedback-box panda-feedback-box ${state.feedback.correct ? 'ok' : 'err'} lesson-test-feedback">
+              ${renderPandaFeedback(state.feedback.correct)}
+              <div class="panda-feedback-copy">
+                <strong>${state.feedback.correct ? 'Правильно!' : 'Неправильно.'}</strong>
+                ${!state.feedback.correct ? `<br>Правильна відповідь: <strong>${escapeHtml(question.ans)}</strong>` : ''}
+                <br>💡 ${escapeHtml(state.feedback.explanation)}
+              </div>
             </div>
             <button class="btn ${state.index === state.questions.length - 1 ? 'btn-success' : 'btn-primary'} btn-block" style="margin-top:12px;" onclick="nextLessonQuestion('${lessonId}')">
               ${state.index === state.questions.length - 1 ? 'Показати результат' : 'Наступне запитання →'}
@@ -1642,6 +1677,7 @@
       return `<div class="view-animate"><div class="card">
         <span class="badge">Словник · ${VERBS_DB.length} дієслів</span><h1>Лексика A1–A2</h1>
         <p>Шукайте дієслова та відмічайте слова, які вже знаєте. Відмітки зберігаються у вашому профілі.</p>
+        ${renderPandaStudyNote('Панда допомагає вивчати нові слова', 'Порівнюйте форми дієслова з перекладом і прикладом, щоб запам’ятати його в контексті.')}
         <input class="input-field" type="search" placeholder="Знайти німецьке або українське слово…" value="${escapeHtml(vocabularySearch)}" oninput="VocabularyManager.search(this.value)">
         <div class="topics-grid" style="margin-top:14px;">
           ${words.map(word => {
@@ -1760,7 +1796,7 @@
         <div class="formula-box">${escapeHtml(challenge.translation)}</div>
         <div class="sentence-words" aria-label="Складене речення">${sentenceSelection.map((word, index) => `<button class="sentence-word" onclick="removeSentenceWord(${index})">${escapeHtml(word)} ×</button>`).join('') || '<span style="color:var(--text-light)">Оберіть слова нижче…</span>'}</div>
         <div class="sentence-words">${remaining.map((word, index) => `<button class="sentence-word" onclick="addSentenceWord('${escapeQuotes(word)}')">${escapeHtml(word)}</button>`).join('')}</div>
-        ${sentenceFeedback ? `<div class="feedback-box ${sentenceFeedback.startsWith('✓') ? 'ok' : 'err'}">${escapeHtml(sentenceFeedback)}</div>` : ''}
+        ${sentenceFeedback ? `<div class="feedback-box panda-feedback-box ${sentenceFeedback.startsWith('✓') ? 'ok' : 'err'}">${renderPandaFeedback(sentenceFeedback.startsWith('✓'))}<div class="panda-feedback-copy">${escapeHtml(sentenceFeedback)}</div></div>` : ''}
         <div class="lesson-nav-row"><button class="btn btn-outline" onclick="sentenceSelection = []; sentenceFeedback = ''; renderCurrentView()">Очистити</button><button class="btn btn-primary" onclick="checkSentence()">Перевірити</button></div>
         <button class="btn btn-outline btn-block" style="margin-top:10px" onclick="sentenceChallengeIndex = (sentenceChallengeIndex + 1) % SENTENCE_BANK.length; sentenceOptionIndex = -1; sentenceSelection = []; sentenceFeedback = ''; renderCurrentView()">Інше речення →</button>
       </div></div>`;
@@ -1877,7 +1913,7 @@
         ${renderDifficultyControl('listening')}
         <button class="btn btn-outline" onclick="playListeningPhrase()" ${appSettings.audio.pronunciation ? '' : 'disabled'}>▶ Прослухати німецькою</button>
         <div class="topics-grid" style="margin-top:16px">${shuffleArray(item.options).map(option => `<button class="option-btn ${listeningFeedback && option === item.translation ? 'correct' : ''} ${listeningFeedback === option && option !== item.translation ? 'wrong' : ''}" ${listeningFeedback ? 'disabled' : ''} onclick="checkListeningAnswer('${escapeQuotes(option)}')">${escapeHtml(option)}</button>`).join('')}</div>
-        ${listeningFeedback ? `<div class="feedback-box ${listeningFeedback === item.translation ? 'ok' : 'err'}">${listeningFeedback === item.translation ? 'Правильно!' : `Правильна відповідь: ${escapeHtml(item.translation)}`}</div><button class="btn btn-primary btn-block" style="margin-top:12px" onclick="selectListeningQuestion(); renderCurrentView()">Наступна фраза →</button>` : ''}
+        ${listeningFeedback ? `<div class="feedback-box panda-feedback-box ${listeningFeedback === item.translation ? 'ok' : 'err'}">${renderPandaFeedback(listeningFeedback === item.translation)}<div class="panda-feedback-copy">${listeningFeedback === item.translation ? 'Правильно!' : `Правильна відповідь: ${escapeHtml(item.translation)}`}</div></div><button class="btn btn-primary btn-block" style="margin-top:12px" onclick="selectListeningQuestion(); renderCurrentView()">Наступна фраза →</button>` : ''}
       </div></div>`;
     }
     function playListeningPhrase() {
@@ -2804,7 +2840,10 @@
       }
       else {
         const content = LESSONS_CONTENT[secId] || '<div class="card empty-state"><h1>Розділ недоступний</h1><p>Оберіть пункт у навігації.</p></div>';
-        main.innerHTML = `<div class="view-animate">${content}${renderLessonFooter(secId)}</div>`;
+        const studyNote = LESSONS_CONTENT[secId]
+          ? renderPandaStudyNote('Панда вивчає граматику разом із вами', 'Звертайте увагу на приклади: вони показують правило в реальному мовленні.')
+          : '';
+        main.innerHTML = `<div class="view-animate">${studyNote}${content}${renderLessonFooter(secId)}</div>`;
       }
       NavigationManager.updateActive();
     }
@@ -3853,8 +3892,16 @@
     function finishAppInitialization() {
       const loader = document.getElementById('loadingScreen');
       const label = document.getElementById('loadingText');
+      const pandaStage = document.getElementById('loadingPandaStage');
+      const brandStage = document.getElementById('loadingBrandStage');
       if (label) label.textContent = 'Готово';
       stopLoadingMessages();
+      if (pandaStage) pandaStage.hidden = true;
+      if (brandStage) {
+        brandStage.hidden = false;
+        brandStage.setAttribute('aria-hidden', 'false');
+      }
+      if (loader) loader.classList.add('showing-brand');
       window.setTimeout(() => {
         if (loader) {
           loader.classList.add('hidden');
@@ -3862,7 +3909,7 @@
             loader.hidden = true;
           }, 420);
         }
-      }, 220);
+      }, 850);
     }
 
     function completeAppLoadingWhenReady() {
@@ -3884,6 +3931,15 @@
       appInitializationReady = false;
       const label = document.getElementById('loadingText');
       if (label) label.textContent = message;
+      const loader = document.getElementById('loadingScreen');
+      const pandaStage = document.getElementById('loadingPandaStage');
+      const brandStage = document.getElementById('loadingBrandStage');
+      if (loader) loader.classList.add('has-error');
+      if (pandaStage) pandaStage.hidden = false;
+      if (brandStage) {
+        brandStage.hidden = true;
+        brandStage.setAttribute('aria-hidden', 'true');
+      }
       stopLoadingMessages();
       ensureLoadingRetry();
     }
@@ -3891,6 +3947,15 @@
     function initializeApp() {
       appLoadingStartedAt = Date.now();
       appInitializationReady = false;
+      const loader = document.getElementById('loadingScreen');
+      const pandaStage = document.getElementById('loadingPandaStage');
+      const brandStage = document.getElementById('loadingBrandStage');
+      if (loader) loader.classList.remove('has-error', 'showing-brand');
+      if (pandaStage) pandaStage.hidden = false;
+      if (brandStage) {
+        brandStage.hidden = true;
+        brandStage.setAttribute('aria-hidden', 'true');
+      }
       window.clearTimeout(appInitializationTimer);
       window.clearTimeout(loadingWatchdogTimer);
       loadingWatchdogTimer = window.setTimeout(() => {
@@ -3943,7 +4008,7 @@
         logo.onerror = () => {
           failAppInitialization('Не вдалося завантажити логотип. Перевірте з’єднання та спробуйте ще раз.');
         };
-        logo.src = 'assets/logo.png';
+        logo.src = 'assets/deutschlernen-logo.png';
       } catch (error) {
         console.error('Помилка ініціалізації застосунку:', error);
         failAppInitialization('Не вдалося підготувати застосунок. Спробуйте ще раз.');

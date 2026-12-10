@@ -11,23 +11,26 @@
 
   <section class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
     <div class="loading-card">
-      <div class="loading-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
-      <h1>DeutschLernen</h1>
-      <p class="loading-slogan">Deutsch lernen. Schritt für Schritt.</p>
-      <p id="loadingText">Перевіряємо налаштування та прогрес…</p>
-      <div class="loading-progress-row">
-        <div class="loading-track" role="progressbar" aria-label="Прогрес завантаження" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="loading-fill" id="loadingFill"></div>
+      <div class="loading-panda-stage" id="loadingPandaStage">
+        <img class="loading-panda" src="assets/panda-loading.gif" alt="Панда завантажує DeutschLernen" width="640" height="360">
+        <div class="loading-progress-row">
+          <div class="loading-track" role="progressbar" aria-label="Прогрес завантаження" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="loading-fill" id="loadingFill"></div>
+          </div>
+          <span class="loading-percent" id="loadingPercent">0%</span>
         </div>
-        <span class="loading-percent" id="loadingPercent">0%</span>
+        <p class="loading-status" id="loadingText">Перевіряємо налаштування та прогрес…</p>
+        <p class="loading-message" id="loadingMessage">Кожен день — ще один крок до вільної німецької.</p>
       </div>
-      <p class="loading-message" id="loadingMessage">Кожен день — ще один крок до вільної німецької.</p>
+      <div class="loading-brand-stage" id="loadingBrandStage" hidden aria-hidden="true">
+        <img src="assets/deutschlernen-logo.png" alt="DeutschLernen" width="1024" height="1024">
+      </div>
     </div>
   </section>
 
   <section class="auth-page" id="authPage" aria-label="Авторизація">
     <form class="auth-card" id="authForm" autocomplete="on">
-      <div class="auth-logo"><img src="assets/logo.png" alt="DeutschLernen"></div>
+      <div class="auth-logo"><img src="assets/deutschlernen-logo.png" alt="DeutschLernen"></div>
       <h1>Вхід до курсу</h1>
       <p>Німецька мова A1–A2</p>
       <label for="authLogin"><strong>Логін</strong></label>
@@ -46,7 +49,7 @@
   <header class="app-header">
     <div class="header-left">
       <button class="icon-btn" id="burgerBtn" aria-label="Відкрити навігаційне меню" aria-controls="navDrawer" aria-expanded="false" title="Навігаційне меню">☰</button>
-      <span class="header-brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+      <span class="header-brand-mark" aria-hidden="true"><img src="assets/deutschlernen-logo.png" alt=""></span>
       <div class="header-title" id="headerTitle" onclick="navigateTo('home')">Deutsch lernen</div>
     </div>
     <div class="header-right">
@@ -63,7 +66,7 @@
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="nav-drawer" id="navDrawer" aria-label="Навігація курсу">
     <div class="drawer-header">
-      <div class="drawer-brand"><span><img src="assets/logo.png" alt=""></span><span class="drawer-brand-label">DeutschLernen</span></div>
+      <div class="drawer-brand"><span><img src="assets/deutschlernen-logo.png" alt=""></span><span class="drawer-brand-label">DeutschLernen</span></div>
       <button class="icon-btn" id="closeDrawerBtn" aria-label="Закрити меню">☰</button>
     </div>
     <nav class="drawer-list" id="drawerList" aria-label="Розділи застосунку"></nav>
