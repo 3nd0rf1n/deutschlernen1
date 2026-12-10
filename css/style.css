@@ -1976,4 +1976,708 @@
       .topics-grid { grid-template-columns: 1fr; }
       .exam-shell-header { align-items: flex-start; }
     }
+
+    .supermarket-page {
+      --sm-green: #087f5b;
+      --sm-dark: #123b32;
+      --sm-soft: #eaf5ef;
+      width: min(100%, 1120px);
+      min-width: 0;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+      color: var(--text-main);
+    }
+    .supermarket-page button { font: inherit; }
+    .supermarket-enter { animation: supermarketEntrance .36s ease-out both; }
+    .supermarket-step-in { animation: supermarketStepIn .24s ease-out both; }
+    @keyframes supermarketEntrance {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes supermarketStepIn {
+      from { opacity: 0; transform: translateX(8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .supermarket-hero {
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+      align-items: center;
+      gap: 18px;
+      padding: clamp(22px, 4vw, 40px);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 24px;
+      background: linear-gradient(118deg, #123b32 0%, #087f5b 64%, #38a775 100%);
+      color: #fff;
+      box-shadow: 0 16px 38px rgba(8, 77, 54, .18);
+    }
+    .supermarket-hero::before,
+    .supermarket-hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+    }
+    .supermarket-hero::before { width: 280px; height: 280px; top: -165px; right: 12%; }
+    .supermarket-hero::after { width: 180px; height: 180px; bottom: -132px; left: 36%; }
+    .supermarket-hero-copy { position: relative; z-index: 1; min-width: 0; }
+    .supermarket-eyebrow {
+      display: inline-block;
+      color: var(--sm-green);
+      font-size: .73rem;
+      font-weight: 850;
+      letter-spacing: .095em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .supermarket-hero .supermarket-eyebrow { color: #d7f0e2; }
+    .supermarket-hero h1 {
+      max-width: 640px;
+      margin: 8px 0 10px;
+      color: #fff;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      line-height: 1.1;
+    }
+    .supermarket-hero p { max-width: 610px; margin: 0; color: rgba(255,255,255,.86); }
+    .supermarket-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+    .supermarket-hero .btn-white { min-height: 46px; color: #075a41; }
+    .supermarket-hero-link {
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .supermarket-hero-scene {
+      min-height: 180px;
+      position: relative;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(4,45,33,.2));
+    }
+    .supermarket-sign {
+      position: absolute;
+      top: 16px;
+      padding: 7px 16px;
+      border-radius: 7px;
+      background: #fff;
+      color: #14734f;
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      line-height: 1.1;
+      text-align: center;
+      box-shadow: 0 5px 16px rgba(0,0,0,.13);
+    }
+    .supermarket-sign span { font-size: .52rem; letter-spacing: .04em; }
+    .supermarket-shelf {
+      width: 76%;
+      margin-top: 34px;
+      padding: 9px 10px 12px;
+      display: flex;
+      justify-content: space-around;
+      border-bottom: 8px solid #d6aa73;
+      border-radius: 5px;
+      background: linear-gradient(180deg, transparent 76%, rgba(255,255,255,.17) 76%);
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      filter: drop-shadow(0 7px 4px rgba(0,0,0,.12));
+    }
+    .supermarket-basket { position: absolute; right: 10%; bottom: 4px; font-size: 2rem; }
+    .supermarket-learning-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(100px, 1fr)) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+    .supermarket-learning-bar > div { display: grid; gap: 2px; }
+    .supermarket-learning-bar strong { color: var(--sm-green); font-size: 1.14rem; }
+    .supermarket-learning-bar span { color: var(--text-muted); font-size: .78rem; }
+    .supermarket-review-link {
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .supermarket-review-link:hover { border-color: var(--sm-green); }
+    .supermarket-page > .difficulty-control { margin: 0; }
+    .supermarket-resume,
+    .supermarket-featured,
+    .supermarket-department-hero,
+    .supermarket-scenario-card {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+    .supermarket-resume { justify-content: space-between; border-color: var(--primary-border); }
+    .supermarket-resume h2,
+    .supermarket-featured h2 { margin: 4px 0; font-size: 1.15rem; }
+    .supermarket-resume p,
+    .supermarket-featured p { margin: 0; color: var(--text-muted); font-size: .9rem; }
+    .supermarket-section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 8px 0 12px;
+    }
+    .supermarket-section-heading h2 { margin: 3px 0 0; font-size: 1.35rem; }
+    .supermarket-section-note { color: var(--text-muted); font-size: .83rem; }
+    .supermarket-departments-section { min-width: 0; }
+    .supermarket-departments {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .supermarket-department {
+      --sm-accent: #21865e;
+      min-width: 0;
+      min-height: 104px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 42px 15px 14px;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--sm-accent);
+      border-radius: 15px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+      animation: supermarketEntrance .3s ease-out both;
+    }
+    .supermarket-department:nth-child(2) { animation-delay: 25ms; }
+    .supermarket-department:nth-child(3) { animation-delay: 50ms; }
+    .supermarket-department:nth-child(4) { animation-delay: 75ms; }
+    .supermarket-department:nth-child(5) { animation-delay: 100ms; }
+    .supermarket-department:nth-child(6) { animation-delay: 125ms; }
+    .supermarket-department:nth-child(7) { animation-delay: 150ms; }
+    .supermarket-department:nth-child(8) { animation-delay: 175ms; }
+    .supermarket-department:nth-child(9) { animation-delay: 200ms; }
+    .supermarket-department:hover { border-color: var(--sm-accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .supermarket-produce { --sm-accent: #238857; }
+    .supermarket-bakery { --sm-accent: #b77832; }
+    .supermarket-dairy { --sm-accent: #5284a2; }
+    .supermarket-meat { --sm-accent: #ad5360; }
+    .supermarket-drinks { --sm-accent: #3e8b9b; }
+    .supermarket-sweets { --sm-accent: #a45b83; }
+    .supermarket-frozen { --sm-accent: #6685be; }
+    .supermarket-checkout { --sm-accent: #907549; }
+    .supermarket-information { --sm-accent: #4d7792; }
+    .supermarket-department-icon,
+    .supermarket-department-large-icon,
+    .supermarket-featured-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--sm-accent, #21865e) 11%, var(--bg-card));
+      font-size: 1.65rem;
+    }
+    .supermarket-department-copy { min-width: 0; display: grid; gap: 3px; }
+    .supermarket-department-copy strong { font-size: .97rem; line-height: 1.2; }
+    .supermarket-department-copy small { color: var(--text-muted); font-size: .8rem; }
+    .supermarket-department-copy > span { color: var(--text-light); font-size: .72rem; }
+    .supermarket-department-progress {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      color: var(--sm-accent);
+      font-size: .74rem;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+    .supermarket-featured { margin-top: 4px; }
+    .supermarket-featured-icon { background: var(--primary-soft); }
+    .supermarket-featured > div:nth-child(2) { flex: 1; min-width: 0; }
+    .supermarket-back {
+      justify-self: start;
+      min-height: 42px;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .supermarket-back:hover { background: var(--bg-card-alt); color: var(--text-main); }
+    .supermarket-department-hero {
+      --sm-accent: #21865e;
+      min-height: 138px;
+      border-left: 5px solid var(--sm-accent);
+      background: linear-gradient(110deg, color-mix(in srgb, var(--sm-accent) 9%, var(--bg-card)), var(--bg-card) 75%);
+    }
+    .supermarket-department-hero h1 { margin: 3px 0 5px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .supermarket-department-hero p { margin: 0; color: var(--text-muted); }
+    .supermarket-department-large-icon { width: 68px; height: 68px; font-size: 2.25rem; }
+    .supermarket-scenarios { display: grid; gap: 12px; }
+    .supermarket-scenario-card { transition: border-color .16s ease, transform .16s ease; }
+    .supermarket-scenario-card:hover { border-color: var(--primary-border); }
+    .supermarket-scenario-card.is-completed { border-left: 4px solid var(--success); }
+    .supermarket-scenario-icon {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 900;
+    }
+    .supermarket-scenario-card.is-completed .supermarket-scenario-icon { background: var(--success-soft); color: var(--success); }
+    .supermarket-scenario-copy { flex: 1; min-width: 0; }
+    .supermarket-scenario-copy h3 { margin: 3px 0; font-size: 1.02rem; }
+    .supermarket-scenario-copy p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+    .supermarket-activity-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .supermarket-activity-tools { display: flex; align-items: center; gap: 8px; }
+    .supermarket-activity-header h1 { margin: 3px 0 5px; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .supermarket-activity-header p { max-width: 760px; margin: 0; color: var(--text-muted); }
+    .supermarket-activity-count {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--primary);
+      font-size: 1.08rem;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+    .supermarket-activity-count span { color: var(--text-muted); font-size: .82rem; }
+    .supermarket-basket-badge {
+      min-width: 62px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 9px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+    .supermarket-basket-badge span { color: var(--primary); font-weight: 850; font-variant-numeric: tabular-nums; }
+    .supermarket-basket-badge.is-adding { animation: supermarketBasketAdd .34s ease-out; }
+    @keyframes supermarketBasketAdd {
+      45% { transform: translateY(-4px) scale(1.08); border-color: var(--primary); }
+    }
+    .supermarket-activity-progress {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--border-color);
+    }
+    .supermarket-activity-progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #087f5b, #5eb778);
+      transition: width .25s ease;
+    }
+    .supermarket-dialogue,
+    .supermarket-task-card {
+      min-width: 0;
+      padding: clamp(16px, 3vw, 24px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+    .supermarket-dialogue { display: flex; align-items: flex-start; gap: 14px; }
+    .supermarket-character {
+      flex: 0 0 auto;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      background: var(--primary-soft);
+      font-size: 1.65rem;
+    }
+    .supermarket-character-happy { animation: supermarketReaction .28s ease-out; background: var(--success-soft); }
+    .supermarket-character-thinking { animation: supermarketReaction .28s ease-out; background: var(--accent-soft); }
+    @keyframes supermarketReaction {
+      50% { transform: scale(1.08) rotate(-3deg); }
+    }
+    .supermarket-bubble { flex: 1; min-width: 0; }
+    .supermarket-speaker,
+    .supermarket-step-type {
+      display: inline-block;
+      color: var(--text-light);
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .supermarket-german {
+      margin: 4px 0 0;
+      color: var(--text-main);
+      font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .supermarket-translation { margin: 7px 0 0; color: var(--text-muted); }
+    .supermarket-translation-details { margin-top: 8px; color: var(--text-muted); }
+    .supermarket-translation-details summary,
+    .supermarket-vocab summary { min-height: 36px; display: flex; align-items: center; cursor: pointer; font-size: .86rem; font-weight: 700; }
+    .supermarket-translation-details p { margin: 3px 0 0; }
+    .supermarket-task { margin: 0; color: var(--text-main); font-size: 1rem; font-weight: 750; }
+    .supermarket-task-card > .supermarket-prompt,
+    .supermarket-product-description { margin: 8px 0 0; color: var(--text-muted); font-size: 1.04rem; font-weight: 750; }
+    .supermarket-listen-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      background: var(--primary-soft);
+    }
+    .supermarket-listen-icon { font-size: 1.4rem; }
+    .supermarket-listen-card > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .supermarket-listen-card small { color: var(--text-muted); font-size: .8rem; }
+    .supermarket-audio-button {
+      min-width: 98px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--primary-border);
+      border-radius: 11px;
+      background: var(--bg-card);
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .supermarket-transcript-toggle {
+      min-height: 40px;
+      margin-top: 10px;
+      padding: 6px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .supermarket-transcript {
+      display: grid;
+      gap: 4px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      background: var(--bg-card);
+    }
+    .supermarket-transcript span { color: var(--text-muted); font-size: .9rem; }
+    .supermarket-responses {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .supermarket-response {
+      min-width: 0;
+      min-height: 56px;
+      display: grid;
+      align-content: center;
+      gap: 5px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-align: left;
+      overflow-wrap: anywhere;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .supermarket-response:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .supermarket-response small { color: var(--text-muted); }
+    .supermarket-listening-options .supermarket-response { min-height: 52px; }
+    .supermarket-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .supermarket-product-option {
+      min-width: 0;
+      min-height: 132px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 6px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+      animation: supermarketEntrance .28s ease-out both;
+    }
+    .supermarket-product-option:nth-child(2) { animation-delay: 35ms; }
+    .supermarket-product-option:nth-child(3) { animation-delay: 70ms; }
+    .supermarket-product-option:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .supermarket-product-option strong { font-size: .93rem; overflow-wrap: anywhere; }
+    .supermarket-product-option small { color: var(--text-muted); }
+    .supermarket-product-emoji { font-size: 2rem; }
+    .supermarket-sentence-builder,
+    .supermarket-answer-form { display: grid; gap: 12px; }
+    .supermarket-sentence-answer {
+      min-height: 58px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px;
+      border: 1px dashed var(--primary-border);
+      border-radius: 13px;
+      background: var(--bg-card);
+      color: var(--text-light);
+    }
+    .supermarket-token {
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .supermarket-token:hover { border-color: var(--primary); }
+    .supermarket-token.is-selected { border-color: var(--primary-border); background: var(--primary-soft); color: var(--primary); }
+    .supermarket-token-bank { display: flex; flex-wrap: wrap; gap: 7px; }
+    .supermarket-check-button { justify-self: start; min-height: 44px; }
+    .supermarket-answer-form { max-width: 700px; }
+    .supermarket-answer-form label { font-weight: 750; }
+    .supermarket-answer-form .input-field { min-height: 48px; }
+    .supermarket-answer-form .btn { justify-self: start; min-height: 44px; }
+    .supermarket-hint {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--text-muted);
+      font-size: .88rem;
+    }
+    .supermarket-hint strong { color: var(--text-main); }
+    .supermarket-feedback {
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-card);
+      animation: supermarketFeedback .2s ease-out;
+    }
+    @keyframes supermarketFeedback { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .supermarket-feedback.is-correct { border-color: var(--success-border); background: var(--success-soft); }
+    .supermarket-feedback.is-incorrect { border-color: var(--accent-border); background: var(--accent-soft); }
+    .supermarket-feedback-heading { display: flex; align-items: center; gap: 11px; }
+    .supermarket-character-reaction {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--success);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+    .supermarket-feedback.is-incorrect .supermarket-character-reaction { color: var(--accent); }
+    .supermarket-feedback-heading > div { display: grid; gap: 2px; }
+    .supermarket-feedback-heading > div span { color: var(--text-muted); font-size: .88rem; }
+    .supermarket-reply-bubble {
+      display: grid;
+      gap: 4px;
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      animation: supermarketFeedback .22s ease-out;
+    }
+    .supermarket-reply-bubble > span { color: var(--text-light); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
+    .supermarket-reply-bubble small,
+    .supermarket-feedback-translation { color: var(--text-muted); }
+    .supermarket-correction { margin: 12px 0 4px; }
+    .supermarket-feedback-translation { margin: 6px 0; }
+    .supermarket-explanation { margin: 8px 0 14px; color: var(--text-muted); }
+    .supermarket-feedback > .btn { min-height: 44px; }
+    .supermarket-vocab {
+      padding: 0 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-card);
+    }
+    .supermarket-vocab > div { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 12px; }
+    .supermarket-vocab > div > span,
+    .supermarket-word-list > span {
+      min-width: 120px;
+      display: grid;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-card-alt);
+    }
+    .supermarket-vocab small,
+    .supermarket-word-list small { color: var(--text-muted); font-size: .8rem; }
+    .supermarket-completion { justify-items: center; }
+    .supermarket-completion-card {
+      width: min(100%, 780px);
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid var(--border-color);
+      border-radius: 23px;
+      background: var(--bg-card);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: supermarketCompletion .42s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes supermarketCompletion { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .supermarket-completion-mark {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 13px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 1.8rem;
+      font-weight: 900;
+      animation: supermarketReaction .32s ease-out;
+    }
+    .supermarket-completion-card h1 { margin: 5px 0; font-size: clamp(1.55rem, 4vw, 2.2rem); }
+    .supermarket-completion-intro { margin: 0 auto 18px; max-width: 560px; color: var(--text-muted); }
+    .supermarket-completion-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 18px 0; }
+    .supermarket-completion-stats > div { display: grid; gap: 3px; padding: 12px 7px; border-radius: 13px; background: var(--bg-card-alt); }
+    .supermarket-completion-stats strong { color: var(--primary); font-size: 1.25rem; }
+    .supermarket-completion-stats span { color: var(--text-muted); font-size: .78rem; }
+    .supermarket-listening-result,
+    .supermarket-no-mistakes { color: var(--text-muted); font-size: .88rem; }
+    .supermarket-result-section { margin: 17px 0; text-align: left; }
+    .supermarket-result-section h2 { margin: 0 0 9px; font-size: 1.02rem; }
+    .supermarket-word-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .supermarket-phrase-list { margin: 0; padding-left: 20px; color: var(--text-muted); }
+    .supermarket-phrase-list li { margin: 5px 0; overflow-wrap: anywhere; }
+    .supermarket-review-note { margin: 16px 0; padding: 13px; border-radius: 13px; background: var(--accent-soft); text-align: left; }
+    .supermarket-review-note p { margin: 4px 0 10px; color: var(--text-muted); }
+    .supermarket-completion-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+    .supermarket-completion-actions .btn { min-height: 44px; }
+    .supermarket-review-header { padding: 22px; border-radius: 19px; background: var(--bg-card); border: 1px solid var(--border-color); }
+    .supermarket-review-header h1 { margin: 5px 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .supermarket-review-header p { margin: 0; color: var(--text-muted); }
+    .supermarket-review-section { padding: 18px; border: 1px solid var(--border-color); border-radius: 17px; background: var(--bg-card); }
+    .supermarket-mistake-list { display: grid; gap: 9px; }
+    .supermarket-mistake { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--border-color); border-radius: 13px; background: var(--bg-card-alt); }
+    .supermarket-mistake h3 { margin: 3px 0; font-size: .97rem; }
+    .supermarket-mistake p { margin: 0 0 3px; color: var(--text-muted); font-size: .88rem; }
+    .supermarket-mistake small { color: var(--text-light); overflow-wrap: anywhere; }
+    .supermarket-mistake-count { color: var(--accent); font-size: .72rem; font-weight: 850; text-transform: uppercase; }
+    .supermarket-mistake .btn { flex: 0 0 auto; min-height: 42px; }
+    .supermarket-review-empty { margin: 0; color: var(--text-muted); }
+    .supermarket-learned-list > span { min-width: 150px; }
+    .supermarket-word-audio {
+      min-height: 36px;
+      justify-self: start;
+      padding: 5px 7px;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    @media (max-width: 760px) {
+      .supermarket-hero { grid-template-columns: minmax(0, 1fr) minmax(145px, .55fr); }
+      .supermarket-departments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .supermarket-learning-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .supermarket-review-link { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 520px) {
+      .supermarket-page { gap: 14px; }
+      .supermarket-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 22px 18px; }
+      .supermarket-hero-scene { min-height: 142px; }
+      .supermarket-hero-actions { align-items: stretch; }
+      .supermarket-hero-link { text-align: left; }
+      .supermarket-learning-bar { gap: 8px; padding: 12px; }
+      .supermarket-learning-bar span { font-size: .72rem; }
+      .supermarket-departments { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+      .supermarket-department { min-height: 86px; }
+      .supermarket-section-heading { align-items: flex-start; }
+      .supermarket-section-note { max-width: 130px; text-align: right; }
+      .supermarket-resume,
+      .supermarket-featured,
+      .supermarket-scenario-card { align-items: flex-start; flex-wrap: wrap; padding: 15px; }
+      .supermarket-resume > div,
+      .supermarket-scenario-copy,
+      .supermarket-featured > div:nth-child(2) { flex: 1 1 calc(100% - 60px); }
+      .supermarket-resume > .btn,
+      .supermarket-scenario-card > .btn { width: 100%; }
+      .supermarket-scenario-card > .btn { margin-left: 54px; width: calc(100% - 54px); }
+      .supermarket-featured > .btn { width: 100%; }
+      .supermarket-department-hero { align-items: flex-start; padding: 15px; }
+      .supermarket-department-large-icon { width: 54px; height: 54px; font-size: 1.8rem; }
+      .supermarket-activity-header { align-items: flex-start; }
+      .supermarket-dialogue { gap: 10px; padding: 15px; }
+      .supermarket-character { width: 42px; height: 42px; border-radius: 13px; font-size: 1.35rem; }
+      .supermarket-responses { grid-template-columns: minmax(0, 1fr); }
+      .supermarket-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .supermarket-listen-card { flex-wrap: wrap; }
+      .supermarket-listen-card > div { flex-basis: calc(100% - 48px); }
+      .supermarket-audio-button { width: 100%; }
+      .supermarket-mistake { align-items: flex-start; flex-direction: column; }
+      .supermarket-mistake .btn { width: 100%; }
+      .supermarket-completion-stats { gap: 6px; }
+      .supermarket-completion-stats > div { padding: 10px 4px; }
+      .supermarket-completion-stats span { font-size: .68rem; }
+      .supermarket-completion-actions { display: grid; }
+      .supermarket-completion-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .supermarket-page *,
+      .supermarket-page *::before,
+      .supermarket-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   

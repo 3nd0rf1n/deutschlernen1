@@ -70,7 +70,8 @@
       earlyBirdDate: '',
       listeningResults: [],
       listeningRecent: [],
-      adventureProgress: { completed: false, scene: 0, mode: 'choice', xpAwarded: false }
+      adventureProgress: { completed: false, scene: 0, mode: 'choice', xpAwarded: false },
+      supermarketProgress: null
     };
 
     let avatarDraft = null;
