@@ -1699,15 +1699,22 @@
       z-index: 3000;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding:
+        calc(24px + env(safe-area-inset-top))
+        calc(20px + env(safe-area-inset-right))
+        calc(24px + env(safe-area-inset-bottom))
+        calc(20px + env(safe-area-inset-left));
+      box-sizing: border-box;
       background:
-        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, .96) 0, rgba(235, 246, 238, .78) 18%, transparent 38%),
-        linear-gradient(145deg, #edf5ee 0%, #f8f7f1 52%, #eef3e9 100%);
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .92) 0, rgba(235, 246, 238, .46) 24%, transparent 44%),
+        #f4f7ef;
+      animation: loadingScreenIn .55s ease-out both;
+      overflow: hidden;
     }
     [data-theme="dark"] .loading-screen {
       background:
         radial-gradient(circle at 50% 22%, rgba(66, 184, 131, .12), transparent 36%),
-        linear-gradient(145deg, #111713 0%, #171e18 52%, #101510 100%);
+        #111713;
     }
     .loading-screen.hidden {
       opacity: 0;
@@ -1715,22 +1722,36 @@
       transition: opacity .38s ease, visibility .38s ease;
     }
     .loading-card {
+      position: relative;
       width: min(390px, 100%);
       text-align: center;
     }
-    .loading-panda-stage { display: grid; justify-items: center; }
+    .loading-panda-stage {
+      display: grid;
+      justify-items: center;
+      animation: loadingPandaReveal .72s cubic-bezier(.2,.75,.25,1) .12s both;
+    }
     .loading-panda {
       display: block;
-      width: min(420px, 90vw);
+      width: min(390px, 82vw);
+      max-height: 42vh;
       height: auto;
       aspect-ratio: 16 / 9;
       object-fit: contain;
-      margin: 0 auto 10px;
+      margin: 0 auto 18px;
     }
     .loading-brand-stage {
-      width: min(240px, 70vw);
-      margin: 0 auto;
+      position: absolute;
+      inset: 0;
+      width: min(220px, 62vw);
+      height: min(220px, 62vw);
+      margin: auto;
+      display: grid;
+      place-items: center;
       animation: loadingBrandReveal .55s cubic-bezier(.2,.85,.25,1) both;
+    }
+    .loading-screen.showing-brand .loading-panda-stage {
+      animation: loadingPandaOut .32s ease-in both;
     }
     .loading-brand-stage[hidden],
     .loading-panda-stage[hidden] { display: none !important; }
@@ -1745,12 +1766,29 @@
       from { opacity: 0; transform: scale(.94); }
       to { opacity: 1; transform: scale(1); }
     }
+    @keyframes loadingScreenIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes loadingPandaReveal {
+      from { opacity: 0; transform: scale(.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes loadingPandaOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(.97); }
+    }
+    @keyframes loadingDetailsIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .loading-progress-row {
       display: flex;
       align-items: center;
       gap: 10px;
       width: 100%;
       margin-bottom: 8px;
+      animation: loadingDetailsIn .48s ease-out .48s both;
     }
     .loading-progress-row .loading-track {
       flex: 1;
@@ -1764,30 +1802,41 @@
       font-variant-numeric: tabular-nums;
     }
     .loading-status {
-      min-height: 24px;
+      min-height: 22px;
       margin: 0 !important;
       color: var(--text-muted);
-      font-size: .86rem;
+      font-size: .82rem;
+      line-height: 1.35;
+      animation: loadingDetailsIn .48s ease-out .68s both;
     }
     .loading-screen.has-error .loading-panda,
     .loading-screen.has-error .loading-progress-row,
     .loading-screen.has-error .loading-message { display: none !important; }
     .loading-screen.has-error .loading-status { color: var(--danger); }
     @media (prefers-reduced-motion: reduce) {
+      .loading-screen,
+      .loading-panda-stage,
+      .loading-progress-row,
+      .loading-status,
       .loading-brand-stage { animation: none; }
+      .loading-message,
+      .loading-screen.hidden,
+      .loading-fill { transition: none; }
     }
     .loading-track {
-      height: 7px;
+      height: 8px;
       overflow: hidden;
       border-radius: 99px;
-      background: var(--border-color);
+      background: rgba(16, 185, 129, .12);
+      box-shadow: inset 0 1px 2px rgba(16, 185, 129, .08);
     }
     .loading-fill {
       width: 0%;
       height: 100%;
       border-radius: 99px;
-      background: var(--primary);
-      transition: width .1s linear;
+      background: linear-gradient(90deg, #34d399 0%, #10b981 58%, #6ee7b7 100%);
+      box-shadow: 0 0 10px rgba(16, 185, 129, .18);
+      transition: width .28s cubic-bezier(.2,.75,.25,1);
     }
     .loading-message {
       height: 24px;
@@ -1804,6 +1853,49 @@
     .loading-message.changing { opacity: 0; transform: translateY(3px); }
     .loading-retry { margin: 18px auto 0; }
     .loading-retry[hidden] { display: none !important; }
+
+    @media (max-width: 480px) {
+      .loading-screen {
+        padding-top: calc(16px + env(safe-area-inset-top));
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+      .loading-card {
+        width: min(350px, 100%);
+      }
+      .loading-panda {
+        width: min(350px, 86vw);
+        max-height: 38vh;
+        margin-bottom: 14px;
+      }
+      .loading-progress-row {
+        gap: 8px;
+      }
+      .loading-percent {
+        min-width: 38px;
+        font-size: .75rem;
+      }
+      .loading-status,
+      .loading-message {
+        font-size: .78rem;
+      }
+    }
+
+    @media (max-height: 560px) {
+      .loading-panda {
+        width: min(300px, 78vw);
+        max-height: 34vh;
+        margin-bottom: 8px;
+      }
+      .loading-brand-stage {
+        width: min(180px, 52vw);
+        height: min(180px, 52vw);
+      }
+      .loading-message {
+        height: 20px;
+        min-height: 20px;
+        margin-top: 4px !important;
+      }
+    }
 
     body.lesson-test-mode,
     body.exam-mode {

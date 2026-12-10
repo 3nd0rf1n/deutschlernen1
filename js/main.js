@@ -3796,18 +3796,16 @@
     let loadingProgressTarget = 0;
     let appInitializationReady = false;
     let appLoadingStartedAt = 0;
-    const MIN_LOADING_DURATION = 3400;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MIN_LOADING_DURATION = prefersReducedMotion ? 300 : 900;
+    const LOGO_STAGE_DURATION = prefersReducedMotion ? 300 : 760;
     const LOADING_MESSAGES = [
-      'Кожен день — ще один крок до вільної німецької.',
-      'Маленькі кроки ведуть до великих результатів.',
-      'Твоя наступна німецька перемога вже близько.',
-      'Навчайся у власному темпі.',
-      'Помилки — це частина навчання.',
-      'Сьогодні ти знаєш більше, ніж учора.',
-      'Нова мова відкриває нові можливості.',
-      'DeutschLernen — твій шлях до впевненої німецької.',
-      'Не поспішай. Головне — рухатися вперед.',
-      'Кожне нове слово наближає тебе до мети.'
+      'Готуємо твої уроки...',
+      'Збираємо навчальні матеріали...',
+      'Перевіряємо твій прогрес...',
+      'Готуємо DeutschLernen для тебе...',
+      'Маленькі кроки ведуть до великих результатів...',
+      'Твоя наступна німецька перемога вже близько...'
     ];
 
     function setLoadingProgress(percent, text) {
@@ -3894,22 +3892,27 @@
       const label = document.getElementById('loadingText');
       const pandaStage = document.getElementById('loadingPandaStage');
       const brandStage = document.getElementById('loadingBrandStage');
-      if (label) label.textContent = 'Готово';
+      if (label) label.textContent = 'Усе готово.';
       stopLoadingMessages();
-      if (pandaStage) pandaStage.hidden = true;
       if (brandStage) {
         brandStage.hidden = false;
         brandStage.setAttribute('aria-hidden', 'false');
       }
       if (loader) loader.classList.add('showing-brand');
       window.setTimeout(() => {
+        if (pandaStage) pandaStage.hidden = true;
+      }, prefersReducedMotion ? 80 : 320);
+      window.setTimeout(() => {
         if (loader) {
           loader.classList.add('hidden');
           window.setTimeout(() => {
             loader.hidden = true;
-          }, 420);
+          }, 380);
         }
-      }, 850);
+        if (typeof AppRouter !== 'undefined') {
+          AppRouter.navigate('home');
+        }
+      }, LOGO_STAGE_DURATION);
     }
 
     function completeAppLoadingWhenReady() {
@@ -3918,7 +3921,7 @@
       const remaining = Math.max(0, MIN_LOADING_DURATION - elapsed);
       window.clearTimeout(appInitializationTimer);
       appInitializationTimer = window.setTimeout(() => {
-        setLoadingProgress(100, 'Готово');
+        setLoadingProgress(100, 'Усе готово.');
       }, remaining);
     }
 
@@ -3950,7 +3953,10 @@
       const loader = document.getElementById('loadingScreen');
       const pandaStage = document.getElementById('loadingPandaStage');
       const brandStage = document.getElementById('loadingBrandStage');
-      if (loader) loader.classList.remove('has-error', 'showing-brand');
+      if (loader) {
+        loader.hidden = false;
+        loader.classList.remove('hidden', 'has-error', 'showing-brand');
+      }
       if (pandaStage) pandaStage.hidden = false;
       if (brandStage) {
         brandStage.hidden = true;
@@ -3964,40 +3970,25 @@
       const existingRetry = document.getElementById('loadingRetry');
       if (existingRetry) existingRetry.remove();
       startLoadingProgress();
-      setLoadingProgress(1, 'Перевіряємо налаштування та прогрес…');
+      setLoadingProgress(1, 'Готуємо твої уроки...');
       startLoadingMessages();
       try {
         new ModalManager();
         loadState();
-        if (appState.examDraft && appState.examDraft.questions) {
-          examState = {
-            level: appState.examDraft.level,
-            status: 'running',
-            questions: appState.examDraft.questions,
-            index: appState.examDraft.index || 0,
-            answers: appState.examDraft.answers || [],
-            startedAt: appState.examDraft.startedAt || Date.now(),
-            submitted: false
-          };
-        }
-        setLoadingProgress(42, 'Відновлюємо навчальний прогрес…');
+        setLoadingProgress(42, 'Перевіряємо твій прогрес...');
         SettingsManager.load();
         new NotificationManager();
         AchievementManager.sync();
-        setLoadingProgress(68, 'Підготовляємо інтерфейс…');
+        setLoadingProgress(68, 'Збираємо навчальні матеріали...');
         initAuth();
         if (localStorage.getItem(AUTH_KEY) === 'true') {
           setAuthenticated(true);
           renderDrawerMenu();
-          renderCurrentView();
-          const current = SECTIONS.find(item => item.id === appState.currentSection);
-          if (!current && !APP_ROUTES.includes(appState.currentSection)) appState.currentSection = 'home';
-          AppRouter.navigate(appState.currentSection);
+          AppRouter.navigate('home');
           if (!appState.listeningRecent || appState.listeningRecent.length === 0) selectListeningQuestion();
           showMajorUpdateMigration();
-          if (examState.status === 'running') enterExamMode();
         }
-        setLoadingProgress(88, 'Майже готово…');
+        setLoadingProgress(88, 'Готуємо DeutschLernen для тебе...');
         const logo = new Image();
         logo.onload = () => {
           window.clearTimeout(loadingWatchdogTimer);
@@ -4014,7 +4005,6 @@
         failAppInitialization('Не вдалося підготувати застосунок. Спробуйте ще раз.');
       }
     }
-
     function retryAppInitialization() {
       const retry = document.getElementById('loadingRetry');
       if (retry) retry.hidden = true;

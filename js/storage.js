@@ -599,7 +599,7 @@
           loadState();
           SettingsManager.apply();
           renderDrawerMenu();
-          AppRouter.navigate(appState.currentSection);
+          AppRouter.navigate('home');
         } else {
           document.getElementById('authError').classList.add('show');
         }
