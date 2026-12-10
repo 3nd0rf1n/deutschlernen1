@@ -10,20 +10,26 @@
       const dailyMinutes = Math.floor(dailyActivity.seconds / 60);
       const dailyTimePercent = Math.min(100, Math.round(dailyMinutes / appSettings.learning.dailyGoal * 100));
       const dailyWordsPercent = Math.min(100, Math.round(dailyActivity.newWords.length / appSettings.learning.newWordsPerDay * 100));
+      const streak = LearningStreakManager.getStats();
       return `
         <div class="view-animate">
           <div class="hero-card">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
               ${getAvatarMarkup(appState.avatar, 'user-avatar')}
-              <span class="badge badge-hero">DEUTSCH LERNEN · ${profileStats.level}</span>
+              <span class="badge badge-hero">${escapeHtml(profileStats.level)} · ${streak.current} дн. поспіль</span>
             </div>
-            <h1>Продовжуйте свій шлях, ${escapeHtml(appState.profileName)}</h1>
-            <p>Короткі уроки, практичні вправи та персональний прогрес — усе для впевненої німецької A1–A2.</p>
+            <h1>Вітаємо, ${escapeHtml(appState.profileName)}</h1>
+            <p>Ключова мета сьогодні — пройти 15 хвилин практики та повторити нові слова.</p>
             <button class="btn btn-white" onclick="continueLearning()">
               Продовжити навчання →
             </button>
           </div>
-
+          <div class="stat-grid" style="margin:16px 0">
+            <div class="stat-box"><div class="stat-val">${doneCount}/${totalLessons}</div><div class="stat-lbl">Уроків завершено</div></div>
+            <div class="stat-box"><div class="stat-val">${profileStats.learnedWords}</div><div class="stat-lbl">Вивчених слів</div></div>
+            <div class="stat-box"><div class="stat-val">${profileStats.xp}</div><div class="stat-lbl">Накопичено XP</div></div>
+            <div class="stat-box"><div class="stat-val">${dailyMinutes} хв</div><div class="stat-lbl">Сьогодні навчаєтесь</div></div>
+          </div>
           <div class="dashboard-grid">
             <div class="progress-wrap">
             <div class="progress-header">
@@ -1252,7 +1258,19 @@
     }
 
     function startLessonTest(lessonId) {
-      const questions = (LESSON_TESTS[lessonId] || []).map(q => ({
+      const difficulty = appSettings.learning.difficulty || 'medium';
+      let source = (LESSON_TESTS[lessonId] || []).slice();
+      let questions;
+      if (difficulty === 'easy') {
+        questions = source.slice(0, 6);
+      } else if (difficulty === 'hard') {
+        questions = shuffleArray(source).map(question => question.type === 'choice'
+          ? { ...question, type: 'input', options: undefined, exp: question.exp }
+          : { ...question });
+      } else {
+        questions = shuffleArray(source).slice(0, Math.min(8, source.length));
+      }
+      questions = questions.map(q => ({
         ...q,
         options: q.options ? shuffleArray(q.options) : (q.type === 'boolean' ? ['Так', 'Ні'] : undefined)
       }));
@@ -1262,7 +1280,8 @@
         index: 0,
         answers: new Array(questions.length).fill(null),
         feedback: null,
-        textAnswer: ''
+        textAnswer: '',
+        difficulty
       };
       renderCurrentView();
     }
@@ -1275,7 +1294,10 @@
       const normalized = String(answer).trim().toLowerCase();
       const correct = normalized === String(question.ans).trim().toLowerCase();
       state.answers[state.index] = answer;
-      state.feedback = { correct, explanation: question.exp };
+      state.feedback = {
+        correct,
+        explanation: state.difficulty === 'hard' ? '' : question.exp
+      };
       renderCurrentView();
     }
 
@@ -1303,15 +1325,25 @@
       const percent = Math.round(correct / state.questions.length * 100);
       if (!appState.lessonResults) appState.lessonResults = {};
       if (!appState.lessonResults[lessonId]) appState.lessonResults[lessonId] = { history: [], best: null };
+      if (!appState.lessonDifficultyResults) appState.lessonDifficultyResults = {};
+      if (!appState.lessonDifficultyResults[lessonId]) appState.lessonDifficultyResults[lessonId] = {};
+      const difficulty = state.difficulty || appSettings.learning.difficulty || 'medium';
       appState.lessonResults[lessonId].history.unshift({
         percent,
         correct,
         total: state.questions.length,
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
+        difficulty
       });
       appState.lessonResults[lessonId].history = appState.lessonResults[lessonId].history.slice(0, 10);
       appState.lessonResults[lessonId].best = Math.max(appState.lessonResults[lessonId].best || 0, percent);
-      if (percent === 100) {
+      const levelResult = appState.lessonDifficultyResults[lessonId][difficulty] || { history: [], best: 0 };
+      levelResult.history.unshift({ percent, correct, total: state.questions.length, date: new Date().toISOString() });
+      levelResult.history = levelResult.history.slice(0, 10);
+      levelResult.best = Math.max(levelResult.best || 0, percent);
+      appState.lessonDifficultyResults[lessonId][difficulty] = levelResult;
+      const passingThreshold = appSettings.learning.passingThreshold || 80;
+      if (difficulty === 'medium' && percent >= passingThreshold) {
         if (!appState.completedLessons.includes(lessonId)) appState.completedLessons.push(lessonId);
         XPManager.award(`lesson-complete:${lessonId}`, 100);
         LearningActivityManager.recordLesson(lessonId);
@@ -1342,9 +1374,17 @@
       let body = '';
 
       if (!state) {
+        const levelResults = appState.lessonDifficultyResults && appState.lessonDifficultyResults[lessonId]
+          ? appState.lessonDifficultyResults[lessonId] : {};
+        const levelSummary = ['easy', 'medium', 'hard'].map(level => {
+          const best = levelResults[level] && levelResults[level].best;
+          const label = level === 'easy' ? 'Легкий' : level === 'medium' ? 'Середній' : 'Тяжкий';
+          return `<div class="level-summary ${best >= (level === 'medium' ? 80 : 0) ? 'passed' : ''}"><strong>${label}</strong><span>${best !== undefined ? `Найкраще: ${best}%` : 'Ще не пройдено'}</span></div>`;
+        }).join('');
         body = `
           ${renderDifficultyControl('lesson-test')}
-          <p>Перевірте знання теми за 10 запитаннями. Порядок запитань і варіантів змінюється кожного разу.</p>
+          <div class="level-summary-grid">${levelSummary}</div>
+          <p>Легкий рівень знайомить із темою, середній дає доступ до наступного уроку від ${appSettings.learning.passingThreshold || 80}%, а тяжкий перевіряє самостійне застосування знань.</p>
           ${result ? `<p><strong>Найкращий результат:</strong> ${result.best}%</p>` : '<p>Цей урок ще не проходився.</p>'}
           <button class="btn btn-primary btn-block" onclick="startLessonTest('${lessonId}')">📝 Почати тест уроку</button>
         `;
@@ -1424,7 +1464,7 @@
         <div class="lesson-footer">
           ${renderLessonTest(currentId)}
           <div class="lesson-unlock-status ${isCompleted ? 'complete' : ''}">
-            ${isCompleted ? '✅ Урок завершено тестом на 100%' : '🔒 Завершіть фінальний тест цього уроку на 100%, щоб відкрити наступний'}
+            ${isCompleted ? '✅ Середній рівень успішно пройдено' : `🔒 Наберіть щонайменше ${appSettings.learning.passingThreshold || 80}% на середньому рівні, щоб відкрити наступний урок`}
           </div>
 
           <div class="lesson-nav-row">
@@ -1457,11 +1497,18 @@
               ${lessons.map((section, index) => {
                 const done = appState.completedLessons.includes(section.id);
                 const result = appState.lessonResults[section.id];
+                const levels = appState.lessonDifficultyResults && appState.lessonDifficultyResults[section.id]
+                  ? appState.lessonDifficultyResults[section.id] : {};
+                const levelText = ['easy', 'medium', 'hard'].map(level => {
+                  const best = levels[level] && levels[level].best;
+                  const label = level === 'easy' ? 'Л' : level === 'medium' ? 'С' : 'Т';
+                  return best !== undefined ? `${label}: ${best}%` : `${label}: —`;
+                }).join(' · ');
                 const unlocked = isLessonUnlocked(section.id);
                 const previousIndex = index - 1;
-                const lockedReason = previousIndex >= 0 ? `Потрібні 100% у тесті «${lessons[previousIndex].title}»` : '';
+                const lockedReason = previousIndex >= 0 ? `Потрібно ${appSettings.learning.passingThreshold || 80}% на С середнього рівня уроку «${lessons[previousIndex].title}»` : '';
                 return `<button class="topic-card ${done ? 'completed' : ''} ${unlocked ? '' : 'locked'}" onclick="${unlocked ? `navigateTo('${section.id}')` : `showLockedLesson('${escapeQuotes(section.id)}')`}">
-                  <span class="topic-info"><h4>${String(index + 1).padStart(2, '0')} · ${escapeHtml(section.title)}</h4><span>${escapeHtml(section.short)}${result ? ` · найкращий тест ${result.best}%` : ''}</span></span>
+                  <span class="topic-info"><h4>${String(index + 1).padStart(2, '0')} · ${escapeHtml(section.title)}</h4><span>${escapeHtml(section.short)}${result ? ` · ${levelText}` : ' · Ще не пройдено'}</span></span>
                   <span class="topic-status">${done ? '✓' : unlocked ? '→' : '🔒'}</span>
                   ${unlocked ? '' : `<span class="lesson-lock-reason">${escapeHtml(lockedReason)}</span>`}
                 </button>`;
@@ -1623,7 +1670,7 @@
     }
 
     function renderDifficultyControl(context) {
-      const labels = { easy: 'Легкий', medium: 'Нормальний', hard: 'Складний' };
+      const labels = { easy: 'Легкий', medium: 'Середній', hard: 'Тяжкий' };
       return `<div class="difficulty-control" aria-label="Вибір складності">
         ${Object.entries(labels).map(([value, label]) => `<button type="button" class="${appSettings.learning.difficulty === value ? 'active' : ''}" onclick="setLearningDifficulty('${value}', '${escapeQuotes(context)}')">${label}</button>`).join('')}
       </div>`;
@@ -1651,7 +1698,7 @@
         examState = { level: '', status: 'intro', questions: [], index: 0, answers: [] };
       }
       renderCurrentView();
-      ShowNotification('info', 'Складність змінено', `Обрано рівень: ${difficulty === 'easy' ? 'Легкий' : difficulty === 'hard' ? 'Складний' : 'Нормальний'}.`);
+      ShowNotification('info', 'Складність змінено', `Обрано рівень: ${difficulty === 'easy' ? 'Легкий' : difficulty === 'hard' ? 'Тяжкий' : 'Середній'}.`);
     }
 
     const SUPERMARKET_SCENES = [
@@ -1881,29 +1928,127 @@
     }
 
     let examState = { level: '', status: 'intro', questions: [], index: 0, answers: [] };
+    function enterExamMode() {
+      document.body.classList.add('exam-mode');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    function openExamPreparation(level) {
+      ModalManager.open(`Підготовка до іспиту ${level}`, `
+        <p>Іспит містить 10 запитань і проходить в окремому повноекранному режимі.</p>
+        <ul>
+          <li>Навігація та розділи навчання будуть приховані.</li>
+          <li>Відповіді перевіряться лише після фінальної відправки.</li>
+          <li>Підказки й правильні розв’язки недоступні під час іспиту.</li>
+          <li>Тривалість і прогрес збережуться у спідоменту перезавантаження.</li>
+        </ul>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="ModalManager.close()">Пізніше</button>
+          <button class="btn btn-primary" onclick="ModalManager.close(); startExam('${level}')">Почати іспит</button>
+        </div>
+      `, { dismissible: false });
+    }
+    function openLeaveExamConfirmation() {
+      if (examState.status !== 'running') return;
+      ModalManager.open('Вийти з іспиту?', `
+        <p>Незавершений іспит буде скасовано. Результат не буде зараховано.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="ModalManager.close()">Продовжити іспит</button>
+          <button class="btn btn-danger" onclick="leaveExam()">Вийти з іспиту</button>
+        </div>
+      `, { dismissible: false });
+    }
+    function leaveExam() {
+      examState = { level: '', status: 'intro', questions: [], index: 0, answers: [] };
+      appState.examDraft = null;
+      exitExamMode();
+      ModalManager.close();
+      navigateTo('exam-a1');
+    }
+    function exitExamMode() {
+      document.body.classList.remove('exam-mode');
+      appState.examDraft = null;
+      saveState();
+    }
+    window.addEventListener('beforeunload', event => {
+      if (examState.status === 'running') {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
     function startExam(level) {
       const categories = level === 'A1' ? ['haben-sein', 'prasens', 'articles-cases'] : ['perfekt', 'grammar-mix'];
       let pool = EXERCISES_DB.filter(item => categories.includes(item.cat));
       if (pool.length < 10) pool = EXERCISES_DB.slice();
-      const reverse = appSettings.learning.difficulty === 'hard';
-      pool = reverse ? pool.reverse() : shuffleArray(pool);
-      examState = { level, status: 'running', questions: pool.slice(0, 10), index: 0, answers: new Array(10).fill('') };
+      const difficulty = appSettings.learning.difficulty || 'medium';
+      pool = difficulty === 'hard' ? pool.reverse() : shuffleArray(pool);
+      const questionCount = difficulty === 'easy' ? 8 : 10;
+      let questions = pool.slice(0, questionCount);
+      if (difficulty === 'hard') {
+        questions = questions.map(question => question.type === 'choice'
+          ? { ...question, type: 'input', options: undefined }
+          : { ...question });
+      }
+      examState = { level, status: 'running', difficulty, questions, index: 0, answers: new Array(questionCount).fill(''), startedAt: Date.now(), submitted: false };
+      appState.examDraft = { level, questions: examState.questions, index: 0, answers: examState.answers, startedAt: examState.startedAt };
+      enterExamMode();
+      saveState();
       renderCurrentView();
     }
     function examAnswer(answer) {
       examState.answers[examState.index] = String(answer || '');
+      if (appState.examDraft) appState.examDraft.answers = examState.answers;
+      saveState();
       renderCurrentView();
     }
     function examStep(delta) {
+      if (delta < 0) return;
       const next = examState.index + delta;
-      if (next >= 0 && next < examState.questions.length) { examState.index = next; renderCurrentView(); }
-      else if (next >= examState.questions.length) finishExam();
+      if (next >= 0 && next < examState.questions.length) {
+        examState.index = next;
+        if (appState.examDraft) appState.examDraft.index = next;
+        saveState();
+        renderCurrentView();
+      }
+      else if (next >= examState.questions.length) requestExamSubmission();
+    }
+    function requestExamSubmission() {
+      if (examState.status !== 'running' || examState.submitted) return;
+      const unanswered = examState.answers.filter(answer => !String(answer || '').trim()).length;
+      ModalManager.open('Завершити іспит?', `
+        <p>${unanswered ? `Залишилось без відповіді: <strong>${unanswered}</strong>.` : 'Усі запитання отримали відповідь.'}</p>
+        <p>Після підтвердження змінити відповіді буде неможливо.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="ModalManager.close()">Продовжити іспит</button>
+          <button class="btn btn-primary" onclick="ModalManager.close(); confirmExamSubmission()">Підтвердити та завершити</button>
+        </div>
+      `, { dismissible: false });
+    }
+    function confirmExamSubmission() {
+      if (examState.status !== 'running' || examState.submitted) return;
+      examState.submitted = true;
+      finishExam();
+    }
+    function examTextAnswer(answer) {
+      examState.answers[examState.index] = String(answer || '');
+      if (appState.examDraft) appState.examDraft.answers = examState.answers;
+      saveState();
     }
     function finishExam() {
+      if (examState.status !== 'running') return;
       const earnedBefore = getEarnedAchievements();
       const correct = examState.questions.reduce((count, item, index) =>
         count + ((examState.answers[index] || '').trim().toLowerCase() === item.ans.toLowerCase() ? 1 : 0), 0);
-      const result = { level: examState.level, correct, total: examState.questions.length, percent: Math.round(correct / examState.questions.length * 100), date: new Date().toISOString() };
+      const elapsedSeconds = Math.max(0, Math.round((Date.now() - (examState.startedAt || Date.now())) / 1000));
+      const percent = Math.round(correct / examState.questions.length * 100);
+      const result = {
+        level: examState.level,
+        correct,
+        total: examState.questions.length,
+        percent,
+        date: new Date().toISOString(),
+        elapsedSeconds,
+        passed: percent >= 65
+      };
       appState.examHistory.unshift(result);
       appState.examHistory = appState.examHistory.slice(0, 50);
       if (appState.bestTestScore === null || result.percent > appState.bestTestScore) appState.bestTestScore = result.percent;
@@ -1911,6 +2056,7 @@
       const xpEarned = XPManager.award(`exam:${result.level}`, 15 + Math.round(result.percent * 0.3));
       LearningActivityManager.recordLesson(`exam:${result.level}`);
       recordMeaningfulLearning();
+      exitExamMode();
       saveState();
       AchievementManager.notifyNew(earnedBefore);
       ShowNotification(result.percent >= 65 ? 'success' : 'info', `Іспит ${result.level}: ${result.percent}%`, `${result.correct} із ${result.total} відповідей правильні.`);
@@ -1925,18 +2071,24 @@
         const selected = examState.answers[examState.index];
         const answerUi = q.type === 'choice'
           ? q.options.map(option => `<button class="option-btn ${selected === option ? 'selected' : ''}" onclick="examAnswer('${escapeQuotes(option)}')">${escapeHtml(option)}</button>`).join('')
-          : `<input class="input-field" value="${escapeHtml(selected)}" oninput="examState.answers[examState.index] = this.value" placeholder="Введіть відповідь…">`;
-        return `<div class="view-animate"><div class="card"><span class="badge">Іспит ${level} · ${examState.index + 1}/${examState.questions.length}</span><h1>${escapeHtml(q.q)}</h1>${answerUi}
-          <div class="lesson-nav-row" style="margin-top:14px"><button class="btn btn-outline" onclick="examStep(-1)" ${examState.index === 0 ? 'disabled' : ''}>← Назад</button><button class="btn btn-primary" onclick="examStep(1)">${examState.index === examState.questions.length - 1 ? 'Завершити іспит' : 'Далі →'}</button></div></div></div>`;
+          : `<input class="input-field" value="${escapeHtml(selected)}" oninput="examTextAnswer(this.value)" placeholder="Введіть відповідь…" autocomplete="off">`;
+        return `<div class="exam-shell"><div class="exam-shell-header"><strong>Іспит ${level}</strong><span>${examState.index + 1} / ${examState.questions.length}</span><button class="btn btn-outline" type="button" onclick="openLeaveExamConfirmation()">Вийти</button></div><div class="progress-track"><div class="progress-fill" style="width:${Math.round(((examState.index + 1) / examState.questions.length) * 100)}%"></div></div><section class="exam-question-card" style="margin-top:18px"><span class="badge">Завдання ${examState.index + 1}</span><h1>${escapeHtml(q.q)}</h1>${answerUi}<div class="lesson-nav-row" style="margin-top:20px"><button class="btn btn-primary" onclick="examStep(1)">${examState.index === examState.questions.length - 1 ? 'Завершити іспит' : 'Наступне запитання →'}</button></div></section></div>`;
       }
       if (examState.status === 'finished' && examState.level === level) {
-        return `<div class="view-animate"><div class="card"><span class="badge badge-success">Результат іспиту ${level}</span><h1>${examState.result.percent}%</h1><p>${examState.result.correct} правильних відповідей із ${examState.result.total}.</p>
-          <button class="btn btn-primary" onclick="startExam('${level}')">Спробувати ще раз</button> <button class="btn btn-outline" onclick="navigateTo('exam-history')">Історія результатів</button></div></div>`;
+        const errors = examState.questions.map((item, index) => {
+          const answer = examState.answers[index] || '';
+          const correct = answer.trim().toLowerCase() === String(item.ans).trim().toLowerCase();
+          return correct ? '' : `<div class="exam-error-item wrong"><strong>${escapeHtml(item.q)}</strong><p>Ваша відповідь: ${escapeHtml(answer || 'Немає відповіді')}</p><p>Правильно: <strong>${escapeHtml(item.ans)}</strong></p><p>${escapeHtml(item.exp)}</p></div>`;
+        }).join('');
+        const timeMinutes = Math.floor((examState.result.elapsedSeconds || 0) / 60);
+        const timeSeconds = (examState.result.elapsedSeconds || 0) % 60;
+        return `<div class="view-animate"><div class="card"><span class="${examState.result.passed ? 'badge badge-success' : 'badge'}">Результат іспиту ${level} · ${examState.result.passed ? 'Здано' : 'Не здано'}</span><h1>${examState.result.percent}%</h1><p>${examState.result.correct} правильних відповідей із ${examState.result.total}. Час: ${timeMinutes} хв ${timeSeconds} с.</p><div class="exam-error-list">${errors || '<div class="exam-error-item"><strong>Усі відповіді правильні.</strong></div>'}</div>
+          <div class="modal-actions"><button class="btn btn-outline" onclick="navigateTo('exam-history')">Історія результатів</button><button class="btn btn-primary" onclick="openExamPreparation('${level}')">Спробувати ще раз</button></div></div></div>`;
       }
       return `<div class="view-animate"><div class="card"><span class="badge">Перевірка знань</span><h1>Іспит ${level}</h1><p>10 випадкових завдань з матеріалів курсу. Ваш результат буде записано в історію іспитів.</p>
         ${renderDifficultyControl('exam')}
-        <ul><li>Відповіді можна змінювати до завершення.</li><li>Іспит A${level === 'A1' ? '1' : '2'} використовує вправи відповідного рівня.</li></ul>
-        <button class="btn btn-primary" onclick="startExam('${level}')">Почати іспит</button></div></div>`;
+        <ul><li>Питання проходять у прямому порядку.</li><li>Іспит A${level === 'A1' ? '1' : '2'} використовує вправи відповідного рівня.</li></ul>
+        <button class="btn btn-primary" onclick="openExamPreparation('${level}')">Підготуватися до іспиту</button></div></div>`;
     }
 
     function renderExamHistoryView() {
@@ -2593,6 +2745,10 @@
 
     class AppRouter {
       static navigate(sectionId) {
+        if (examState.status === 'running' && sectionId !== 'exam-a1' && sectionId !== 'exam-a2') {
+          ShowNotification('warning', 'Іспит триває', 'Спочатку завершіть або підтвердьте вихід з іспиту.');
+          return false;
+        }
         const section = SECTIONS.find(item => item.id === sectionId);
         const isRoute = APP_ROUTES.includes(sectionId);
         if (!section && !isRoute) return false;
@@ -2600,7 +2756,8 @@
           const lessons = SECTIONS.filter(item => item.isLesson);
           const index = lessons.findIndex(item => item.id === sectionId);
           const previous = lessons[index - 1];
-          ShowNotification('warning', 'Урок заблоковано', `Для доступу потрібно набрати 100% у фінальному тесті уроку «${previous.title}».`);
+          const threshold = appSettings.learning.passingThreshold || 80;
+          ShowNotification('warning', 'Урок заблоковано', `Для доступу потрібно набрати щонайменше ${threshold}% на середньому рівні тесту уроку «${previous.title}».`);
           return false;
         }
         if (ModalManager.isOpen()) ModalManager.close();
@@ -3046,6 +3203,8 @@
         appState.bestTestScore = null;
         appState.exerciseScore = { correct: 0, total: 0 };
         appState.lessonResults = {};
+        appState.lessonDifficultyResults = {};
+        appState.examDraft = null;
         appState.vocabularyKnown = [];
         appState.mistakes = [];
         appState.examHistory = [];
@@ -3161,6 +3320,7 @@
         appSettings.learning.dailyGoal = Math.max(5, Math.min(120, Math.round(Number(appSettings.learning.dailyGoal) / 5) * 5 || defaults.learning.dailyGoal));
         appSettings.learning.newWordsPerDay = Math.max(1, Math.min(50, Math.round(Number(appSettings.learning.newWordsPerDay)) || defaults.learning.newWordsPerDay));
         appSettings.learning.difficulty = allowed(appSettings.learning.difficulty, ['easy', 'medium', 'hard'], defaults.learning.difficulty);
+        appSettings.learning.passingThreshold = Math.max(50, Math.min(100, Math.round(Number(appSettings.learning.passingThreshold) || defaults.learning.passingThreshold)));
         appSettings.learning.xpAnimations = Boolean(appSettings.learning.xpAnimations);
         appSettings.audio.pronunciation = Boolean(appSettings.audio.pronunciation);
         appSettings.audio.speechRate = Math.max(0.6, Math.min(1.4, Number(appSettings.audio.speechRate) || defaults.audio.speechRate));
@@ -3521,23 +3681,100 @@
       else ShowNotification('success', 'Оновлення активовано', 'Попередній прогрес збережено.');
     }
 
+    let appInitializationTimer = null;
+    let appInitializationReady = false;
+    let appLoadingStartedAt = 0;
+    const MIN_LOADING_DURATION = 2800;
+
+    function setLoadingProgress(percent, text) {
+      const fill = document.getElementById('loadingFill');
+      const label = document.getElementById('loadingText');
+      if (fill) fill.style.width = `${Math.max(8, Math.min(100, percent))}%`;
+      if (label) label.textContent = text;
+    }
+
+    function finishAppInitialization() {
+      const loader = document.getElementById('loadingScreen');
+      setLoadingProgress(100, 'Готово');
+      window.setTimeout(() => {
+        if (loader) {
+          loader.classList.add('hidden');
+          window.setTimeout(() => {
+            loader.hidden = true;
+          }, 420);
+        }
+      }, 220);
+    }
+
+    function completeAppLoadingWhenReady() {
+      if (!appInitializationReady) return;
+      const elapsed = Date.now() - appLoadingStartedAt;
+      const remaining = Math.max(0, MIN_LOADING_DURATION - elapsed);
+      window.clearTimeout(appInitializationTimer);
+      appInitializationTimer = window.setTimeout(finishAppInitialization, remaining);
+    }
+
+    function initializeApp() {
+      appLoadingStartedAt = Date.now();
+      appInitializationReady = false;
+      const retry = document.getElementById('loadingRetry');
+      if (retry) retry.hidden = true;
+      setLoadingProgress(18, 'Завантажуємо налаштування…');
+      try {
+        new ModalManager();
+        loadState();
+        if (appState.examDraft && appState.examDraft.questions) {
+          examState = {
+            level: appState.examDraft.level,
+            status: 'running',
+            questions: appState.examDraft.questions,
+            index: appState.examDraft.index || 0,
+            answers: appState.examDraft.answers || [],
+            startedAt: appState.examDraft.startedAt || Date.now(),
+            submitted: false
+          };
+        }
+        setLoadingProgress(42, 'Відновлюємо навчальний прогрес…');
+        SettingsManager.load();
+        new NotificationManager();
+        AchievementManager.sync();
+        setLoadingProgress(68, 'Підготовляємо інтерфейс…');
+        initAuth();
+        if (localStorage.getItem(AUTH_KEY) === 'true') {
+          setAuthenticated(true);
+          renderDrawerMenu();
+          renderCurrentView();
+          const current = SECTIONS.find(item => item.id === appState.currentSection);
+          if (!current && !APP_ROUTES.includes(appState.currentSection)) appState.currentSection = 'home';
+          AppRouter.navigate(appState.currentSection);
+          if (!appState.listeningRecent || appState.listeningRecent.length === 0) selectListeningQuestion();
+          showMajorUpdateMigration();
+          if (examState.status === 'running') enterExamMode();
+        }
+        setLoadingProgress(88, 'Майже готово…');
+        const logo = new Image();
+        logo.onload = () => {
+          appInitializationReady = true;
+          completeAppLoadingWhenReady();
+        };
+        logo.onerror = () => {
+          setLoadingProgress(100, 'Не вдалося завантажити логотип.');
+          if (retry) retry.hidden = false;
+        };
+        logo.src = 'assets/logo.png';
+      } catch (error) {
+        console.error('Помилка ініціалізації застосунку:', error);
+        setLoadingProgress(100, 'Не вдалося підготувати застосунок.');
+        if (retry) retry.hidden = false;
+      }
+    }
+
+    function retryAppInitialization() {
+      initializeApp();
+    }
+
     // Ініціалізація застосунку при завантаженні сторінки
     window.addEventListener('DOMContentLoaded', () => {
-      new ModalManager();
-      loadState();
-      SettingsManager.load();
-      new NotificationManager();
-      AchievementManager.sync();
-      initAuth();
-      if (localStorage.getItem(AUTH_KEY) === 'true') {
-        setAuthenticated(true);
-        renderDrawerMenu();
-        renderCurrentView();
-        const current = SECTIONS.find(item => item.id === appState.currentSection);
-        if (!current && !APP_ROUTES.includes(appState.currentSection)) appState.currentSection = 'home';
-        AppRouter.navigate(appState.currentSection);
-        if (!appState.listeningRecent || appState.listeningRecent.length === 0) selectListeningQuestion();
-        showMajorUpdateMigration();
-      }
+      appInitializationTimer = window.setTimeout(initializeApp, 120);
     });
   

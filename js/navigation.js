@@ -35,7 +35,8 @@
     }
 
     function toggleLessonCompleted(lessonId) {
-      ShowNotification('info', 'Фінальний тест визначає прогрес', 'Позначку уроку можна отримати лише після результату 100% у його фінальному тесті.');
+      const threshold = appSettings.learning.passingThreshold || 80;
+      ShowNotification('info', 'Середній тест визначає прогрес', `Позначку уроку можна отримати після середнього рівня з результатом щонайменше ${threshold}%.`);
     }
 
     function isLessonUnlocked(lessonId) {
@@ -43,15 +44,19 @@
       const index = lessons.findIndex(section => section.id === lessonId);
       if (index <= 0) return true;
       const previous = lessons[index - 1];
-      const result = appState.lessonResults && appState.lessonResults[previous.id];
-      return Boolean(result && result.best === 100);
+      const result = appState.lessonDifficultyResults &&
+        appState.lessonDifficultyResults[previous.id] &&
+        appState.lessonDifficultyResults[previous.id].medium;
+      const threshold = appSettings.learning.passingThreshold || 80;
+      return Boolean(result && result.best >= threshold);
     }
 
     function showLockedLesson(lessonId) {
       const lessons = SECTIONS.filter(section => section.isLesson);
       const index = lessons.findIndex(section => section.id === lessonId);
       const previous = lessons[index - 1];
-      if (previous) ShowNotification('warning', 'Урок заблоковано', `Наберіть 100% у фінальному тесті уроку «${previous.title}», щоб продовжити.`);
+      const threshold = appSettings.learning.passingThreshold || 80;
+      if (previous) ShowNotification('warning', 'Урок заблоковано', `Наберіть щонайменше ${threshold}% на середньому рівні тесту уроку «${previous.title}», щоб продовжити.`);
     }
 
     function continueLearning() {
@@ -62,7 +67,7 @@
         return;
       }
       // Інакше шукаємо перший невивчений урок
-      const firstUncompleted = lessons.find(l => !appState.completedLessons.includes(l.id));
+      const firstUncompleted = lessons.find(l => isLessonUnlocked(l.id) && !appState.completedLessons.includes(l.id));
       if (firstUncompleted) {
         navigateTo(firstUncompleted.id);
       } else {

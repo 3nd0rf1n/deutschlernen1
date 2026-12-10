@@ -9,9 +9,22 @@
 </head>
 <body>
 
+  <section class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+      <h1>DeutschLernen</h1>
+      <p class="loading-slogan">Deutsch lernen. Schritt für Schritt.</p>
+      <p id="loadingText">Перевіряємо налаштування та прогрес…</p>
+      <div class="loading-track" aria-label="Прогрес завантаження">
+        <div class="loading-fill" id="loadingFill"></div>
+      </div>
+      <button class="btn btn-outline loading-retry" id="loadingRetry" type="button" onclick="retryAppInitialization()" hidden>Спробувати ще раз</button>
+    </div>
+  </section>
+
   <section class="auth-page" id="authPage" aria-label="Авторизація">
     <form class="auth-card" id="authForm" autocomplete="on">
-      <div class="auth-logo">🇩🇪</div>
+      <div class="auth-logo"><img src="assets/logo.png" alt="DeutschLernen"></div>
       <h1>Вхід до курсу</h1>
       <p>Німецька мова A1–A2</p>
       <label for="authLogin"><strong>Логін</strong></label>
@@ -30,7 +43,7 @@
   <header class="app-header">
     <div class="header-left">
       <button class="icon-btn" id="burgerBtn" aria-label="Згорнути або розгорнути меню" title="Згорнути меню">☰</button>
-      <span class="header-brand-mark" aria-hidden="true">🇩🇪</span>
+      <span class="header-brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
       <div class="header-title" id="headerTitle" onclick="navigateTo('home')">Deutsch lernen</div>
     </div>
     <div class="header-right">
@@ -47,7 +60,7 @@
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="nav-drawer" id="navDrawer" aria-label="Навігація курсу">
     <div class="drawer-header">
-      <div class="drawer-brand"><span>🇩🇪</span><span class="drawer-brand-label">Deutsch lernen</span></div>
+      <div class="drawer-brand"><span><img src="assets/logo.png" alt=""></span><span class="drawer-brand-label">DeutschLernen</span></div>
       <button class="icon-btn" id="closeDrawerBtn" aria-label="Закрити меню">☰</button>
     </div>
     <nav class="drawer-list" id="drawerList" aria-label="Розділи застосунку"></nav>

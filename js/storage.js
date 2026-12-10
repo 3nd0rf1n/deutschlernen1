@@ -6,7 +6,7 @@
     const APP_VERSION = '2.0.0';
     const DEFAULT_APP_SETTINGS = {
       appearance: { theme: 'light', accent: 'blue', density: 'comfortable' },
-      learning: { level: 'A1', dailyGoal: 15, newWordsPerDay: 10, difficulty: 'medium', xpAnimations: true },
+      learning: { level: 'A1', dailyGoal: 15, newWordsPerDay: 10, difficulty: 'medium', xpAnimations: true, passingThreshold: 80 },
       audio: { pronunciation: true, speechRate: 0.88, voiceURI: '', language: 'de-DE' },
       notifications: { enabled: true, dailyReminder: true, achievements: true, testResults: true, reminderTime: '18:00' },
       application: { soundEffects: false, animations: true, reduceMotion: false }
@@ -36,6 +36,8 @@
       bestTestScore: null,
       exerciseScore: { correct: 0, total: 0 },
       lessonResults: {},
+      lessonDifficultyResults: {},
+      examDraft: null,
       profileName: 'Mariia Myshok',
       learnedWords: 0,
       avatar: { kind: 'preset', value: 'sun' },
@@ -80,6 +82,13 @@
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
+          if (!localStorage.getItem(`${STORAGE_KEY}_backup_v2`)) {
+            try {
+              localStorage.setItem(`${STORAGE_KEY}_backup_v2`, saved);
+            } catch (backupError) {
+              console.warn('Не вдалося створити резервну копію прогресу:', backupError);
+            }
+          }
           const parsed = JSON.parse(saved);
           appState = { ...appState, ...parsed };
           appState.shareSettings = { xp: true, learnedWords: true, completedLessons: true, achievements: true, progress: true, streak: true, ...(parsed.shareSettings || {}) };
@@ -90,6 +99,19 @@
       if (!Array.isArray(appState.completedLessons)) appState.completedLessons = [];
       if (!appState.exerciseScore || typeof appState.exerciseScore !== 'object') appState.exerciseScore = { correct: 0, total: 0 };
       if (!appState.lessonResults || typeof appState.lessonResults !== 'object') appState.lessonResults = {};
+      if (!appState.lessonDifficultyResults || typeof appState.lessonDifficultyResults !== 'object') appState.lessonDifficultyResults = {};
+      if (appState.examDraft && (typeof appState.examDraft !== 'object' || !Array.isArray(appState.examDraft.answers))) appState.examDraft = null;
+      Object.entries(appState.lessonResults).forEach(([lessonId, result]) => {
+        if (!appState.lessonDifficultyResults[lessonId]) appState.lessonDifficultyResults[lessonId] = {};
+        if (typeof result.best === 'number' && !appState.lessonDifficultyResults[lessonId].medium) {
+          appState.lessonDifficultyResults[lessonId].medium = {
+            best: result.best,
+            history: Array.isArray(result.history) ? result.history : []
+          };
+          const threshold = appSettings.learning.passingThreshold || 80;
+          if (result.best >= threshold && !appState.completedLessons.includes(lessonId)) appState.completedLessons.push(lessonId);
+        }
+      });
       if (!Array.isArray(appState.vocabularyKnown)) appState.vocabularyKnown = [];
       if (!Array.isArray(appState.mistakes)) appState.mistakes = [];
       if (!Array.isArray(appState.examHistory)) appState.examHistory = [];
