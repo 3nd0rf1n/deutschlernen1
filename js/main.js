@@ -11,6 +11,11 @@
       const dailyTimePercent = Math.min(100, Math.round(dailyMinutes / appSettings.learning.dailyGoal * 100));
       const dailyWordsPercent = Math.min(100, Math.round(dailyActivity.newWords.length / appSettings.learning.newWordsPerDay * 100));
       const streak = LearningStreakManager.getStats();
+      const lessons = SECTIONS.filter(section => section.isLesson);
+      const currentLesson = lessons.find(section =>
+        isLessonUnlocked(section.id) && !appState.completedLessons.includes(section.id)
+      ) || lessons[0];
+      const weakTopicCount = Array.isArray(appState.mistakes) ? appState.mistakes.length : 0;
       return `
         <div class="view-animate">
           <div class="hero-card">
@@ -29,6 +34,20 @@
             <div class="stat-box"><div class="stat-val">${profileStats.learnedWords}</div><div class="stat-lbl">Вивчених слів</div></div>
             <div class="stat-box"><div class="stat-val">${profileStats.xp}</div><div class="stat-lbl">Накопичено XP</div></div>
             <div class="stat-box"><div class="stat-val">${dailyMinutes} хв</div><div class="stat-lbl">Сьогодні навчаєтесь</div></div>
+          </div>
+          <div class="dashboard-grid" style="grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr)">
+            <section class="card" style="margin:0">
+              <span class="badge">Наступний крок</span>
+              <h2 style="margin-top:10px">${escapeHtml(currentLesson.title)}</h2>
+              <p>${escapeHtml(currentLesson.short)} · Поточна складність: ${escapeHtml(appSettings.learning.difficulty === 'easy' ? 'Легкий' : appSettings.learning.difficulty === 'hard' ? 'Тяжкий' : 'Середній')}</p>
+              <button class="btn btn-primary" onclick="navigateTo('${currentLesson.id}')">Продовжити урок →</button>
+            </section>
+            <section class="card" style="margin:0">
+              <span class="badge">Повторення</span>
+              <h2 style="margin-top:10px">${weakTopicCount ? `${weakTopicCount} слабих тем` : 'Повторення не потрібно'}</h2>
+              <p>${weakTopicCount ? 'Поверніться до помилок і закріпіть складні правила.' : 'Поки що немає помилок для повторення.'}</p>
+              <button class="btn btn-outline" onclick="navigateTo('mistake-revision')">Повторити помилки</button>
+            </section>
           </div>
           <div class="dashboard-grid">
             <div class="progress-wrap">
@@ -1283,6 +1302,95 @@
         textAnswer: '',
         difficulty
       };
+      enterLessonTestMode(lessonId);
+      renderIsolatedLessonTest(lessonId);
+    }
+
+    function enterLessonTestMode(lessonId) {
+      document.body.classList.add('lesson-test-mode');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      const root = document.getElementById('isolatedTestRoot');
+      if (root) root.hidden = false;
+      if (appState.examDraft) appState.examDraft = null;
+    }
+
+    function exitLessonTestMode() {
+      document.body.classList.remove('lesson-test-mode');
+      document.body.style.removeProperty('overflow');
+      document.documentElement.style.removeProperty('overflow');
+      const root = document.getElementById('isolatedTestRoot');
+      if (root) {
+        root.hidden = true;
+        root.innerHTML = '';
+      }
+    }
+
+    function renderIsolatedLessonTest(lessonId) {
+      const root = document.getElementById('isolatedTestRoot');
+      const state = lessonTestStates[lessonId];
+      if (!root || !state) return;
+      if (state.status !== 'running') {
+        exitLessonTestMode();
+        renderCurrentView();
+        return;
+      }
+      const question = state.questions[state.index];
+      const progress = Math.round(((state.index + 1) / state.questions.length) * 100);
+      const difficultyLabel = state.difficulty === 'easy' ? 'Легкий' : state.difficulty === 'hard' ? 'Тяжкий' : 'Середній';
+      const answered = state.answers[state.index] !== null;
+      let answerHtml = '';
+      if (question.type === 'input') {
+        answerHtml = `<input id="isolatedLessonAnswer" class="input-field" value="${escapeHtml(state.textAnswer || '')}" ${answered ? 'disabled' : ''} oninput="saveLessonTextAnswer('${lessonId}', this.value)" placeholder="Введіть відповідь…" autocomplete="off">
+          <button class="btn btn-primary btn-block" style="margin-top:12px" ${answered ? 'disabled' : ''} onclick="answerLessonTest('${lessonId}', document.getElementById('isolatedLessonAnswer').value)">Перевірити</button>`;
+      } else {
+        answerHtml = `<div class="topics-grid">${question.options.map(option => {
+          const selected = state.answers[state.index];
+          let cls = 'option-btn';
+          if (answered && option === question.ans) cls += ' correct';
+          else if (answered && option === selected) cls += ' wrong';
+          return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="answerLessonTest('${lessonId}', '${escapeQuotes(option)}')">${escapeHtml(option)}</button>`;
+        }).join('')}</div>`;
+      }
+      root.innerHTML = `
+        <div class="isolated-test-shell">
+          <div class="isolated-test-header">
+            <strong>Тест уроку · ${difficultyLabel}</strong>
+            <button class="btn btn-outline" type="button" onclick="openLessonTestExitConfirmation('${lessonId}')">Вийти</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+          <section class="isolated-test-card" style="margin-top:16px">
+            <span class="badge">${state.index + 1} / ${state.questions.length}</span>
+            <h1>${escapeHtml(question.q)}</h1>
+            ${answerHtml}
+            ${state.feedback ? `<div class="feedback-box ${state.feedback.correct ? 'ok' : 'err'}" style="margin-top:14px"><strong>${state.feedback.correct ? 'Правильно!' : 'Не зовсім так.'}</strong><br>${state.feedback.correct ? '' : `Правильна відповідь: ${escapeHtml(question.ans)}<br>`}${escapeHtml(state.feedback.explanation)}</div>
+              <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="nextLessonQuestion('${lessonId}')">${state.index === state.questions.length - 1 ? 'Завершити тест' : 'Наступне запитання →'}</button>` : ''}
+          </section>
+        </div>`;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function openLessonTestExitConfirmation(lessonId) {
+      const root = document.getElementById('isolatedTestRoot');
+      if (!root) return;
+      root.innerHTML = `
+        <div class="isolated-test-shell" style="min-height:auto">
+          <section class="isolated-test-card" role="dialog" aria-modal="true" aria-labelledby="lessonExitTitle">
+            <span class="badge">Незавершений тест</span>
+            <h1 id="lessonExitTitle">Вийти з тесту уроку?</h1>
+            <p>Результат цього тесту не буде збережено. Ви повернетеся до матеріалу уроку.</p>
+            <div class="modal-actions">
+              <button class="btn btn-outline" onclick="renderIsolatedLessonTest('${lessonId}')">Продовжити тест</button>
+              <button class="btn btn-primary" onclick="cancelLessonTest('${lessonId}')">Вийти</button>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function cancelLessonTest(lessonId) {
+      delete lessonTestStates[lessonId];
+      exitLessonTestMode();
       renderCurrentView();
     }
 
@@ -1298,7 +1406,8 @@
         correct,
         explanation: state.difficulty === 'hard' ? '' : question.exp
       };
-      renderCurrentView();
+      if (document.body.classList.contains('lesson-test-mode')) renderIsolatedLessonTest(lessonId);
+      else renderCurrentView();
     }
 
     function nextLessonQuestion(lessonId) {
@@ -1308,7 +1417,8 @@
         state.index++;
         state.feedback = null;
         state.textAnswer = '';
-        renderCurrentView();
+        if (document.body.classList.contains('lesson-test-mode')) renderIsolatedLessonTest(lessonId);
+        else renderCurrentView();
       } else {
         finishLessonTest(lessonId);
       }
@@ -1359,6 +1469,7 @@
       AchievementManager.notifyNew(earnedBefore);
       ShowNotification(percent >= 70 ? 'success' : 'info', 'Тест уроку завершено', `Ваш результат: ${percent}%.`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      exitLessonTestMode();
       renderCurrentView();
       ModalManager.open('Результат тесту уроку', `<div class="stat-grid"><div class="stat-box"><div class="stat-val">${percent}%</div><div class="stat-lbl">Ваш результат</div></div><div class="stat-box"><div class="stat-val">${correct}/${state.questions.length}</div><div class="stat-lbl">Правильно</div></div><div class="stat-box"><div class="stat-val">+${xpEarned}</div><div class="stat-lbl">XP за перше проходження</div></div></div><div class="modal-actions"><button class="btn btn-primary" onclick="ModalManager.close()">Переглянути історію</button></div>`);
     }
@@ -1930,6 +2041,42 @@
     let examState = { level: '', status: 'intro', questions: [], index: 0, answers: [] };
     function enterExamMode() {
       document.body.classList.add('exam-mode');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      const root = document.getElementById('isolatedExamRoot');
+      if (root) root.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      renderIsolatedExam();
+    }
+    function renderIsolatedExam() {
+      const root = document.getElementById('isolatedExamRoot');
+      if (!root || examState.status !== 'running') return;
+      const level = examState.level;
+      const q = examState.questions[examState.index];
+      const selected = examState.answers[examState.index];
+      let answerHtml = '';
+      if (q.type === 'choice') {
+        answerHtml = `<div class="topics-grid">${q.options.map(option =>
+          `<button class="option-btn ${selected === option ? 'selected' : ''}" onclick="examAnswer('${escapeQuotes(option)}')">${escapeHtml(option)}</button>`
+        ).join('')}</div>`;
+      } else {
+        answerHtml = `<input class="input-field" value="${escapeHtml(selected)}" oninput="examTextAnswer(this.value)" placeholder="Введіть відповідь…" autocomplete="off">`;
+      }
+      const progress = Math.round(((examState.index + 1) / examState.questions.length) * 100);
+      root.innerHTML = `
+        <div class="isolated-test-shell">
+          <div class="isolated-test-header">
+            <strong>Іспит ${level}</strong>
+            <button class="btn btn-outline" type="button" onclick="openLeaveExamConfirmation()">Вийти</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+          <section class="isolated-test-card" style="margin-top:16px">
+            <span class="badge">${examState.index + 1} / ${examState.questions.length}</span>
+            <h1>${escapeHtml(q.q)}</h1>
+            ${answerHtml}
+            <button class="btn btn-primary btn-block" style="margin-top:18px" onclick="examStep(1)">${examState.index === examState.questions.length - 1 ? 'Завершити іспит' : 'Наступне запитання →'}</button>
+          </section>
+        </div>`;
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
     function openExamPreparation(level) {
@@ -1966,13 +2113,36 @@
     }
     function exitExamMode() {
       document.body.classList.remove('exam-mode');
+      document.body.style.removeProperty('overflow');
+      document.documentElement.style.removeProperty('overflow');
       appState.examDraft = null;
       saveState();
+      const root = document.getElementById('isolatedExamRoot');
+      if (root) {
+        root.hidden = true;
+        root.innerHTML = '';
+      }
     }
     window.addEventListener('beforeunload', event => {
       if (examState.status === 'running') {
         event.preventDefault();
         event.returnValue = '';
+      }
+      const activeLessonTest = Object.entries(lessonTestStates).find(([, state]) => state.status === 'running');
+      if (activeLessonTest && document.body.classList.contains('lesson-test-mode')) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('lesson-test-mode')) {
+        event.preventDefault();
+        const activeLessonTest = Object.entries(lessonTestStates).find(([, state]) => state.status === 'running');
+        if (activeLessonTest) openLessonTestExitConfirmation(activeLessonTest[0]);
+      }
+      if (event.key === 'Escape' && document.body.classList.contains('exam-mode') && examState.status === 'running') {
+        event.preventDefault();
+        openLeaveExamConfirmation();
       }
     });
     function startExam(level) {
@@ -1998,7 +2168,8 @@
       examState.answers[examState.index] = String(answer || '');
       if (appState.examDraft) appState.examDraft.answers = examState.answers;
       saveState();
-      renderCurrentView();
+      if (document.body.classList.contains('exam-mode')) renderIsolatedExam();
+      else renderCurrentView();
     }
     function examStep(delta) {
       if (delta < 0) return;
@@ -2007,7 +2178,8 @@
         examState.index = next;
         if (appState.examDraft) appState.examDraft.index = next;
         saveState();
-        renderCurrentView();
+        if (document.body.classList.contains('exam-mode')) renderIsolatedExam();
+        else renderCurrentView();
       }
       else if (next >= examState.questions.length) requestExamSubmission();
     }
@@ -2745,6 +2917,10 @@
 
     class AppRouter {
       static navigate(sectionId) {
+        if (document.body.classList.contains('lesson-test-mode')) {
+          ShowNotification('warning', 'Тест триває', 'Спочатку завершіть тест або підтвердьте вихід.');
+          return false;
+        }
         if (examState.status === 'running' && sectionId !== 'exam-a1' && sectionId !== 'exam-a2') {
           ShowNotification('warning', 'Іспит триває', 'Спочатку завершіть або підтвердьте вихід з іспиту.');
           return false;
@@ -2817,7 +2993,6 @@
             </div>
           </div>`;
         }).join('');
-        NavigationManager.renderMore();
         NavigationManager.updateActive();
         renderDrawerProfile();
       }
@@ -2831,20 +3006,6 @@
         if (NavigationManager.openGroups.has(id)) NavigationManager.openGroups.delete(id);
         else NavigationManager.openGroups.add(id);
         NavigationManager.render();
-      }
-      static renderMore() {
-        const grid = document.getElementById('mobileMoreGrid');
-        if (!grid) return;
-        const routes = APP_NAV.filter(item => !item.children && item.route !== 'home');
-        const groups = APP_NAV.filter(item => item.children);
-        grid.innerHTML = routes.map(item => `<button class="nav-leaf ${item.route === appState.currentSection ? 'active' : ''}" onclick="navigateTo('${item.route}')">${item.icon}<br>${item.title}</button>`).join('')
-          + groups.map(group => `<details class="mobile-more-group"><summary>${group.icon} ${group.title}</summary><div class="mobile-more-links">${group.children.map(child => `<button class="nav-leaf ${child.route === appState.currentSection ? 'active' : ''}" onclick="navigateTo('${child.route}')">${child.title}</button>`).join('')}</div></details>`).join('');
-      }
-      static toggleMore() {
-        const sheet = document.getElementById('mobileMoreSheet');
-        if (!sheet) return;
-        sheet.hidden = !sheet.hidden;
-        if (!sheet.hidden) NavigationManager.renderMore();
       }
       static updateActive() {
         const mobile = document.getElementById('mobileNav');
@@ -3555,7 +3716,6 @@
         }
         document.getElementById('toastRegion').innerHTML = '';
         ModalManager.close();
-        document.getElementById('mobileMoreSheet').hidden = true;
         renderCurrentView();
         ShowNotification('success', 'Тимчасові дані очищено', 'Прогрес, профіль і налаштування залишилися без змін.');
       }

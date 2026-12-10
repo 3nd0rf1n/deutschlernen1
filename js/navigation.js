@@ -7,8 +7,6 @@
     function closeDrawer() {
       drawer.classList.remove('open');
       overlay.classList.remove('open');
-      const sheet = document.getElementById('mobileMoreSheet');
-      if (sheet) sheet.hidden = true;
     }
 
     document.getElementById('burgerBtn').addEventListener('click', () => {

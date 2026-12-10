@@ -72,19 +72,11 @@
 
   <!-- ГОЛОВНИЙ КОНТЕЙНЕР ЗАСТОСУНКУ -->
   <main class="app-main" id="appMain"></main>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Основна навігація">
-    <button data-route="home" onclick="navigateTo('home')"><span>⌂</span><span>Головна</span></button>
-    <button data-route="learning-grammar" onclick="navigateTo('learning-grammar')"><span>📘</span><span>Навчання</span></button>
-    <button data-route="flashcards" onclick="navigateTo('flashcards')"><span>✦</span><span>Тренування</span></button>
-    <button data-route="exam-a1" onclick="navigateTo('exam-a1')"><span>📝</span><span>Іспити</span></button>
-    <button data-route="more" onclick="NavigationManager.toggleMore()"><span>•••</span><span>Ще</span></button>
-  </nav>
-  <div class="mobile-more-sheet" id="mobileMoreSheet" hidden aria-label="Інші розділи">
-    <div class="mobile-more-grid" id="mobileMoreGrid"></div>
-  </div>
   <section class="notification-center" id="notificationCenter" hidden aria-label="Центр сповіщень"></section>
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
   <div class="app-modal" id="appModal" hidden role="dialog" aria-modal="true" aria-labelledby="appModalTitle"></div>
+  <section class="isolated-test-root" id="isolatedTestRoot" hidden aria-live="polite"></section>
+  <section class="isolated-test-root" id="isolatedExamRoot" hidden aria-live="polite"></section>
   <div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareDialogTitle">
     <div class="share-dialog">
       <h2 id="shareDialogTitle">Ваша картка досягнень</h2>
