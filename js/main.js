@@ -4,19 +4,19 @@
     function renderPandaFeedback(correct) {
       const image = correct ? 'panda-happy.png' : 'panda-encourage.png';
       const alt = correct ? 'Панда радіє правильній відповіді' : 'Панда підбадьорює після помилки';
-      return `<img class="panda-feedback-image" src="assets/${image}" alt="${alt}" width="64" height="64" loading="lazy" decoding="async">`;
+      return `<img class="panda-feedback-image" src="assets/${image}" alt="${alt}" width="104" height="104" loading="lazy" decoding="async">`;
     }
 
     function renderPandaStudyNote(alt, message) {
       return `<aside class="panda-learning-note" role="note">
-        <img src="assets/panda-studying.png" alt="${escapeHtml(alt)}" width="64" height="64" loading="lazy" decoding="async">
+        <img src="assets/panda-studying.png" alt="${escapeHtml(alt)}" width="112" height="112" loading="lazy" decoding="async">
         <p>${escapeHtml(message)}</p>
       </aside>`;
     }
 
     function renderPandaThinkingNote(message) {
       return `<aside class="panda-learning-note is-thinking" role="note">
-        <img src="assets/panda-thinking.png" alt="Панда зосереджено обмірковує складне завдання" width="64" height="64" loading="lazy" decoding="async">
+        <img src="assets/panda-thinking.png" alt="Панда зосереджено обмірковує складне завдання" width="112" height="112" loading="lazy" decoding="async">
         <p>${escapeHtml(message)}</p>
       </aside>`;
     }
@@ -32,20 +32,22 @@
       const dailyWordsPercent = Math.min(100, Math.round(dailyActivity.newWords.length / appSettings.learning.newWordsPerDay * 100));
       const streak = LearningStreakManager.getStats();
       const lessons = SECTIONS.filter(section => section.isLesson);
-      const currentLesson = lessons.find(section =>
-        isLessonUnlocked(section.id) && !appState.completedLessons.includes(section.id)
-      ) || lessons[0];
+      const currentLesson = lessons.find(section => !appState.completedLessons.includes(section.id)) || lessons[0];
+      const recommendation = OnboardingManager.getRecommendation(currentLesson);
       const weakTopicCount = Array.isArray(appState.mistakes) ? appState.mistakes.length : 0;
+      const difficultyLabel = appSettings.learning.difficulty === 'easy' ? 'Легко'
+        : appSettings.learning.difficulty === 'hard' ? 'Важко' : 'Середньо';
       return `
         <div class="view-animate">
           <div class="hero-card home-hero">
             <div class="home-hero-copy">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
                 ${getAvatarMarkup(appState.avatar, 'user-avatar')}
-                <span class="badge badge-hero">${escapeHtml(profileStats.level)} · ${streak.current} дн. поспіль</span>
+                <span class="badge badge-hero">${escapeHtml(appSettings.learning.level)} · ${streak.current} дн. поспіль</span>
+                ${appState.onboardingProfile.status === 'complete' ? `<span class="badge badge-hero">${difficultyLabel}</span>` : ''}
               </div>
               <h1>Вітаємо, ${escapeHtml(appState.profileName)}</h1>
-              <p>Ключова мета сьогодні — пройти 15 хвилин практики та повторити нові слова.</p>
+              <p>Твоя щоденна ціль — ${appSettings.learning.dailyGoal} хвилин практики та повторення нових слів.</p>
               <button class="btn btn-white" onclick="continueLearning()">
                 Продовжити навчання →
               </button>
@@ -60,10 +62,12 @@
           </div>
           <div class="dashboard-grid" style="grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr)">
             <section class="card" style="margin:0">
-              <span class="badge">Наступний крок</span>
-              <h2 style="margin-top:10px">${escapeHtml(currentLesson.title)}</h2>
-              <p>${escapeHtml(currentLesson.short)} · Поточна складність: ${escapeHtml(appSettings.learning.difficulty === 'easy' ? 'Легкий' : appSettings.learning.difficulty === 'hard' ? 'Тяжкий' : 'Середній')}</p>
-              <button class="btn btn-primary" onclick="navigateTo('${currentLesson.id}')">Продовжити урок →</button>
+              <span class="badge">${recommendation.goal ? 'Рекомендація для твоєї цілі' : 'Наступний крок'}</span>
+              <h2 style="margin-top:10px">${escapeHtml(recommendation.title)}</h2>
+              <p>${escapeHtml(recommendation.description)} · Складність: ${difficultyLabel}</p>
+              <button class="btn btn-primary" onclick="navigateTo('${recommendation.route}')">${recommendation.goal ? 'Почати за ціллю →' : 'Продовжити урок →'}</button>
+              ${recommendation.route !== currentLesson.id ? `<button class="btn btn-outline" style="margin-top:8px" onclick="navigateTo('${currentLesson.id}')">Наступний урок · ${escapeHtml(currentLesson.title)}</button>` : ''}
+              ${recommendation.goal ? `<p class="onboarding-goal-note">Твоя ціль: ${escapeHtml(recommendation.goal)}</p>` : ''}
             </section>
             <section class="card" style="margin:0">
               <span class="badge">Повторення</span>
@@ -72,6 +76,7 @@
               <button class="btn btn-outline" onclick="navigateTo('mistake-revision')">Повторити помилки</button>
             </section>
           </div>
+          ${CurriculumManager.dashboardCard()}
           <div class="dashboard-grid">
             <div class="progress-wrap">
             <div class="progress-header">
@@ -99,7 +104,7 @@
             <div class="card">
               <div class="panda-mascot-heading">
                 <h2 style="margin-top:0;">Швидкий старт</h2>
-                <img src="assets/panda-mascot.png" alt="Панда DeutschLernen — помічник у навчанні" width="48" height="48" loading="lazy" decoding="async">
+                <img src="assets/panda-mascot.png" alt="Панда DeutschLernen — помічник у навчанні" width="112" height="112" loading="lazy" decoding="async">
               </div>
               <div class="topics-grid">
                 <button class="topic-card" onclick="navigateTo('flashcards')"><span class="topic-info"><h4>Флешкартки</h4><span>Повторіть лексику</span></span><span class="topic-status">✦</span></button>
@@ -1610,7 +1615,7 @@
         <div class="lesson-footer">
           ${renderLessonTest(currentId)}
           <div class="lesson-unlock-status ${isCompleted ? 'complete' : ''}">
-            ${isCompleted ? '✅ Середній рівень успішно пройдено' : `🔒 Наберіть щонайменше ${appSettings.learning.passingThreshold || 80}% на середньому рівні, щоб відкрити наступний урок`}
+            ${isCompleted ? '✅ Середній рівень успішно пройдено' : 'Усі теми доступні — навчайтеся у власному порядку.'}
           </div>
 
           <div class="lesson-nav-row">
@@ -1619,7 +1624,7 @@
               : '<div></div>'
             }
             ${nextSec
-              ? `<button class="btn btn-primary" onclick="${isLessonUnlocked(nextSec.id) ? `navigateTo('${nextSec.id}')` : `showLockedLesson('${nextSec.id}')`}">${isLessonUnlocked(nextSec.id) ? 'Наступний →' : '🔒 Наступний урок'}</button>`
+              ? `<button class="btn btn-primary" onclick="navigateTo('${nextSec.id}')">Наступний →</button>`
               : '<div></div>'
             }
           </div>
@@ -1650,13 +1655,9 @@
                   const label = level === 'easy' ? 'Л' : level === 'medium' ? 'С' : 'Т';
                   return best !== undefined ? `${label}: ${best}%` : `${label}: —`;
                 }).join(' · ');
-                const unlocked = isLessonUnlocked(section.id);
-                const previousIndex = index - 1;
-                const lockedReason = previousIndex >= 0 ? `Потрібно ${appSettings.learning.passingThreshold || 80}% на С середнього рівня уроку «${lessons[previousIndex].title}»` : '';
-                return `<button class="topic-card ${done ? 'completed' : ''} ${unlocked ? '' : 'locked'}" onclick="${unlocked ? `navigateTo('${section.id}')` : `showLockedLesson('${escapeQuotes(section.id)}')`}">
+                return `<button class="topic-card ${done ? 'completed' : ''}" onclick="navigateTo('${section.id}')">
                   <span class="topic-info"><h4>${String(index + 1).padStart(2, '0')} · ${escapeHtml(section.title)}</h4><span>${escapeHtml(section.short)}${result ? ` · ${levelText}` : ' · Ще не пройдено'}</span></span>
-                  <span class="topic-status">${done ? '✓' : unlocked ? '→' : '🔒'}</span>
-                  ${unlocked ? '' : `<span class="lesson-lock-reason">${escapeHtml(lockedReason)}</span>`}
+                  <span class="topic-status">${done ? '✓' : '→'}</span>
                 </button>`;
               }).join('')}
             </div>
@@ -2207,8 +2208,19 @@
     }
 
     function renderExamHistoryView() {
-      if (!appState.examHistory.length) return `<div class="card empty-state"><span class="empty-state-icon">📝</span><h1>Історія іспитів</h1><p>Після завершення іспиту його результат з’явиться тут.</p><button class="btn btn-primary" onclick="navigateTo('exam-a1')">Почати іспит A1</button></div>`;
-      return `<div class="view-animate"><div class="card"><span class="badge">Результати</span><h1>Історія іспитів</h1><div class="history-list">${appState.examHistory.map(item => `<div class="history-item"><span>${escapeHtml(item.level)} · ${new Date(item.date).toLocaleString('uk-UA')} · ${item.correct}/${item.total}</span><strong>${item.percent}%</strong></div>`).join('')}</div></div></div>`;
+      const cefrAttempts = appState.cefrProgress && Array.isArray(appState.cefrProgress.exams)
+        ? appState.cefrProgress.exams.slice().reverse() : [];
+      if (!appState.examHistory.length && !cefrAttempts.length) return `<div class="card empty-state"><span class="empty-state-icon">📝</span><h1>Історія іспитів</h1><p>Після завершення іспиту його результат з’явиться тут.</p><button class="btn btn-primary" onclick="navigateTo('curriculum')">Переглянути іспити CEFR</button></div>`;
+      return `<div class="view-animate"><div class="card"><span class="badge">Результати</span><h1>Історія іспитів</h1>
+        ${appState.examHistory.length ? `<h2>Тренувальні іспити</h2><div class="history-list">${appState.examHistory.slice().reverse().map(item => `<div class="history-item"><span>${escapeHtml(item.level)} · ${new Date(item.date).toLocaleString('uk-UA')} · ${item.correct}/${item.total}</span><strong>${item.percent}%</strong></div>`).join('')}</div>` : ''}
+        ${cefrAttempts.length ? `<h2>Офіційні іспити CEFR</h2><div class="cefr-review-list">${cefrAttempts.map((attempt, index) => `<details class="cefr-review-item">
+          <summary><span>${escapeHtml(attempt.level)} · ${new Date(attempt.date).toLocaleString('uk-UA')} · ${attempt.correct}/${attempt.total}</span><strong>${attempt.percent}% · ${attempt.passed ? 'Здано' : 'Не здано'}</strong></summary>
+          <div class="cefr-review-answers">${(attempt.review || []).map((answer, questionIndex) => `<article class="cefr-review-answer ${answer.correct ? 'is-correct' : 'is-incorrect'}">
+            <strong>${questionIndex + 1}. ${escapeHtml(answer.question)}</strong><span>Ваша відповідь: ${escapeHtml(answer.selectedAnswer)}</span>
+            ${answer.correct ? '' : `<span>Правильна відповідь: ${escapeHtml(answer.correctAnswer)}</span>`}<p>${escapeHtml(answer.explanation)}</p>
+          </article>`).join('')}</div></details>`).join('')}</div>` : ''}
+        <button class="btn btn-outline" style="margin-top:16px" onclick="navigateTo('curriculum')">Повернутися до навчального плану</button>
+      </div></div>`;
     }
 
     function renderStatisticsView() {
@@ -2237,7 +2249,12 @@
 
     function getAllTestResults() {
       const lessonTests = Object.values(appState.lessonResults || {}).flatMap(result => result.history || []);
-      return [...appState.examHistory, ...lessonTests, ...appState.everydayProgress.quizResults]
+      const cefrTests = appState.cefrProgress && Array.isArray(appState.cefrProgress.exams)
+        ? appState.cefrProgress.exams.map(attempt => ({
+          level: `CEFR ${attempt.level}`, date: attempt.date, percent: attempt.percent,
+          correct: attempt.correct, total: attempt.total
+        })) : [];
+      return [...appState.examHistory, ...cefrTests, ...lessonTests, ...appState.everydayProgress.quizResults]
         .sort((left, right) => new Date(right.date).getTime() - new Date(left.date).getTime());
     }
 
@@ -2740,10 +2757,11 @@
 
         <section class="card settings-section" id="settings-learning" aria-labelledby="settings-learning-title">
           <h2 id="settings-learning-title">Навчання</h2><p>Цілі відображаються на панелі та допомагають планувати щоденну практику.</p>
-          ${select('learning.level', 'Мій цільовий рівень', 'Поточні уроки застосунку охоплюють A1–A2; B1 зберігається як ваша навчальна ціль.', settings.learning.level, [['A1','A1 · Початковий'],['A2','A2 · Базовий'],['B1','B1 · Середній']])}
+          ${select('learning.level', 'Мій стартовий рівень', 'Визначає перший офіційний іспит і рекомендації. Уроки всіх рівнів A1–C1 доступні для вільного перегляду.', settings.learning.level, [['A0','A0 · Початківець'],['A1','A1 · Початковий'],['A2','A2 · Базовий'],['B1','B1 · Середній'],['B2','B2 · Впевнений'],['C1','C1 · Просунутий']])}
           ${range('learning.dailyGoal', 'Щоденна ціль навчання', 'Час у хвилинах, який застосунок рахує, поки він відкритий і активний.', settings.learning.dailyGoal, 5, 120, 5, ' хв')}
           ${range('learning.newWordsPerDay', 'Нових слів на день', 'Ціль рахує слова, які ви вперше позначили як вивчені сьогодні.', settings.learning.newWordsPerDay, 1, 50, 1, ' слів')}
           ${select('learning.difficulty', 'Складність за замовчуванням', 'Визначає порядок категорій у режимі «Усі»; окремі категорії залишаються доступними.', settings.learning.difficulty, [['easy','Легка'],['medium','Середня'],['hard','Висока']])}
+          <div class="settings-actions"><button class="btn btn-outline" type="button" onclick="OnboardingManager.start({editMode:true})">Персоналізувати план навчання</button></div>
           ${toggle('learning.xpAnimations', 'Анімація XP', 'Показувати коротку анімацію за правильну відповідь у вправах.', settings.learning.xpAnimations)}
           <div class="progress-wrap" aria-label="Прогрес щоденних цілей">
             <div class="progress-header"><span>Час навчання сьогодні</span><span id="settings-time-count">${dailyMinutes} / ${settings.learning.dailyGoal} хв</span></div>
@@ -2793,7 +2811,7 @@
         <section class="card settings-section" id="settings-about" aria-labelledby="settings-about-title">
           <h2 id="settings-about-title">Про застосунок</h2>
           <div class="settings-about">
-            <strong>DEUTSCH LERNEN · версія ${APP_VERSION}</strong><p>Навчальний застосунок для практики німецької мови, граматики, лексики та підготовки до іспитів A1–A2. Інтерфейс наразі доступний українською.</p>
+            <strong>DEUTSCH LERNEN · версія ${APP_VERSION}</strong><p>Навчальний застосунок для практики німецької мови, граматики, лексики та підготовки до офіційних рівнів CEFR A1–C1. Інтерфейс наразі доступний українською.</p>
             <div class="settings-actions"><button class="btn btn-outline" onclick="SettingsManager.showHelp()">Допомога та інструкція</button></div>
           </div>
         </section>
@@ -2805,12 +2823,523 @@
         <div class="modal-actions"><button class="btn btn-outline" onclick="ModalManager.close()">Скасувати</button><button class="btn btn-primary" onclick="ProgressManager.reset()">Скинути прогрес</button></div>`);
     }
 
+    class CurriculumManager {
+      static normalizeProgress() {
+        const saved = appState.cefrProgress && typeof appState.cefrProgress === 'object'
+          ? appState.cefrProgress : {};
+        const validLevel = level => CEFR_LEVELS.includes(level);
+        const fallbackLevel = appSettings.learning.level === 'A0' ? 'A1' : appSettings.learning.level;
+        const startingLevel = validLevel(saved.startingLevel) ? saved.startingLevel
+          : validLevel(fallbackLevel) ? fallbackLevel : 'A1';
+        const unitProgress = {};
+        CEFR_LEVELS.forEach(level => {
+          unitProgress[level] = {};
+          const savedUnits = saved.unitProgress && saved.unitProgress[level];
+          CEFR_CURRICULA[level].units.forEach(unit => {
+            const record = savedUnits && savedUnits[unit.id] && typeof savedUnits[unit.id] === 'object'
+              ? savedUnits[unit.id] : {};
+            const bestByDifficulty = {};
+            ['easy', 'medium', 'hard'].forEach(difficulty => {
+              const best = Number(record.bestByDifficulty && record.bestByDifficulty[difficulty]);
+              if (Number.isFinite(best)) bestByDifficulty[difficulty] = Math.max(0, Math.min(100, best));
+            });
+            unitProgress[level][unit.id] = {
+              completed: Boolean(record.completed),
+              completedAt: typeof record.completedAt === 'string' ? record.completedAt : '',
+              assignment: typeof record.assignment === 'string' ? record.assignment.slice(0, 2000) : '',
+              attempts: Number.isInteger(record.attempts) && record.attempts > 0 ? Math.min(record.attempts, 1000) : 0,
+              bestByDifficulty,
+              lastResult: record.lastResult && typeof record.lastResult === 'object'
+                ? record.lastResult : null
+            };
+          });
+        });
+        const exams = Array.isArray(saved.exams) ? saved.exams.filter(attempt =>
+          attempt && validLevel(attempt.level) && Number.isFinite(Number(attempt.percent))
+          && typeof attempt.date === 'string'
+        ).slice(-50).map(attempt => ({
+          ...attempt,
+          percent: Math.max(0, Math.min(100, Number(attempt.percent))),
+          correct: Math.max(0, Math.floor(Number(attempt.correct) || 0)),
+          total: Math.max(1, Math.floor(Number(attempt.total) || 1)),
+          passed: Boolean(attempt.passed),
+          review: Array.isArray(attempt.review) ? attempt.review : []
+        })) : [];
+        const passedLevels = Array.isArray(saved.passedLevels)
+          ? [...new Set(saved.passedLevels.filter(validLevel))] : [];
+        exams.forEach(attempt => {
+          if (attempt.passed && !passedLevels.includes(attempt.level)) passedLevels.push(attempt.level);
+        });
+        const activeLevel = validLevel(saved.activeLevel) ? saved.activeLevel : startingLevel;
+        const activeUnit = CEFR_CURRICULA[activeLevel].units.some(unit => unit.id === saved.activeUnit)
+          ? saved.activeUnit : CEFR_CURRICULA[activeLevel].units[0].id;
+        appState.cefrProgress = {
+          startingLevel,
+          passedLevels,
+          exams,
+          unitProgress,
+          activeLevel,
+          activeUnit
+        };
+        if (appState.cefrExamDraft && (
+          !validLevel(appState.cefrExamDraft.level)
+          || !Array.isArray(appState.cefrExamDraft.answers)
+        )) {
+          appState.cefrExamDraft = null;
+        } else if (appState.cefrExamDraft) {
+          const draft = appState.cefrExamDraft;
+          const count = CEFR_CURRICULA[draft.level].finalExam.length;
+          appState.cefrExamDraft = {
+            level: draft.level,
+            startedAt: typeof draft.startedAt === 'string' ? draft.startedAt : new Date().toISOString(),
+            answers: Array.from({ length: count }, (_, index) =>
+              typeof draft.answers[index] === 'string' ? draft.answers[index].slice(0, 1000) : ''
+            )
+          };
+        }
+        return appState.cefrProgress;
+      }
+
+      static setStartingLevel(level, persist) {
+        const nextLevel = level === 'A0' ? 'A1' : level;
+        if (!CEFR_LEVELS.includes(nextLevel)) return false;
+        CurriculumManager.normalizeProgress();
+        const previous = appState.cefrProgress.startingLevel;
+        appState.cefrProgress.startingLevel = nextLevel;
+        if (persist !== false && !saveState()) {
+          appState.cefrProgress.startingLevel = previous;
+          ShowNotification('error', 'Не вдалося зберегти рівень', 'Сховище браузера не дозволило зберегти зміни.');
+          return false;
+        }
+        return true;
+      }
+
+      static getUnit(level, unitId) {
+        const curriculum = CEFR_CURRICULA[level];
+        return curriculum && curriculum.units.find(unit => unit.id === unitId);
+      }
+
+      static getUnitProgress(level, unitId) {
+        const progress = appState.cefrProgress && appState.cefrProgress.unitProgress
+          ? appState.cefrProgress : CurriculumManager.normalizeProgress();
+        return progress.unitProgress[level][unitId];
+      }
+
+      static isExamUnlocked(level) {
+        const progress = appState.cefrProgress && appState.cefrProgress.unitProgress
+          ? appState.cefrProgress : CurriculumManager.normalizeProgress();
+        const startIndex = CEFR_LEVELS.indexOf(progress.startingLevel);
+        const targetIndex = CEFR_LEVELS.indexOf(level);
+        if (targetIndex < startIndex || targetIndex < 0) return false;
+        return CEFR_LEVELS.slice(startIndex, targetIndex).every(unlockedLevel =>
+          progress.passedLevels.includes(unlockedLevel)
+        );
+      }
+
+      static openUnit(level, unitId) {
+        if (!CurriculumManager.getUnit(level, unitId)) return;
+        const progress = CurriculumManager.normalizeProgress();
+        const previousLevel = progress.activeLevel;
+        const previousUnit = progress.activeUnit;
+        progress.activeLevel = level;
+        progress.activeUnit = unitId;
+        if (!AppRouter.navigate('curriculum-unit')) {
+          progress.activeLevel = previousLevel;
+          progress.activeUnit = previousUnit;
+        }
+      }
+
+      static openExam(level) {
+        if (!CurriculumManager.isExamUnlocked(level)) {
+          ShowNotification('warning', 'Іспит ще закритий', 'Спочатку складіть попередній іспит на рівні від стартового.');
+          return;
+        }
+        const progress = CurriculumManager.normalizeProgress();
+        progress.activeLevel = level;
+        if (!appState.cefrExamDraft || appState.cefrExamDraft.level !== level) {
+          appState.cefrExamDraft = {
+            level,
+            answers: Array(CEFR_CURRICULA[level].finalExam.length).fill(''),
+            startedAt: new Date().toISOString()
+          };
+        }
+        AppRouter.navigate('curriculum-exam');
+      }
+
+      static dashboardCard() {
+        const progress = CurriculumManager.normalizeProgress();
+        const level = progress.startingLevel;
+        const completedUnits = CEFR_CURRICULA[level].units.filter(unit =>
+          progress.unitProgress[level][unit.id].completed
+        ).length;
+        const totalPassed = progress.passedLevels.length;
+        return `<section class="card cefr-dashboard-card">
+          <div class="cefr-dashboard-copy"><span class="badge">Навчальна програма A1–C1</span>
+            <h2>Твій стартовий рівень — ${level}</h2>
+            <p>${completedUnits} із ${CEFR_CURRICULA[level].units.length} модулів пройдено · ${totalPassed} офіційних рівнів складено.</p>
+            <button class="btn btn-primary" type="button" onclick="navigateTo('curriculum')">Відкрити навчальний план →</button>
+          </div>
+          <div class="cefr-dashboard-mark" aria-hidden="true">${level}</div>
+        </section>`;
+      }
+
+      static renderHub() {
+        const progress = CurriculumManager.normalizeProgress();
+        const startIndex = CEFR_LEVELS.indexOf(progress.startingLevel);
+        return `<div class="view-animate cefr-view">
+          <section class="card cefr-intro">
+            <span class="badge">Персональний шлях німецької</span>
+            <h1>Навчальний план A1–C1</h1>
+            <p>Оберіть рівень, вивчайте модулі у власному темпі та підтверджуйте поступ офіційними іспитами. Уроки доступні для вільного перегляду; перехід між іспитами визначає результат попереднього.</p>
+            <div class="cefr-start-banner"><strong>Твій старт: ${progress.startingLevel}${appSettings.learning.level === 'A0' ? ' · початківцям рекомендовано A1' : ''}</strong>
+              <button class="pill-btn" type="button" onclick="navigateTo('settings')">Змінити рівень</button>
+            </div>
+          </section>
+          <div class="cefr-level-grid">
+            ${CEFR_LEVELS.map((level, index) => {
+              const curriculum = CEFR_CURRICULA[level];
+              const completed = curriculum.units.filter(unit => progress.unitProgress[level][unit.id].completed).length;
+              const passed = progress.passedLevels.includes(level);
+              const unlocked = CurriculumManager.isExamUnlocked(level);
+              const isStarting = level === progress.startingLevel;
+              return `<section class="card cefr-level-card ${isStarting ? 'is-starting' : ''} ${passed ? 'is-passed' : ''}">
+                <div class="cefr-level-heading"><span class="cefr-level-code">${level}</span><div>
+                  <span class="badge">${isStarting ? 'Стартовий рівень' : passed ? 'Іспит складено' : `${completed}/${curriculum.units.length} модулів`}</span>
+                  <h2>${escapeHtml(curriculum.title)}</h2>
+                </div></div>
+                <p>${escapeHtml(curriculum.description)}</p>
+                <div class="progress-track"><div class="progress-fill" style="width:${Math.round(completed / curriculum.units.length * 100)}%"></div></div>
+                <p class="cefr-progress-caption">${completed} із ${curriculum.units.length} модулів завершено</p>
+                <div class="cefr-level-actions">
+                  <button class="btn btn-outline" type="button" onclick="CurriculumManager.openUnit('${level}','${curriculum.units[0].id}')">Переглянути модулі</button>
+                  <button class="btn ${passed ? 'btn-success-outline' : 'btn-primary'}" type="button" ${unlocked ? '' : 'disabled'} title="${unlocked ? `Офіційний іспит ${level}` : 'Складіть попередній іспит, щоб відкрити цей рівень'}" onclick="CurriculumManager.openExam('${level}')">${passed ? `Іспит ${level} · ✓` : unlocked ? `Іспит ${level}` : 'Іспит · закрито'}</button>
+                </div>
+              </section>`;
+            }).join('')}
+          </div>
+          <section class="card cefr-history-preview">
+            <div class="cefr-section-heading"><div><span class="badge">Офіційні результати</span><h2>Історія іспитів CEFR</h2></div>
+              <button class="btn btn-outline" type="button" onclick="navigateTo('exam-history')">Переглянути всі</button>
+            </div>
+            ${progress.exams.length ? `<div class="history-list">${progress.exams.slice().reverse().slice(0, 3).map(attempt =>
+              `<div class="history-item"><span>${attempt.level} · ${new Date(attempt.date).toLocaleDateString('uk-UA')} · ${attempt.correct}/${attempt.total}</span><strong>${attempt.percent}% · ${attempt.passed ? 'Здано' : 'Спроба'}</strong></div>`
+            ).join('')}</div>` : '<p>Завершені офіційні іспити та пояснення відповідей з’являться тут.</p>'}
+          </section>
+        </div>`;
+      }
+
+      static renderContextQuestion(question, kind) {
+        return `<div class="cefr-context-question">
+          <h4>${escapeHtml(question.q)}</h4>
+          <div class="cefr-context-options">${question.options.map((option, index) =>
+            `<button class="cefr-context-option" type="button" data-option-index="${index}" onclick="CurriculumManager.checkContext(this,'${kind}')">${escapeHtml(option)}</button>`
+          ).join('')}</div>
+          <p class="cefr-context-feedback" aria-live="polite"></p>
+        </div>`;
+      }
+
+      static renderUnit() {
+        const progress = CurriculumManager.normalizeProgress();
+        const level = progress.activeLevel;
+        const unit = CurriculumManager.getUnit(level, progress.activeUnit);
+        if (!unit) return CurriculumManager.renderHub();
+        const curriculum = CEFR_CURRICULA[level];
+        const unitProgress = progress.unitProgress[level][unit.id];
+        const difficulty = appSettings.learning.difficulty;
+        const practice = unit.practice[difficulty] || unit.practice.medium;
+        const previousIndex = curriculum.units.findIndex(item => item.id === unit.id) - 1;
+        const nextIndex = previousIndex + 2;
+        const previousUnit = previousIndex >= 0 ? curriculum.units[previousIndex] : null;
+        const nextUnit = curriculum.units[nextIndex] || null;
+        const result = unitProgress.lastResult && unitProgress.lastResult.difficulty === difficulty
+          ? unitProgress.lastResult : null;
+        const examples = unit.examples.map(example => `<div class="cefr-example"><p class="de">${escapeHtml(example.de)}</p><p>${escapeHtml(example.ua)}</p></div>`).join('');
+        const vocabulary = unit.vocabulary.map(([word, translation]) =>
+          `<div class="cefr-vocab-item"><strong class="de">${escapeHtml(word)}</strong><span>${escapeHtml(translation)}</span><button class="pill-btn" type="button" onclick="GermanAudioManager.speak('${escapeQuotes(word)}')">🔊</button></div>`
+        ).join('');
+        const questions = practice.map((question, index) => `<article class="cefr-practice-question" data-question-index="${index}">
+          <div class="cefr-question-heading"><span>${index + 1}</span><h4>${escapeHtml(question.q)}</h4></div>
+          ${question.type === 'choice'
+            ? `<div class="cefr-practice-options">${question.options.map((option, optionIndex) =>
+              `<button class="cefr-practice-option" type="button" data-option-index="${optionIndex}" onclick="CurriculumManager.selectPracticeOption(this)">${escapeHtml(option)}</button>`
+            ).join('')}</div>`
+            : `<input class="input-field cefr-answer-input" type="text" autocomplete="off" aria-label="Відповідь на запитання ${index + 1}">`}
+          ${question.hint ? `<details class="cefr-hint"><summary>Підказка</summary><p>${escapeHtml(question.hint)}</p></details>` : ''}
+          ${result && result.feedback && result.feedback[index] ? `<p class="cefr-answer-feedback ${result.feedback[index].correct ? 'is-correct' : 'is-incorrect'}">${result.feedback[index].correct ? 'Правильно.' : `Правильна відповідь: ${escapeHtml(result.feedback[index].correctAnswer)}.`} ${escapeHtml(question.explanation)}</p>` : ''}
+        </article>`).join('');
+        return `<div class="view-animate cefr-view">
+          <div class="cefr-breadcrumb"><button class="pill-btn" type="button" onclick="navigateTo('curriculum')">← Навчальний план</button><span>${level} · ${escapeHtml(curriculum.title)}</span></div>
+          <section class="card cefr-unit-hero"><span class="badge">${unitProgress.completed ? 'Модуль завершено' : 'Навчальний модуль'}</span>
+            <h1>${escapeHtml(unit.title)}</h1><p>${escapeHtml(unit.focus)}</p>
+            <div class="cefr-unit-meta"><span>Складність вправ: <strong>${difficulty === 'easy' ? 'Легка' : difficulty === 'hard' ? 'Висока' : 'Середня'}</strong></span>
+              <button class="pill-btn" type="button" onclick="navigateTo('settings')">Змінити</button></div>
+          </section>
+          <section class="card cefr-learning-section"><span class="badge">Урок</span><h2>Пояснення</h2><p>${escapeHtml(unit.lesson)}</p>
+            <h3>Граматика та мовна структура</h3><p>${escapeHtml(unit.grammar)}</p>
+            <h3>Приклади</h3><div class="cefr-examples">${examples}</div>
+          </section>
+          <section class="card cefr-learning-section"><span class="badge">Лексика</span><h2>Слова й вирази</h2><div class="cefr-vocabulary">${vocabulary}</div></section>
+          <section class="card cefr-learning-section cefr-context-card"><span class="badge">Читання</span><h2>Прочитай і перевір розуміння</h2>
+            <p class="cefr-context-text de">${escapeHtml(unit.reading.text)}</p><details class="cefr-translation"><summary>Переклад українською</summary><p>${escapeHtml(unit.reading.translation)}</p></details>
+            ${CurriculumManager.renderContextQuestion(unit.reading.question, 'reading')}
+          </section>
+          <section class="card cefr-learning-section cefr-context-card"><span class="badge">Аудіювання</span><h2>Послухай і дай відповідь</h2>
+            <button class="btn btn-outline" type="button" onclick="CurriculumManager.playListening()">🔊 Прослухати текст німецькою</button>
+            <details class="cefr-translation"><summary>Текст і переклад</summary><p class="cefr-context-text de">${escapeHtml(unit.listening.script)}</p><p>${escapeHtml(unit.listening.translation)}</p></details>
+            ${CurriculumManager.renderContextQuestion(unit.listening.question, 'listening')}
+          </section>
+          <section class="card cefr-learning-section"><div class="cefr-section-heading"><div><span class="badge">Практика · ${difficulty === 'easy' ? 'легко' : difficulty === 'hard' ? 'важко' : 'середньо'}</span><h2>Закріпи знання</h2></div>
+              <span class="cefr-score-caption">${unitProgress.bestByDifficulty[difficulty] === undefined ? 'Ще немає спроб' : `Найкращий результат: ${unitProgress.bestByDifficulty[difficulty]}%`}</span></div>
+            <div class="cefr-practice-list" data-cefr-practice>${questions}</div>
+            <button class="btn btn-primary" type="button" onclick="CurriculumManager.checkPractice()">Перевірити відповіді</button>
+            ${result ? `<p class="cefr-practice-summary">Останній результат: ${result.score}% · правильних ${result.correct} із ${result.total}.</p>` : ''}
+          </section>
+          <section class="card cefr-learning-section"><span class="badge">Самостійне завдання</span><h2>Застосуй матеріал</h2>
+            <p>${escapeHtml(unit.assignment)}</p>
+            <textarea class="input-field cefr-assignment" id="cefrAssignment" maxlength="2000" aria-label="Ваша відповідь на завдання">${escapeHtml(unitProgress.assignment)}</textarea>
+            <button class="btn btn-outline" type="button" onclick="CurriculumManager.saveAssignment()">Зберегти відповідь</button>
+          </section>
+          <div class="cefr-unit-navigation">
+            ${previousUnit ? `<button class="btn btn-outline" type="button" onclick="CurriculumManager.openUnit('${level}','${previousUnit.id}')">← ${escapeHtml(previousUnit.title)}</button>` : '<span></span>'}
+            <button class="btn ${unitProgress.completed ? 'btn-success-outline' : 'btn-primary'}" type="button" onclick="CurriculumManager.markUnitComplete()">${unitProgress.completed ? 'Модуль завершено ✓' : 'Позначити модуль завершеним'}</button>
+            ${nextUnit ? `<button class="btn btn-outline" type="button" onclick="CurriculumManager.openUnit('${level}','${nextUnit.id}')">${escapeHtml(nextUnit.title)} →</button>` : `<button class="btn btn-outline" type="button" onclick="navigateTo('curriculum')">До рівнів →</button>`}
+          </div>
+        </div>`;
+      }
+
+      static normalizeAnswer(value) {
+        return String(value || '').toLowerCase().trim()
+          .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+          .replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
+      }
+
+      static selectPracticeOption(button) {
+        const question = button.closest('.cefr-practice-question');
+        if (!question) return;
+        question.querySelectorAll('.cefr-practice-option').forEach(option => option.classList.remove('is-selected'));
+        button.classList.add('is-selected');
+      }
+
+      static checkPractice() {
+        const progress = CurriculumManager.normalizeProgress();
+        const level = progress.activeLevel;
+        const unit = CurriculumManager.getUnit(level, progress.activeUnit);
+        const questionRoot = document.querySelector('[data-cefr-practice]');
+        if (!unit || !questionRoot) return;
+        const difficulty = appSettings.learning.difficulty;
+        const questions = unit.practice[difficulty] || unit.practice.medium;
+        const answers = questions.map((question, index) => {
+          const card = questionRoot.querySelector(`[data-question-index="${index}"]`);
+          const selected = question.type === 'choice'
+            ? card.querySelector('.cefr-practice-option.is-selected')
+            : card.querySelector('.cefr-answer-input');
+          return question.type === 'choice'
+            ? selected ? question.options[Number(selected.dataset.optionIndex)] : ''
+            : selected ? selected.value.trim() : '';
+        });
+        if (answers.some(answer => !answer)) {
+          ShowNotification('info', 'Заверши вправи', 'Дай відповідь на кожне запитання, щоб перевірити результат.');
+          return;
+        }
+        const feedback = questions.map((question, index) => ({
+          correct: CurriculumManager.normalizeAnswer(answers[index]) === CurriculumManager.normalizeAnswer(question.answer),
+          correctAnswer: question.answer
+        }));
+        const correct = feedback.filter(result => result.correct).length;
+        const score = Math.round(correct / questions.length * 100);
+        const previous = JSON.parse(JSON.stringify(progress));
+        const record = progress.unitProgress[level][unit.id];
+        record.attempts += 1;
+        record.bestByDifficulty[difficulty] = Math.max(record.bestByDifficulty[difficulty] || 0, score);
+        record.lastResult = { score, correct, total: questions.length, difficulty, feedback, date: new Date().toISOString() };
+        if (correct >= Math.ceil(questions.length * 0.67)) {
+          record.completed = true;
+          record.completedAt = record.completedAt || new Date().toISOString();
+        }
+        if (!saveState()) {
+          appState.cefrProgress = previous;
+          ShowNotification('error', 'Не вдалося зберегти результат', 'Перевірте доступне місце у сховищі браузера.');
+          return;
+        }
+        renderCurrentView();
+      }
+
+      static checkContext(button, kind) {
+        const progress = CurriculumManager.normalizeProgress();
+        const unit = CurriculumManager.getUnit(progress.activeLevel, progress.activeUnit);
+        if (!unit) return;
+        const question = kind === 'reading' ? unit.reading.question : unit.listening.question;
+        const container = button.closest('.cefr-context-question');
+        if (!container || container.dataset.answered === 'true') return;
+        const selected = question.options[Number(button.dataset.optionIndex)];
+        const correct = selected === question.answer;
+        container.dataset.answered = 'true';
+        container.querySelectorAll('.cefr-context-option').forEach(option => {
+          const optionText = question.options[Number(option.dataset.optionIndex)];
+          if (optionText === question.answer) option.classList.add('is-correct');
+          else if (option === button) option.classList.add('is-incorrect');
+          option.disabled = true;
+        });
+        const feedback = container.querySelector('.cefr-context-feedback');
+        if (feedback) feedback.textContent = correct ? question.explanation : `Правильна відповідь: ${question.answer}. ${question.explanation}`;
+      }
+
+      static playListening() {
+        const progress = CurriculumManager.normalizeProgress();
+        const unit = CurriculumManager.getUnit(progress.activeLevel, progress.activeUnit);
+        if (unit && typeof GermanAudioManager !== 'undefined') GermanAudioManager.speak(unit.listening.script);
+      }
+
+      static saveAssignment() {
+        const progress = CurriculumManager.normalizeProgress();
+        const record = progress.unitProgress[progress.activeLevel][progress.activeUnit];
+        const input = document.getElementById('cefrAssignment');
+        if (!record || !input) return;
+        const previous = record.assignment;
+        record.assignment = input.value.slice(0, 2000);
+        if (!saveState()) {
+          record.assignment = previous;
+          ShowNotification('error', 'Не вдалося зберегти завдання', 'Перевірте доступне місце у сховищі браузера.');
+          return;
+        }
+        ShowNotification('success', 'Відповідь збережено', 'Твоя робота залишиться доступною в цьому модулі.');
+      }
+
+      static markUnitComplete() {
+        const progress = CurriculumManager.normalizeProgress();
+        const record = progress.unitProgress[progress.activeLevel][progress.activeUnit];
+        if (!record) return;
+        const previous = JSON.parse(JSON.stringify(progress));
+        record.completed = true;
+        record.completedAt = record.completedAt || new Date().toISOString();
+        if (!saveState()) {
+          appState.cefrProgress = previous;
+          ShowNotification('error', 'Не вдалося зберегти прогрес', 'Перевірте доступне місце у сховищі браузера.');
+          return;
+        }
+        renderCurrentView();
+      }
+
+      static selectExamOption(questionIndex, optionIndex) {
+        const draft = appState.cefrExamDraft;
+        const question = draft && CEFR_CURRICULA[draft.level].finalExam[questionIndex];
+        if (!question || question.type !== 'choice' || !question.options[optionIndex]) return;
+        const previousAnswer = draft.answers[questionIndex];
+        draft.answers[questionIndex] = question.options[optionIndex];
+        if (!saveState()) {
+          draft.answers[questionIndex] = previousAnswer;
+          ShowNotification('error', 'Не вдалося зберегти відповідь', 'Перевірте доступне місце у сховищі браузера.');
+          return;
+        }
+        const card = document.querySelector(`[data-exam-question="${questionIndex}"]`);
+        if (card) card.querySelectorAll('.cefr-exam-option').forEach((option, index) =>
+          option.classList.toggle('is-selected', index === optionIndex)
+        );
+      }
+
+      static saveExamInput(questionIndex, input) {
+        const draft = appState.cefrExamDraft;
+        const question = draft && CEFR_CURRICULA[draft.level].finalExam[questionIndex];
+        if (!question || question.type !== 'input') return;
+        const previousAnswer = draft.answers[questionIndex];
+        draft.answers[questionIndex] = input.value;
+        if (!saveState()) {
+          draft.answers[questionIndex] = previousAnswer;
+          input.value = previousAnswer;
+          ShowNotification('error', 'Не вдалося зберегти відповідь', 'Перевірте доступне місце у сховищі браузера.');
+        }
+      }
+
+      static renderExam() {
+        const draft = appState.cefrExamDraft;
+        if (!draft || !CEFR_CURRICULA[draft.level]) {
+          return `<div class="card empty-state"><h1>Іспит не розпочато</h1><p>Оберіть рівень іспиту з навчального плану.</p><button class="btn btn-primary" onclick="navigateTo('curriculum')">До рівнів CEFR</button></div>`;
+        }
+        const level = draft.level;
+        const questions = CEFR_CURRICULA[level].finalExam;
+        const items = questions.map((question, index) => `<article class="cefr-exam-question" data-exam-question="${index}">
+          <div class="cefr-question-heading"><span>${index + 1}</span><h3>${escapeHtml(question.q)}</h3></div>
+          ${question.type === 'choice'
+            ? `<div class="cefr-practice-options">${question.options.map((option, optionIndex) =>
+              `<button class="cefr-exam-option ${draft.answers[index] === option ? 'is-selected' : ''}" type="button" onclick="CurriculumManager.selectExamOption(${index},${optionIndex})">${escapeHtml(option)}</button>`
+            ).join('')}</div>`
+            : `<input class="input-field cefr-answer-input" type="text" value="${escapeHtml(draft.answers[index])}" autocomplete="off" aria-label="Відповідь на запитання ${index + 1}" onchange="CurriculumManager.saveExamInput(${index},this)">`}
+        </article>`).join('');
+        return `<div class="view-animate cefr-view">
+          <div class="cefr-breadcrumb"><button class="pill-btn" type="button" onclick="navigateTo('curriculum')">← Навчальний план</button><span>Офіційна перевірка · ${level}</span></div>
+          <section class="card cefr-exam-intro"><span class="badge">Підсумковий іспит</span><h1>Іспит ${level}</h1>
+            <p>${questions.length} запитань · для сертифікації потрібно щонайменше 80% правильних відповідей. Відповіді зберігаються на цьому пристрої.</p></section>
+          <section class="cefr-exam-list">${items}</section>
+          <div class="cefr-exam-actions"><button class="btn btn-outline" type="button" onclick="navigateTo('curriculum')">Повернутися до рівнів</button>
+            <button class="btn btn-primary" type="button" onclick="CurriculumManager.submitExam()">Завершити іспит</button></div>
+        </div>`;
+      }
+
+      static submitExam() {
+        const draft = appState.cefrExamDraft;
+        if (!draft || !CEFR_CURRICULA[draft.level]) return;
+        const questions = CEFR_CURRICULA[draft.level].finalExam;
+        const inputs = document.querySelectorAll('.cefr-exam-question .cefr-answer-input');
+        inputs.forEach(input => {
+          const index = Number(input.closest('.cefr-exam-question').dataset.examQuestion);
+          draft.answers[index] = input.value.trim();
+        });
+        if (draft.answers.length !== questions.length || draft.answers.some(answer => !String(answer).trim())) {
+          ShowNotification('warning', 'Іспит не завершено', 'Дайте відповідь на всі запитання, перш ніж надіслати результат.');
+          return;
+        }
+        const review = questions.map((question, index) => {
+          const selectedAnswer = String(draft.answers[index]);
+          const correct = CurriculumManager.normalizeAnswer(selectedAnswer) === CurriculumManager.normalizeAnswer(question.answer);
+          return { question: question.q, selectedAnswer, correctAnswer: question.answer, explanation: question.explanation, correct };
+        });
+        const correct = review.filter(item => item.correct).length;
+        const percent = Math.round(correct / questions.length * 100);
+        const previousProgress = JSON.parse(JSON.stringify(appState.cefrProgress));
+        const previousDraft = JSON.parse(JSON.stringify(draft));
+        const passed = percent >= 80;
+        appState.cefrProgress.exams.push({
+          level: draft.level,
+          date: new Date().toISOString(),
+          startedAt: draft.startedAt,
+          correct,
+          total: questions.length,
+          percent,
+          passed,
+          review
+        });
+        appState.cefrProgress.exams = appState.cefrProgress.exams.slice(-50);
+        if (passed && !appState.cefrProgress.passedLevels.includes(draft.level)) {
+          appState.cefrProgress.passedLevels.push(draft.level);
+        }
+        appState.cefrExamDraft = null;
+        if (!saveState()) {
+          appState.cefrProgress = previousProgress;
+          appState.cefrExamDraft = previousDraft;
+          ShowNotification('error', 'Не вдалося зберегти результат', 'Перевірте доступне місце у сховищі браузера.');
+          return;
+        }
+        AppRouter.navigate('curriculum');
+        ShowNotification(passed ? 'success' : 'info',
+          passed ? `Іспит ${draft.level} складено!` : `Іспит ${draft.level} не складено`,
+          passed ? `${percent}% — наступний рівень відкрито.` : `${percent}% — потрібно щонайменше 80%. Перегляньте пояснення в історії іспитів.`);
+      }
+    }
+
+    window.CurriculumManager = CurriculumManager;
+
     function renderCurrentView() {
       const main = document.getElementById('appMain');
       const secId = appState.currentSection;
 
       if (secId === 'home') {
         main.innerHTML = renderHomeView();
+      } else if (secId === 'curriculum') {
+        main.innerHTML = CurriculumManager.renderHub();
+      } else if (secId === 'curriculum-unit') {
+        main.innerHTML = CurriculumManager.renderUnit();
+      } else if (secId === 'curriculum-exam') {
+        main.innerHTML = CurriculumManager.renderExam();
       } else if (secId === 'profile') {
         main.innerHTML = renderProfileView();
       } else if (secId === 'verb-table') {
@@ -2874,14 +3403,6 @@
         const section = SECTIONS.find(item => item.id === sectionId);
         const isRoute = APP_ROUTES.includes(sectionId);
         if (!section && !isRoute) return false;
-        if (section && section.isLesson && !isLessonUnlocked(sectionId)) {
-          const lessons = SECTIONS.filter(item => item.isLesson);
-          const index = lessons.findIndex(item => item.id === sectionId);
-          const previous = lessons[index - 1];
-          const threshold = appSettings.learning.passingThreshold || 80;
-          ShowNotification('warning', 'Урок заблоковано', `Для доступу потрібно набрати щонайменше ${threshold}% на середньому рівні тесту уроку «${previous.title}».`);
-          return false;
-        }
         if (ModalManager.isOpen()) ModalManager.close();
         if (sectionId === 'profile') avatarDraft = { ...appState.avatar };
         appState.currentSection = sectionId;
@@ -2892,6 +3413,8 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const labels = {
           home: 'Панель', 'learning-grammar': 'Уроки граматики', vocabulary: 'Словник',
+          curriculum: 'Навчальний план A1–C1', 'curriculum-unit': 'Модуль CEFR',
+          'curriculum-exam': 'Офіційний іспит CEFR',
           'verb-table': 'Німецькі дієслова', 'grammar-reference': 'Довідник граматики',
           exercises: 'Практичні вправи', 'final-test': 'Тренувальні тести',
           flashcards: 'Флешкартки', 'mistake-revision': 'Повторення помилок',
@@ -2906,7 +3429,7 @@
           'everyday-weather': 'Погода · Wetter', 'everyday-time': 'Котра година · Uhrzeit'
         };
         const title = document.getElementById('headerTitle');
-        if (title) title.textContent = section ? `${section.num}. ${section.title}` : labels[sectionId] || 'Deutsch lernen';
+        if (title) title.textContent = section ? `${section.num}. ${sectionId === 'home' ? 'Панель' : section.title}` : labels[sectionId] || 'Deutsch lernen';
         NavigationManager.render();
         renderCurrentView();
         return true;
@@ -2919,7 +3442,8 @@
         const list = document.getElementById('drawerList');
         if (!list) return;
         const current = appState.currentSection;
-        const activeGroup = APP_NAV.find(item => item.children && item.children.some(child => child.route === current));
+        const navCurrent = ['curriculum-unit', 'curriculum-exam'].includes(current) ? 'curriculum' : current;
+        const activeGroup = APP_NAV.find(item => item.children && item.children.some(child => child.route === navCurrent));
         if (activeGroup && NavigationManager.openGroups.size === 0) NavigationManager.openGroups.add(activeGroup.id);
         list.innerHTML = APP_NAV.map(item => {
           if (!item.children) {
@@ -2929,13 +3453,13 @@
               <span class="nav-group-icon">${item.icon}</span><span class="nav-group-label">${item.title}</span></button></div>`;
           }
           const expanded = NavigationManager.openGroups.has(item.id);
-          const active = item.children.some(child => child.route === current);
+          const active = item.children.some(child => child.route === navCurrent);
           return `<div class="nav-group">
             <button class="nav-group-toggle ${active ? 'active' : ''}" aria-expanded="${expanded}" aria-controls="nav-group-${item.id}" onclick="NavigationManager.toggleGroup('${item.id}')">
               <span class="nav-group-icon">${item.icon}</span><span class="nav-group-label">${item.title}</span><span class="nav-group-chevron">›</span>
             </button>
             <div class="nav-group-children" id="nav-group-${item.id}" ${expanded ? '' : 'hidden'}>
-              ${item.children.map(child => `<button class="nav-leaf ${child.route === current ? 'active' : ''}" onclick="navigateTo('${child.route}')" ${child.route === current ? 'aria-current="page"' : ''}>${child.title}</button>`).join('')}
+              ${item.children.map(child => `<button class="nav-leaf ${child.route === navCurrent ? 'active' : ''}" onclick="navigateTo('${child.route}')" ${child.route === navCurrent ? 'aria-current="page"' : ''}>${child.title}</button>`).join('')}
             </div>
           </div>`;
         }).join('');
@@ -2964,7 +3488,7 @@
             const active = route === current
               || (route === 'flashcards' && trainingRoutes.includes(current))
               || (route === 'exam-a1' && examRoutes.includes(current))
-              || (route === 'learning-grammar' && (current === 'grammar-reference' || SECTIONS.some(section => section.isLesson && section.id === current)))
+              || (route === 'learning-grammar' && (current === 'grammar-reference' || ['curriculum', 'curriculum-unit', 'curriculum-exam'].includes(current) || SECTIONS.some(section => section.isLesson && section.id === current)))
               || (route === 'more' && (EVERYDAY_CATEGORY_ROUTES.includes(current) || current === 'everyday-flashcards'));
             button.classList.toggle('active', active);
             if (active) button.setAttribute('aria-current', 'page');
@@ -3312,6 +3836,8 @@
         appState.lessonResults = {};
         appState.lessonDifficultyResults = {};
         appState.examDraft = null;
+        appState.cefrExamDraft = null;
+        appState.cefrProgress = null;
         appState.vocabularyKnown = [];
         appState.mistakes = [];
         appState.examHistory = [];
@@ -3330,6 +3856,7 @@
         appState.earlyBirdDate = '';
         appState.listeningResults = [];
         appState.currentSection = 'home';
+        CurriculumManager.normalizeProgress();
         if (!saveState()) {
           appState = previous;
           ShowNotification('error', 'Не вдалося скинути прогрес', 'Сховище браузера не дозволило зберегти зміни.');
@@ -3423,7 +3950,7 @@
         appSettings.appearance.theme = allowed(appSettings.appearance.theme, ['light', 'dark', 'system'], defaults.appearance.theme);
         appSettings.appearance.accent = allowed(appSettings.appearance.accent, Object.keys(ACCENT_PALETTES), defaults.appearance.accent);
         appSettings.appearance.density = allowed(appSettings.appearance.density, ['comfortable', 'compact'], defaults.appearance.density);
-        appSettings.learning.level = allowed(appSettings.learning.level, ['A1', 'A2', 'B1'], defaults.learning.level);
+        appSettings.learning.level = allowed(appSettings.learning.level, ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'], defaults.learning.level);
         appSettings.learning.dailyGoal = Math.max(5, Math.min(120, Math.round(Number(appSettings.learning.dailyGoal) / 5) * 5 || defaults.learning.dailyGoal));
         appSettings.learning.newWordsPerDay = Math.max(1, Math.min(50, Math.round(Number(appSettings.learning.newWordsPerDay)) || defaults.learning.newWordsPerDay));
         appSettings.learning.difficulty = allowed(appSettings.learning.difficulty, ['easy', 'medium', 'hard'], defaults.learning.difficulty);
@@ -3548,7 +4075,20 @@
           return;
         }
         SettingsManager.apply();
-        saveState();
+        if (path === 'learning.level') {
+          const previousCefrProgress = JSON.parse(JSON.stringify(appState.cefrProgress));
+          if (!CurriculumManager.setStartingLevel(appSettings.learning.level, false) || !saveState()) {
+            appState.cefrProgress = previousCefrProgress;
+            appSettings = previous;
+            if (!SettingsManager.save()) console.error('Не вдалося відновити попередній рівень навчання.');
+            SettingsManager.apply();
+            ShowNotification('error', 'Не вдалося зберегти рівень', 'Перевірте доступне місце у сховищі браузера.');
+            SettingsManager.refreshSettingsView();
+            return;
+          }
+        } else {
+          saveState();
+        }
         if (path.startsWith('notifications.') && NotificationManager.instance) NotificationManager.instance.checkReminder();
         if (path === 'learning.difficulty' && exState.category === 'all') {
           exState.list = getExercisesInDefaultOrder();
@@ -3557,6 +4097,7 @@
           exState.userAnswer = '';
           exState.isCorrect = false;
         }
+        if (path === 'learning.difficulty' && appState.currentSection === 'curriculum-unit') renderCurrentView();
         if (appState.currentSection === 'settings') SettingsManager.refreshSettingsView();
       }
       static refreshSettingsView() {
@@ -3584,6 +4125,7 @@
       }
       static restoreDefaults() {
         const previous = appSettings;
+        const previousCefrProgress = JSON.parse(JSON.stringify(appState.cefrProgress));
         appSettings = JSON.parse(JSON.stringify(DEFAULT_APP_SETTINGS));
         if (!SettingsManager.save()) {
           appSettings = previous;
@@ -3592,6 +4134,14 @@
           return;
         }
         SettingsManager.apply();
+        if (!CurriculumManager.setStartingLevel(appSettings.learning.level, false) || !saveState()) {
+          appSettings = previous;
+          appState.cefrProgress = previousCefrProgress;
+          SettingsManager.apply();
+          if (!SettingsManager.save()) console.error('Не вдалося відновити попередні налаштування.');
+          ShowNotification('error', 'Не вдалося відновити налаштування', 'Перевірте доступне місце у сховищі браузера.');
+          return;
+        }
         if (exState.category === 'all') {
           exState.list = getExercisesInDefaultOrder();
           exState.currentIndex = 0;
@@ -3599,7 +4149,6 @@
           exState.userAnswer = '';
           exState.isCorrect = false;
         }
-        saveState();
         ModalManager.close();
         if (NotificationManager.instance) NotificationManager.instance.checkReminder();
         renderCurrentView();
@@ -3790,23 +4339,159 @@
     let appInitializationTimer = null;
     let loadingWatchdogTimer = null;
     let loadingProgressTimer = null;
-    let loadingMessageTimer = null;
-    let loadingMessageIndex = 0;
     let loadingProgress = 0;
     let loadingProgressTarget = 0;
     let appInitializationReady = false;
+    let appInitializationFinished = false;
     let appLoadingStartedAt = 0;
+    let existingProfileAtStartup = null;
+    let shouldOfferFirstRunOnboarding = false;
+    let startupAudioAttemptInProgress = false;
+    let startupAudioPlayed = false;
+    let startupAnimationStarted = false;
+    let startupWaveTimer = null;
+    let pandaAudioPlaying = false;
+    let pandaAudioUnavailable = false;
+    let pandaAudioFallbackPending = false;
+    let pandaAudioListenersReady = false;
+    let startupPandaReady = false;
+    let startupLogoReady = false;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const MIN_LOADING_DURATION = prefersReducedMotion ? 300 : 900;
-    const LOGO_STAGE_DURATION = prefersReducedMotion ? 300 : 760;
-    const LOADING_MESSAGES = [
-      'Готуємо твої уроки...',
-      'Збираємо навчальні матеріали...',
-      'Перевіряємо твій прогрес...',
-      'Готуємо DeutschLernen для тебе...',
-      'Маленькі кроки ведуть до великих результатів...',
-      'Твоя наступна німецька перемога вже близько...'
-    ];
+    const MIN_LOADING_DURATION = prefersReducedMotion ? 550 : 900;
+    const STARTUP_AUDIO_GESTURES = ['pointerdown', 'touchstart', 'keydown'];
+
+    function revealLoadingPanda() {
+      const loader = document.getElementById('loadingScreen');
+      if (loader && !loader.hidden) loader.classList.add('panda-revealed');
+    }
+
+    function removeStartupAudioFallback() {
+      STARTUP_AUDIO_GESTURES.forEach(type => {
+        document.removeEventListener(type, handlePandaAudioGesture, true);
+      });
+    }
+
+    function installStartupAudioFallback() {
+      STARTUP_AUDIO_GESTURES.forEach(type => {
+        document.addEventListener(type, handlePandaAudioGesture, true);
+      });
+    }
+
+    function handlePandaAudioGesture() {
+      if (pandaAudioFallbackPending) playStartupAudio();
+    }
+
+    function playStartupAudio() {
+      if (pandaAudioUnavailable || startupAudioAttemptInProgress || pandaAudioPlaying || startupAudioPlayed) return;
+      const audio = document.getElementById('startupAudio');
+      if (!audio) return;
+      startupAudioAttemptInProgress = true;
+      let playback;
+      try {
+        playback = audio.play();
+      } catch (error) {
+        startupAudioAttemptInProgress = false;
+        revealLoadingPanda();
+        handlePandaAudioFailure(error);
+        return;
+      }
+      revealLoadingPanda();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          startupAudioAttemptInProgress = false;
+          pandaAudioPlaying = true;
+          startupAudioPlayed = true;
+          pandaAudioFallbackPending = false;
+          removeStartupAudioFallback();
+        }).catch(error => {
+          startupAudioAttemptInProgress = false;
+          revealLoadingPanda();
+          handlePandaAudioFailure(error);
+        });
+      } else {
+        startupAudioAttemptInProgress = false;
+        pandaAudioPlaying = true;
+        startupAudioPlayed = true;
+        pandaAudioFallbackPending = false;
+        removeStartupAudioFallback();
+      }
+    }
+
+    function handlePandaAudioFailure(error) {
+      if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
+        pandaAudioFallbackPending = true;
+        installStartupAudioFallback();
+        return;
+      }
+      pandaAudioUnavailable = true;
+      pandaAudioFallbackPending = false;
+      removeStartupAudioFallback();
+      console.warn('Не вдалося відтворити голос панди:', error);
+    }
+
+    function startLoadingScreenAudio() {
+      const audio = document.getElementById('startupAudio');
+      if (audio && !pandaAudioListenersReady) {
+        audio.addEventListener('ended', () => {
+          pandaAudioPlaying = false;
+          removeStartupAudioFallback();
+        });
+        audio.addEventListener('error', () => {
+          pandaAudioPlaying = false;
+          pandaAudioUnavailable = true;
+          pandaAudioFallbackPending = false;
+          removeStartupAudioFallback();
+          console.warn('Не вдалося завантажити голос панди.');
+        });
+        pandaAudioListenersReady = true;
+      }
+      const panda = document.getElementById('startupPanda');
+      const beginPandaSequence = () => {
+        if (startupAnimationStarted) return;
+        startupAnimationStarted = true;
+        startupPandaReady = true;
+        revealLoadingPanda();
+        checkStartupAssetsReady();
+        startupWaveTimer = window.setTimeout(() => {
+          const loader = document.getElementById('loadingScreen');
+          if (loader && !loader.hidden) playStartupAudio();
+        }, 300);
+      };
+      if (!panda) {
+        beginPandaSequence();
+      } else if (panda.complete && panda.naturalWidth) {
+        beginPandaSequence();
+      } else {
+        panda.addEventListener('load', beginPandaSequence, { once: true });
+        panda.addEventListener('error', beginPandaSequence, { once: true });
+        if (!panda.getAttribute('src') && panda.dataset.startupSrc) {
+          panda.src = panda.dataset.startupSrc;
+        }
+      }
+    }
+
+    function migrateOnboardingProfile() {
+      if (!appState.onboardingProfile) {
+        appState.onboardingProfile = {
+          status: existingProfileAtStartup ? 'legacy' : 'pending',
+          goals: [],
+          completedAt: ''
+        };
+        saveState();
+      }
+      shouldOfferFirstRunOnboarding = appState.onboardingProfile.status === 'pending';
+    }
+
+    function hadExistingProfileBeforeOnboarding() {
+      try {
+        return localStorage.getItem(STORAGE_KEY) !== null
+          || localStorage.getItem(APP_SETTINGS_KEY) !== null
+          || localStorage.getItem(AUTH_KEY) === 'true';
+      } catch (error) {
+        console.warn('Не вдалося перевірити наявність збереженого профілю:', error);
+        return true;
+      }
+    }
 
     function setLoadingProgress(percent, text) {
       const fill = document.getElementById('loadingFill');
@@ -3841,34 +4526,11 @@
       renderLoadingProgress();
       loadingProgressTimer = window.setInterval(() => {
         if (loadingProgress < loadingProgressTarget) {
-          loadingProgress += 1;
+          loadingProgress += Math.max(1, Math.ceil((loadingProgressTarget - loadingProgress) / 8));
+          loadingProgress = Math.min(loadingProgress, loadingProgressTarget);
           renderLoadingProgress();
         }
       }, 35);
-    }
-
-    function startLoadingMessages() {
-      const message = document.getElementById('loadingMessage');
-      if (!message) return;
-      window.clearInterval(loadingMessageTimer);
-      loadingMessageIndex = 0;
-      loadingMessageTimer = window.setInterval(() => {
-        if (!document.getElementById('loadingScreen') || document.getElementById('loadingScreen').hidden) {
-          window.clearInterval(loadingMessageTimer);
-          return;
-        }
-        loadingMessageIndex = (loadingMessageIndex + 1) % LOADING_MESSAGES.length;
-        message.classList.add('changing');
-        window.setTimeout(() => {
-          message.textContent = LOADING_MESSAGES[loadingMessageIndex];
-          message.classList.remove('changing');
-        }, 320);
-      }, 2800);
-    }
-
-    function stopLoadingMessages() {
-      window.clearInterval(loadingMessageTimer);
-      loadingMessageTimer = null;
     }
 
     function ensureLoadingRetry() {
@@ -3888,31 +4550,17 @@
     }
 
     function finishAppInitialization() {
+      if (appInitializationFinished) return;
+      appInitializationFinished = true;
       const loader = document.getElementById('loadingScreen');
       const label = document.getElementById('loadingText');
-      const pandaStage = document.getElementById('loadingPandaStage');
-      const brandStage = document.getElementById('loadingBrandStage');
       if (label) label.textContent = 'Усе готово.';
-      stopLoadingMessages();
-      if (brandStage) {
-        brandStage.hidden = false;
-        brandStage.setAttribute('aria-hidden', 'false');
-      }
-      if (loader) loader.classList.add('showing-brand');
-      window.setTimeout(() => {
-        if (pandaStage) pandaStage.hidden = true;
-      }, prefersReducedMotion ? 80 : 320);
-      window.setTimeout(() => {
-        if (loader) {
-          loader.classList.add('hidden');
-          window.setTimeout(() => {
-            loader.hidden = true;
-          }, 380);
-        }
-        if (typeof AppRouter !== 'undefined') {
-          AppRouter.navigate('home');
-        }
-      }, LOGO_STAGE_DURATION);
+      if (loader) loader.classList.add('hidden');
+      const dismissSplash = () => {
+        if (loader) loader.hidden = true;
+      };
+      if (prefersReducedMotion) dismissSplash();
+      else window.setTimeout(dismissSplash, 500);
     }
 
     function completeAppLoadingWhenReady() {
@@ -3923,6 +4571,14 @@
       appInitializationTimer = window.setTimeout(() => {
         setLoadingProgress(100, 'Усе готово.');
       }, remaining);
+    }
+
+    function checkStartupAssetsReady() {
+      if (!startupPandaReady || !startupLogoReady || appInitializationFinished) return;
+      window.clearTimeout(loadingWatchdogTimer);
+      loadingWatchdogTimer = null;
+      appInitializationReady = true;
+      completeAppLoadingWhenReady();
     }
 
     function failAppInitialization(message) {
@@ -3936,31 +4592,23 @@
       if (label) label.textContent = message;
       const loader = document.getElementById('loadingScreen');
       const pandaStage = document.getElementById('loadingPandaStage');
-      const brandStage = document.getElementById('loadingBrandStage');
-      if (loader) loader.classList.add('has-error');
+      if (loader) loader.classList.add('has-error', 'panda-revealed');
       if (pandaStage) pandaStage.hidden = false;
-      if (brandStage) {
-        brandStage.hidden = true;
-        brandStage.setAttribute('aria-hidden', 'true');
-      }
-      stopLoadingMessages();
       ensureLoadingRetry();
     }
 
     function initializeApp() {
       appLoadingStartedAt = Date.now();
       appInitializationReady = false;
+      appInitializationFinished = false;
+      startupLogoReady = false;
+      if (existingProfileAtStartup === null) {
+        existingProfileAtStartup = hadExistingProfileBeforeOnboarding();
+      }
       const loader = document.getElementById('loadingScreen');
-      const pandaStage = document.getElementById('loadingPandaStage');
-      const brandStage = document.getElementById('loadingBrandStage');
       if (loader) {
         loader.hidden = false;
-        loader.classList.remove('hidden', 'has-error', 'showing-brand');
-      }
-      if (pandaStage) pandaStage.hidden = false;
-      if (brandStage) {
-        brandStage.hidden = true;
-        brandStage.setAttribute('aria-hidden', 'true');
+        loader.classList.remove('hidden', 'has-error');
       }
       window.clearTimeout(appInitializationTimer);
       window.clearTimeout(loadingWatchdogTimer);
@@ -3971,30 +4619,25 @@
       if (existingRetry) existingRetry.remove();
       startLoadingProgress();
       setLoadingProgress(1, 'Готуємо твої уроки...');
-      startLoadingMessages();
       try {
         new ModalManager();
         loadState();
+        migrateOnboardingProfile();
         setLoadingProgress(42, 'Перевіряємо твій прогрес...');
         SettingsManager.load();
+        const needsCefrMigration = !appState.cefrProgress || typeof appState.cefrProgress !== 'object';
+        CurriculumManager.normalizeProgress();
+        if (needsCefrMigration && !saveState()) console.warn('Не вдалося зберегти початковий прогрес CEFR.');
         new NotificationManager();
         AchievementManager.sync();
         setLoadingProgress(68, 'Збираємо навчальні матеріали...');
         initAuth();
-        if (localStorage.getItem(AUTH_KEY) === 'true') {
-          setAuthenticated(true);
-          renderDrawerMenu();
-          AppRouter.navigate('home');
-          if (!appState.listeningRecent || appState.listeningRecent.length === 0) selectListeningQuestion();
-          showMajorUpdateMigration();
-        }
+        if (!appState.listeningRecent || appState.listeningRecent.length === 0) selectListeningQuestion();
         setLoadingProgress(88, 'Готуємо DeutschLernen для тебе...');
         const logo = new Image();
         logo.onload = () => {
-          window.clearTimeout(loadingWatchdogTimer);
-          loadingWatchdogTimer = null;
-          appInitializationReady = true;
-          completeAppLoadingWhenReady();
+          startupLogoReady = true;
+          checkStartupAssetsReady();
         };
         logo.onerror = () => {
           failAppInitialization('Не вдалося завантажити логотип. Перевірте з’єднання та спробуйте ще раз.');
@@ -4013,6 +4656,13 @@
 
     // Ініціалізація застосунку при завантаженні сторінки
     window.addEventListener('DOMContentLoaded', () => {
+      // Let the splash paint once before starting audio playback.
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          const loader = document.getElementById('loadingScreen');
+          if (loader && !loader.hidden) startLoadingScreenAudio();
+        });
+      });
       appInitializationTimer = window.setTimeout(initializeApp, 120);
-    });
+    }, { once: true });
   

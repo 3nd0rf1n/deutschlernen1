@@ -41,6 +41,9 @@
       profileName: 'Mariia Myshok',
       learnedWords: 0,
       avatar: { kind: 'preset', value: 'sun' },
+      onboardingProfile: null,
+      cefrProgress: null,
+      cefrExamDraft: null,
       shareSettings: { xp: true, learnedWords: true, completedLessons: true, achievements: true, progress: true, streak: true },
       sharedAchievementIds: [],
       vocabularyKnown: [],
@@ -120,6 +123,24 @@
       if (!Array.isArray(appState.sharedAchievementIds)) appState.sharedAchievementIds = [];
       if (!Array.isArray(appState.notificationReadIds)) appState.notificationReadIds = [];
       if (!Array.isArray(appState.notifiedAchievements)) appState.notifiedAchievements = [];
+      if (appState.onboardingProfile && typeof appState.onboardingProfile === 'object' && !Array.isArray(appState.onboardingProfile)) {
+        const statuses = ['pending', 'legacy', 'complete'];
+        const goals = ['everyday', 'work', 'ausbildung', 'travel', 'grammar', 'listening', 'fluency', 'exam'];
+        const goalAliases = { beginner: 'everyday', vocabulary: 'fluency' };
+        if (statuses.includes(appState.onboardingProfile.status)) {
+          appState.onboardingProfile = {
+            status: appState.onboardingProfile.status,
+            goals: Array.isArray(appState.onboardingProfile.goals)
+              ? [...new Set(appState.onboardingProfile.goals.map(goal => goalAliases[goal] || goal).filter(goal => goals.includes(goal)))] : [],
+            completedAt: typeof appState.onboardingProfile.completedAt === 'string'
+              ? appState.onboardingProfile.completedAt : ''
+          };
+        } else {
+          appState.onboardingProfile = null;
+        }
+      } else {
+        appState.onboardingProfile = null;
+      }
       if (!appState.dailyActivity || typeof appState.dailyActivity !== 'object') appState.dailyActivity = { date: '', seconds: 0, newWords: [] };
       if (!Number.isFinite(appState.dailyActivity.seconds) || appState.dailyActivity.seconds < 0) appState.dailyActivity.seconds = 0;
       if (!Array.isArray(appState.dailyActivity.newWords)) appState.dailyActivity.newWords = [];
@@ -597,9 +618,15 @@
           document.getElementById('authError').classList.remove('show');
           setAuthenticated(true);
           loadState();
+          if (window.CurriculumManager) CurriculumManager.normalizeProgress();
           SettingsManager.apply();
           renderDrawerMenu();
-          AppRouter.navigate('home');
+          if (shouldOfferFirstRunOnboarding && appState.onboardingProfile.status === 'pending') {
+            OnboardingManager.start();
+          } else {
+            AppRouter.navigate('home');
+            if (appState.onboardingProfile.status === 'legacy') showMajorUpdateMigration();
+          }
         } else {
           document.getElementById('authError').classList.add('show');
         }
@@ -613,7 +640,7 @@
         document.getElementById('passwordToggle').setAttribute('aria-label', show ? 'Приховати пароль' : 'Показати пароль');
       });
 
-      setAuthenticated(localStorage.getItem(AUTH_KEY) === 'true');
+      setAuthenticated(false);
     }
 
     function applyTheme(theme) {

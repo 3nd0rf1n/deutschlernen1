@@ -309,7 +309,7 @@
           </div>
         </header>
         <div class="supermarket-activity-progress" role="progressbar" aria-label="Прогрес сценарію" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>
-        ${difficulty === 'hard' && !session.feedback ? `<aside class="panda-learning-note is-thinking" role="note"><img src="assets/panda-thinking.png" alt="Панда зосереджено обмірковує складне завдання" width="64" height="64" loading="lazy" decoding="async"><p>Зробіть паузу, проаналізуйте німецьку фразу й дайте відповідь власними словами.</p></aside>` : ''}
+        ${difficulty === 'hard' && !session.feedback ? `<aside class="panda-learning-note is-thinking" role="note"><img src="assets/panda-thinking.png" alt="Панда зосереджено обмірковує складне завдання" width="112" height="112" loading="lazy" decoding="async"><p>Зробіть паузу, проаналізуйте німецьку фразу й дайте відповідь власними словами.</p></aside>` : ''}
         ${step.type === 'dialogue' ? `<section class="supermarket-dialogue">
           <div class="supermarket-character supermarket-character-${session.feedback ? session.feedback.correct ? 'happy' : 'thinking' : 'neutral'}" aria-hidden="true">${session.feedback ? session.feedback.correct ? '😊' : '🤔' : this.characterIcon(speaker)}</div>
           <div class="supermarket-bubble"><span class="supermarket-speaker">${this.escape(speaker)}</span><p class="supermarket-german">${this.escape(prompt)}</p>${translation}</div>
@@ -385,7 +385,7 @@
       const expected = this.expectedAnswer(step);
       return `<section class="supermarket-feedback ${feedback.correct ? 'is-correct' : 'is-incorrect'}" role="status" aria-live="polite">
         <div class="panda-feedback-layout">
-          <img class="panda-feedback-image" src="assets/${feedback.correct ? 'panda-happy.png' : 'panda-encourage.png'}" alt="${feedback.correct ? 'Панда радіє правильній відповіді' : 'Панда підбадьорює після помилки'}" width="64" height="64" loading="lazy" decoding="async">
+          <img class="panda-feedback-image" src="assets/${feedback.correct ? 'panda-happy.png' : 'panda-encourage.png'}" alt="${feedback.correct ? 'Панда радіє правильній відповіді' : 'Панда підбадьорює після помилки'}" width="104" height="104" loading="lazy" decoding="async">
           <div class="panda-feedback-copy">
             <div class="supermarket-feedback-heading"><span class="supermarket-character-reaction" aria-hidden="true">${feedback.correct ? '✓' : '↻'}</span><div><strong>${feedback.correct ? 'Добре сказано!' : 'Розберімо відповідь'}</strong><span>${feedback.correct ? 'Ви впоралися з цим кроком.' : 'Порівняйте свою відповідь із природним варіантом.'}</span></div></div>
             ${feedback.reply ? `<div class="supermarket-reply-bubble"><span>${this.escape(feedback.replySpeaker || step.speaker)}</span><strong>${this.escape(feedback.reply)}</strong>${feedback.replyUa ? `<small>${this.escape(feedback.replyUa)}</small>` : ''}</div>` : ''}

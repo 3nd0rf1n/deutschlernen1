@@ -1,6 +1,6 @@
 
     /* ==========================================================================
-       1. СТРУКТУРА 19 РОЗДІЛІВ КУРСУ
+       1. СТРУКТУРА 20 РОЗДІЛІВ КУРСУ
        ========================================================================== */
     const SECTIONS = [
       { id: 'home', num: '1', title: 'Головна', short: 'Огляд курсу та пошук', isLesson: false },
@@ -22,13 +22,15 @@
       { id: 'verb-table', num: '17', title: 'Таблиця популярних дієслів', short: '38 головних дієслів A1–A2', isLesson: true },
       { id: 'exercises', num: '18', title: 'Практичні вправи', short: '48 інтерактивних завдань', isLesson: false },
       { id: 'final-test', num: '19', title: 'Фінальний тест', short: '20 випадкових запитань', isLesson: false },
-      { id: 'profile', num: '✦', title: 'Мій профіль', short: 'Аватар і досягнення', isLesson: false }
+      { id: 'profile', num: '✦', title: 'Мій профіль', short: 'Аватар і досягнення', isLesson: false },
+      { id: 'curriculum', num: '20', title: 'Рівні CEFR', short: 'Навчальний план A1–C1', isLesson: false }
     ];
 
     const APP_NAV = [
       { id: 'dashboard', title: 'Панель', icon: '⌂', route: 'home' },
       {
         id: 'learning', title: 'Навчання', icon: '📘', children: [
+          { title: 'Рівні CEFR A1–C1', route: 'curriculum' },
           { title: 'Уроки граматики', route: 'learning-grammar' },
           { title: 'Уроки лексики', route: 'vocabulary' },
           { title: 'Німецькі дієслова', route: 'verb-table' },
@@ -67,7 +69,8 @@
       'daily-challenge', 'exam-a1', 'exam-a2', 'exam-history', 'statistics',
       'achievements', 'settings', 'everyday-german', 'everyday-flashcards',
       'everyday-numbers', 'everyday-days', 'everyday-months', 'everyday-seasons',
-      'everyday-weather', 'everyday-time', 'adventure-supermarket'
+      'everyday-weather', 'everyday-time', 'adventure-supermarket',
+      'curriculum', 'curriculum-unit', 'curriculum-exam'
     ];
 
     /* Бази тестів для кожного уроку */
