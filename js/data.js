@@ -23,18 +23,16 @@
       { id: 'exercises', num: '18', title: 'Практичні вправи', short: '48 інтерактивних завдань', isLesson: false },
       { id: 'final-test', num: '19', title: 'Фінальний тест', short: '20 випадкових запитань', isLesson: false },
       { id: 'profile', num: '✦', title: 'Мій профіль', short: 'Аватар і досягнення', isLesson: false },
-      { id: 'curriculum', num: '20', title: 'Рівні CEFR', short: 'Навчальний план A1–C1', isLesson: false }
+      { id: 'curriculum', num: '20', title: 'Рівні CEFR', short: 'Навчальний план A0–C1', isLesson: false }
     ];
 
     const APP_NAV = [
       { id: 'dashboard', title: 'Панель', icon: '⌂', route: 'home' },
       {
         id: 'learning', title: 'Навчання', icon: '📘', children: [
-          { title: 'Рівні CEFR A1–C1', route: 'curriculum' },
-          { title: 'Уроки граматики', route: 'learning-grammar' },
+          { title: 'Рівні CEFR A0–C1', route: 'curriculum' },
           { title: 'Уроки лексики', route: 'vocabulary' },
-          { title: 'Німецькі дієслова', route: 'verb-table' },
-          { title: 'Довідник граматики', route: 'grammar-reference' }
+          { title: 'Німецькі дієслова', route: 'verb-table' }
         ]
       },
       {
@@ -64,13 +62,13 @@
     ];
 
     const APP_ROUTES = [
-      'home', 'learning-grammar', 'vocabulary', 'verb-table', 'grammar-reference', 'exercises',
+      'home', 'vocabulary', 'verb-table', 'exercises',
       'flashcards', 'mistake-revision', 'sentence-builder', 'listening',
       'daily-challenge', 'exam-a1', 'exam-a2', 'exam-history', 'statistics',
       'achievements', 'settings', 'everyday-german', 'everyday-flashcards',
       'everyday-numbers', 'everyday-days', 'everyday-months', 'everyday-seasons',
       'everyday-weather', 'everyday-time', 'adventure-supermarket',
-      'curriculum', 'curriculum-unit', 'curriculum-exam'
+      'curriculum', 'curriculum-unit', 'curriculum-exam', 'placement-test'
     ];
 
     /* Бази тестів для кожного уроку */

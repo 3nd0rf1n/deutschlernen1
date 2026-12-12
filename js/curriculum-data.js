@@ -1,4 +1,4 @@
-const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const CEFR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
 function cefrChoice(q, options, answer, explanation, hint, topic) {
   return { type: 'choice', q, options, answer, explanation, hint, topic };
@@ -13,6 +13,58 @@ function cefrContext(kind, context, q, options, answer, explanation, topic) {
 }
 
 const CEFR_CURRICULA = {
+  A0: {
+    title: 'Підготовка до німецької',
+    description: 'Звуки, числа, базові привітання та перші короткі фрази перед рівнем A1.',
+    units: [
+      {
+        id: 'a0-pronunciation',
+        title: 'Звуки, ритм і базова вимова',
+        focus: 'Розпізнавати німецькі umlaut-звуки, довгі й короткі голосні та наголос у коротких словах.',
+        lesson: 'Починайте з прослуховування окремих звукових груп: ä звучить не зовсім як e, ö і ü потребують округлення губ. У німецьких словах наголос найчастіше падає на корінь або перший склад.',
+        grammar: 'Німецькі літери ch, sch, äu, ei та ie позначають певні звукові групи. Не вимовляйте h у de, di, du: h після приголосного може подовжувати голосний.',
+        examples: [{ de: 'Ich, schön, Straße, Schule, spielen.', ua: 'Я, гарно, вулиця, школа, грати.' }, { de: 'Liebe Grüße aus Berlin.', ua: 'Любі вітання з Берліна.' }],
+        vocabulary: [['hören', 'слухати'], ['sprechen', 'говорити'], ['laut', 'голосно'], ['leise', 'тихо'], ['langsamer', 'повільніше']],
+        reading: { text: 'Mara übt jeden Tag. Sie hört, spricht und wiederholt die Wörter langsam.', translation: 'Мара тренується щодня. Вона слухає, говорить і повільно повторює слова.', question: cefrContext('reading', '', 'Wie übt Mara die Wörter?', ['Langsam.', 'Sehr schnell.', 'Nur laut.'], 'Langsam.', 'У тексті сказано: „wiederholt ... langsam“.', 'Читання') },
+        listening: { script: 'Bitte sprechen Sie langsam und wiederholen Sie das Wort.', translation: 'Будь ласка, говоріть повільно й повторіть слово.', question: cefrContext('listening', '', 'Was bittet die Person?', ['Langsam zu sprechen.', 'Schneller zu schreiben.', 'Nicht zu sprechen.'], 'Langsam zu sprechen.', 'Ви почули bitte sprechen Sie langsam.', 'Аудіювання') },
+        assignment: 'Запишіть 6 знайомих німецьких слів і виділіть наголошений склад: Hallo, Morgen, Schule, Straße, schön, Grüße.',
+        practice: {
+          easy: [cefrChoice('Як вимовляють буквосполучення ich в типових словах?', ['М’яко зі звуком у середині рота', 'Як uk-ich', 'Як довге a'], 'М’яко зі звуком у середині рота', 'Звуковий склад залежить від umlaut або ie перед ним.', '', 'Вимова'), cefrInput('Доповніть: Ich hö___ zu.', 're', 'Hören пишеться з -ören.', 'Корінь hör-, закінчення -e.', 'Вимова'), cefrChoice('Що означає langsamer?', ['повільніше', 'швидше', 'тихіше'], 'повільніше', 'Langsamer — повільніше.', '', 'Лексика')],
+          medium: [cefrChoice('У якому слові є umlaut ü?', ['schön', 'schone', 'schan'], 'schön', 'ü позначається двома крапками над u.', '', 'Вимова'), cefrInput('Доповніть за змістом: Bitte sprechen Sie ___.', 'langsamer', 'Langsamer — ввічлива прохальна фраза.', '', 'Речення'), cefrChoice('Який склад має наголос у Hallo?', ['Перший', 'Другий', 'Жодного'], 'Перший', 'У Hallo наголос падає переважно на Hallo-корінь.', '', 'Ритм')],
+          hard: [cefrInput('Складіть фразу «Говоріть, будь ласка, повільніше».', 'Sprechen Sie bitte langsamer.', 'Почніть із дієслова й уведіть bitte.', '', 'Речення'), cefrChoice('Яке поєднання позначає довгий звук i?', ['ie', 'ei', 'ch'], 'ie', 'Наприклад, Liebe має довге i через ie.', '', 'Вимова'), cefrInput('Доповніть привітання: ___ Grüße!', 'Liebe', 'Liebe Grüße — стандартна частина листа або привітання.', '', 'Лексика')]
+        }
+      },
+      {
+        id: 'a0-numbers-dates',
+        title: 'Числа, дати й базові виміри',
+        focus: 'Числа, вік, годинник, дні та найпростіші кількості.',
+        lesson: 'Учіть числа в поєднанні з практичним контекстом: Wie alt bist du?, Um wie viel Uhr?, den wievielten? та кількісні вирази.',
+        grammar: 'У часі німецькою використовують um: um acht Uhr. Дату часто називають порядковим числом: am dritten Mai.',
+        examples: [{ de: 'Ich bin 18 Jahre alt.', ua: 'Мені 18 років.' }, { de: 'Der Kurs beginnt um neun Uhr.', ua: 'Курс починається о дев’ятій.' }],
+        vocabulary: [['eins bis zehn', 'один до десяти'], ['heute', 'сьогодні'], ['morgen', 'завтра'], ['die Uhr', 'годинник/час'], ['der Monat', 'місяць']],
+        reading: { text: 'Der Deutschkurs beginnt heute um neun Uhr. Am Freitag macht die Gruppe eine Prüfung.', translation: 'Курс німецької починається сьогодні о дев’ятій. У п’ятницю група пише перевірочну роботу.', question: cefrContext('reading', '', 'Wann beginnt der Kurs?', ['Heute um neun Uhr.', 'Heute um zwölf Uhr.', 'Am Freitag um neun Uhr.'], 'Heute um neun Uhr.', 'У тексті прямо названо час.', 'Читання') },
+        listening: { script: 'Der Kurs beginnt am Montag um acht Uhr dreißig.', translation: 'Курс починається в понеділок о восьмій тридцять.', question: cefrContext('listening', '', 'Um wie viel Uhr beginnt der Kurs?', ['Um acht Uhr dreißig.', 'Um neun Uhr.', 'Um sechs Uhr.'], 'Um acht Uhr dreißig.', 'Ви почули acht Uhr dreißig.', 'Аудіювання') },
+        assignment: 'Складіть три речення: свій вік, час пробудження та день вашого наступного уроку.',
+        practice: {
+          easy: [cefrChoice('Як сказати «сьогодні»?', ['heute', 'morgen', 'gestern'], 'heute', 'Heute — сьогодні.', '', 'Час'), cefrInput('Доповніть: Der Kurs beginnt um ___ Uhr.', 'neun', 'О дев’ятій: um neun Uhr.', '', 'Числа'), cefrChoice('Що означає der Monat?', ['місяць', 'тиждень', 'рік'], 'місяць', 'Der Monat — місяць у календарі.', '', 'Календар')],
+          medium: [cefrChoice('Яке речення правильне?', ['Ich bin zwanzig Jahre alt.', 'Ich habe zwanzig Jahre alt.', 'Ich bin alt zwanzig Jahre.'], 'Ich bin zwanzig Jahre alt.', 'Вік виражається дієсловом sein.', '', 'Речення'), cefrInput('Заповніть: ___ viel Uhr ist es?', 'Wie', 'Wie viel Uhr — котра година.', '', 'Запитання'), cefrChoice('Який день йде після Montag?', ['Dienstag', 'Sonntag', 'Freitag'], 'Dienstag', 'Dienstag — вівторок, наступний після понеділка.', '', 'Календар')],
+          hard: [cefrInput('Складіть: «Курс починається о восьмій тридцять».', 'Der Kurs beginnt um acht Uhr dreißig.', 'Почніть із підмета der Kurs і вживайте um.', '', 'Речення'), cefrChoice('Оберіть природну форму дати.', ['am dritten Mai', 'auf dritten Mai', 'in dritte Mai'], 'am dritten Mai', 'Для дати вживають am + порядкове числівник.', '', 'Дати'), cefrInput('Доповніть: Wir treffen uns ___ Montag.', 'am', 'Für Wochentage: am Montag.', '', 'Прийменники')]
+        }
+      }
+    ],
+    finalExam: [
+      cefrChoice('Оберіть привітання для ранку.', ['Guten Morgen', 'Gute Nacht', 'Auf Wiedersehen'], 'Guten Morgen', 'Guten Morgen — ранкове привітання.', '', 'Лексика'),
+      cefrInput('Доповніть: Ich ___ Anna. (heißen)', 'heiße', 'Для ich форма heiße.', '', 'Граматика'),
+      cefrChoice('Що означає Danke?', ['дякую', 'будь ласка', 'до побачення'], 'дякую', 'Danke означає дякую.', '', 'Лексика'),
+      cefrInput('Складіть «Мені сім років».', 'Ich bin sieben Jahre alt.', 'Вік виражають sein і Jahre alt.', '', 'Речення'),
+      cefrChoice('Оберіть «три» німецькою.', ['drei', 'vier', 'acht'], 'drei', 'Drei означає три.', '', 'Числа'),
+      cefrChoice('Читання: Mia wohnt in Wien. Wo wohnt Mia?', ['In Wien.', 'In Berlin.', 'In Graz.'], 'In Wien.', 'У тексті назване місто.', '', 'Читання'),
+      cefrChoice('Аудіювання: „Bitte sprechen Sie langsamer.“ Що просять?', ['говорити повільніше', 'писати швидше', 'читати вголос'], 'говорити повільніше', 'Langsamer означає повільніше.', '', 'Аудіювання'),
+      cefrInput('Доповніть: ___ bist du?', 'Wie', 'Wie запускає запитання про характеристики.', '', 'Запитання'),
+      cefrChoice('Оберіть ввічливу фразу.', ['Wiederholen Sie bitte!', 'Wiederholt du bitte!', 'Ich bitte wiederholen!'], 'Wiederholen Sie bitte!', 'Формальне звернення використовує Sie.', '', 'Спілкування'),
+      cefrInput('Складіть фразу: «Я не розумію».', 'Ich verstehe nicht.', 'Ich verstehe — я розумію; nicht — заперечення.', '', 'Речення')
+    ]
+  },
   A1: {
     title: 'Початковий рівень',
     description: 'Короткі знайомі фрази, базові ситуації та впевнене перше спілкування.',
@@ -91,6 +143,40 @@ const CEFR_CURRICULA = {
           medium: [cefrChoice('Оберіть правильний порядок слів.', ['Am Morgen fährt Anna mit dem Bus.', 'Am Morgen Anna fährt mit dem Bus.', 'Am Morgen mit dem Bus Anna fährt.'], 'Am Morgen fährt Anna mit dem Bus.', 'Після обставини часу дієслово займає друге місце.', 'Час на першому місці, дієслово — далі.', 'Порядок слів'), cefrInput('Заповніть: Wann ___ der Kurs? (beginnen, er)', 'beginnt', 'Для er форма beginnen — beginnt.', 'Підмет der Kurs = er.', 'Präsens'), cefrInput('Складіть запитання: ___ du am Abend? (arbeiten)', 'Arbeitest', 'У питанні так/ні дієслово стоїть першим: Arbeitest du…?', 'Почніть із дієслова.', 'Запитання')],
           hard: [cefrInput('Перекладіть: «Після роботи я вивчаю німецьку».', 'Nach der Arbeit lerne ich Deutsch.', 'Обставина на першому місці, дієслово lerne на другому.', 'Nach der Arbeit + дієслово + підмет.', 'Порядок слів'), cefrChoice('Оберіть правильне запитання до відповіді «Um halb sieben».', ['Wann stehst du auf?', 'Wo stehst du auf?', 'Wer stehst du auf?'], 'Wann stehst du auf?', 'Wann запитує про час; відокремлювана частина auf стоїть наприкінці.', 'Потрібне питання про час.', 'Запитання'), cefrInput('Заповніть: Ihr ___ jeden Tag bis fünf Uhr. (arbeiten)', 'arbeitet', 'Для ihr закінчення -t; основа arbeit- отримує -et для вимови.', 'arbeiten → ihr arbeitet.', 'Präsens')]
         }
+      },
+      {
+        id: 'a1-possessives-plurals',
+        title: 'Присвійні слова та множина',
+        focus: 'Мій/твій/наш і найважливіші моделі множини предметів.',
+        lesson: 'Присвійні слова узгоджуються з іменником. У називному відмінку: mein Vater, meine Mutter, mein Kind. Множину найкраще вчити разом із артиклем.',
+        grammar: 'Typische Pluralendungen: -e, -er, -n/-en або без зміни. Часто die у множині не визначає форму в кожному класі.',
+        examples: [{ de: 'Meine Eltern wohnen in Kiew.', ua: 'Мої батьки живуть у Києві.' }, { de: 'Die Kinder spielen im Garten.', ua: 'Діти грають у саду.' }],
+        vocabulary: [['mein', 'мій'], ['dein', 'твій'], ['die Eltern', 'батьки'], ['die Kinder', 'діти'], ['die Bücher', 'книжки']],
+        reading: { text: 'Leo hat viele Bücher. Seine Schwester liest ein Buch. Ihre Eltern arbeiten in einer Schule.', translation: 'У Лео багато книжок. Його сестра читає одну книжку. Їхні батьки працюють у школі.', question: cefrContext('reading', '', 'Was macht seine Schwester?', ['Sie liest ein Buch.', 'Sie kauft Bücher.', 'Sie arbeitet in einer Schule.'], 'Sie liest ein Buch.', 'У тексті: „Sie liest ein Buch“.', 'Читання') },
+        listening: { script: 'Das sind meine Kinder. Unser Sohn heißt Milo, unsere Tochter heißt Lina.', translation: 'Це мої діти. Нашого сина звати Міло, нашу доньку — Ліна.', question: cefrContext('listening', '', 'Wie heißt die Tochter?', ['Lina.', 'Milo.', 'Laura.'], 'Lina.', 'Ви почули: „unsere Tochter heißt Lina“.', 'Аудіювання') },
+        assignment: 'Опишіть три речі в однині й множині та оберіть відповідне присвійне слово.',
+        practice: {
+          easy: [cefrChoice('Оберіть множину: das Kind', ['die Kinder', 'das Kinds', 'die Kinden'], 'die Kinder', 'Kind утворює множину Kinder.', '', 'Множина'), cefrInput('Доповніть: ___ Bruder ist 17. (мій)', 'Mein', 'Перед der Bruder — mein.', '', 'Присвійні'), cefrChoice('Яка форма для жіночого іменника: meine oder mein?', ['meine Mutter', 'mein Mutter', 'meines Mutter'], 'meine Mutter', 'Mutter — жіночий рід, тому meine.', '', 'Узгодження')],
+          medium: [cefrChoice('Оберіть правильне речення.', ['Meine Eltern arbeiten in einer Schule.', 'Mein Eltern arbeitet in eine Schule.', 'Meine Eltern arbeitet in einer Schule.'], 'Meine Eltern arbeiten in einer Schule.', 'Множина Eltren узгоджується з arbeiten.', '', 'Речення'), cefrInput('Доповніть: Das sind ___ Bücher. (наші)', 'unsere', 'Для множини використовують unsere.', '', 'Присвійні'), cefrChoice('Яка множина: das Buch?', ['die Bücher', 'die Bucher', 'die Buch'], 'die Bücher', 'Buch утворює множину Bücher.', '', 'Множина')],
+          hard: [cefrInput('Перекладіть: «Наші діти живуть у Львові».', 'Unsere Kinder wohnen in Lwiw.', 'Kinder — множина, тому unsere; wohnen — множинна форма.', '', 'Речення'), cefrChoice('Оберіть правильну форму.', ['Dein Hund ist klein.', 'Deine Hund ist klein.', 'Dein Hunde ist klein.'], 'Dein Hund ist klein.', 'Der Hund вимагає dein у називному відмінку.', '', 'Присвійні'), cefrInput('Заповніть множину: die Wohnung — ___ Wohnungen.', 'die', 'Для множини перед іменником вживається die.', '', 'Множина')]
+        }
+      },
+      {
+        id: 'a1-shopping-directions',
+        title: 'Покупки й найпростіші маршрути',
+        focus: 'Ціни, кількості, прохання й орієнтація на місцевості.',
+        lesson: 'У магазині називайте товар і кількість: Ich möchte zwei Brötchen. Для напряму запитують Wohin?, а для місця — Wo?.',
+        grammar: 'У знахідному відмінку der змінюється на den: ich möchte den Kugelschreiber. Неозначені артиклі для чоловічого роду: einen.',
+        examples: [{ de: 'Ich nehme einen Kaffee, bitte.', ua: 'Я візьму каву, будь ласка.' }, { de: 'Die Bäckerei ist links neben der Apotheke.', ua: 'Пекарня ліворуч поруч із аптекою.' }],
+        vocabulary: [['kosten', 'коштувати'], ['bezahlen', 'платити'], ['links', 'ліворуч'], ['rechts', 'праворуч'], ['geradeaus', 'прямо']],
+        reading: { text: 'Am Bahnhof kauft Tim zwei Brötchen und einen Kaffee. Danach geht er links zur Straßenbahn.', translation: 'Біля вокзалу Тім купує дві булочки й каву. Потім він іде ліворуч до трамвая.', question: cefrContext('reading', '', 'Was kauft Tim?', ['Zwei Brötchen und einen Kaffee.', 'Ein Ticket und einen Kaffee.', 'Nur einen Kaffee.'], 'Zwei Brötchen und einen Kaffee.', 'У тексті названо обидві покупки.', 'Читання') },
+        listening: { script: 'Gehen Sie geradeaus, dann rechts. Der Supermarkt ist auf der linken Seite.', translation: 'Ідіть прямо, потім праворуч. Супермаркет ліворуч.', question: cefrContext('listening', '', 'Wo ist der Supermarkt?', ['Auf der linken Seite.', 'Direkt rechts.', 'Hinter dem Bahnhof.'], 'Auf der linken Seite.', 'Ви почули auf der linken Seite.', 'Аудіювання') },
+        assignment: 'Складіть короткий діалог у магазині: привітання, товар, кількість і оплату.',
+        practice: {
+          easy: [cefrChoice('Що означає bezahlen?', ['платити', 'питати', 'їсти'], 'платити', 'Bezahlen — платити за товар або послугу.', '', 'Лексика'), cefrInput('Доповніть: Ich möchte ___ Kaffee. (одну каву)', 'einen', 'Der Kaffee чоловічого роду; у Akkusativ einen.', '', 'Akkusativ'), cefrChoice('Який напрямок означає links?', ['ліворуч', 'праворуч', 'прямо'], 'ліворуч', 'Links — ліворуч.', '', 'Маршрут')],
+          medium: [cefrChoice('Оберіть природну фразу.', ['Wie viel kostet das Brot?', 'Wie viele kostet das Brot?', 'Was kostet der Brot?'], 'Wie viel kostet das Brot?', 'Wie viel запитує про ціну або кількість.', '', 'Покупки'), cefrInput('Доповніть маршрут: Gehen Sie geradeaus, dann ___.', 'rechts', 'Після прямо — праворуч.', '', 'Маршрут'), cefrChoice('Oберіть правильну форму.', ['Ich nehme zwei Äpfel.', 'Ich nehme zwei Apfel.', 'Ich nehme zwei Äpfeln.'], 'Ich nehme zwei Äpfel.', 'Змінена множина Äpfel також потрібна після два.', '', 'Множина')],
+          hard: [cefrInput('Перекладіть: «Я беру три яблука та один бутерброд».', 'Ich nehme drei Äpfel und ein Brötchen.', 'Äpfel множина, Brötchen середнього роду з ein.', '', 'Речення'), cefrChoice('Яка фраза може попросити рахунок?', ['Die Rechnung, bitte.', 'Wo kostet bitte.', 'Ich bin Rechnung.'], 'Die Rechnung, bitte.', 'Увічливе прохання: die Rechnung, bitte.', '', 'Спілкування'), cefrInput('Доповніть: Der Supermarkt ist ___ der Bäckerei.', 'neben', 'Neben — поруч; без руху часто вживається з Dativ.', '', 'Маршрут')]
+        }
       }
     ],
     finalExam: [
@@ -160,6 +246,23 @@ const CEFR_CURRICULA = {
           medium: [cefrChoice('Оберіть правильне порівняння.', ['Der Zug ist schneller als der Bus.', 'Der Zug ist schnell als der Bus.', 'Der Zug ist schneller wie der Bus.'], 'Der Zug ist schneller als der Bus.', 'Порівняння: Komparativ + als.', 'Швидкий → schneller.', 'Порівняння'), cefrInput('Заповніть: Wir bleiben zu Hause, weil es stark ___. (regnen)', 'regnet', 'У підрядному реченні з weil дієслово наприкінці.', 'Підмет es перед дієсловом.', 'Підрядне речення'), cefrChoice('Wohin fährt der Tourist? — Er fährt ___ Schweiz.', ['in die', 'in der', 'an der'], 'in die', 'Напрямок Wohin? вимагає Akkusativ.', 'Їде куди? — рух до країни.', 'Відмінки')],
           hard: [cefrInput('Перекладіть: «Ми пересіли в Мюнхені, бо наш потяг запізнився».', 'Wir sind in München umgestiegen, weil unser Zug Verspätung hatte.', 'Umsteigen утворює Perfekt із sein; у weil-реченні hatte стоїть наприкінці.', 'Зверніть увагу на sein і кінець підрядного речення.', 'Perfekt'), cefrChoice('Оберіть найбільш природну пораду.', ['Du solltest die Fahrkarte vorher online buchen.', 'Du sollst die Fahrkarte vorher online gebucht.', 'Du solltest vorher die Fahrkarte buchen online.'], 'Du solltest die Fahrkarte vorher online buchen.', 'Порада з solltest; інфінітив наприкінці.', 'Модальне дієслово + інфінітив.', 'Поради'), cefrInput('Заповніть: Die Unterkunft ist ___ als das Hotel. (billig)', 'billiger', 'Односкладовий прикметник billig утворює Komparativ на -er.', 'billig + -er.', 'Порівняння')]
         }
+      },
+      {
+        id: 'a2-reflexive-imperative',
+        title: 'Рутинні дії, reflexive Verben і накази',
+        focus: 'Описати власну рутину, дати короткі інструкції та поєднати моделі повсякденного мовлення.',
+        lesson: 'Рефлексивні дієслова називають дію, спрямовану на самого себе: ich erinnere mich, du wäschst dich, wir treffen uns. В імперативі звертаються без займенника.',
+        grammar: 'Du-форма імперативу: Mach die Tür zu! Ihr-форма: Macht die Tür zu! Ввічлива форма: Machen Sie die Tür zu! Nach Reflexivpronomen richtet sich die Form nach der Person.',
+        examples: [{ de: 'Ich dusche mich jeden Morgen.', ua: 'Я приймаю душ щоранку.' }, { de: 'Treffen Sie uns um sechs Uhr vor dem Kino.', ua: 'Зустріньте нас о шостій перед кінотеатром.' }],
+        vocabulary: [['sich vorbereiten', 'готуватися'], ['sich erinnern', 'пам’ятати'], ['sich treffen', 'зустрічатися'], ['die Anleitung', 'інструкція'], ['folgenden', 'наступний']],
+        reading: { text: 'Vor dem Abendessen duscht sich Tim. Danach bereitet er sich auf seine Prüfung vor. Seine Freunde treffen sich um sieben Uhr im Park.', translation: 'Перед вечерею Тім приймає душ. Потім він готується до іспиту. Його друзі зустрічаються о сьомій у парку.', question: cefrContext('reading', '', 'Was bereitet Tim vor?', ['Seine Prüfung.', 'Die Wohnung.', 'Das Abendessen.'], 'Seine Prüfung.', 'У тексті сказано: „bereitete ... auf seine Prüfung vor“.', 'Читання') },
+        listening: { script: 'Zuerst lesen Sie die Anleitung. Dann öffnen Sie die Verpackung und mischen Sie alles.', translation: 'Спочатку прочитайте інструкцію. Потім відкрийте упаковку й усе перемішайте.', question: cefrContext('listening', '', 'Was ist der erste Schritt?', ['Die Anleitung lesen.', 'Die Verpackung öffnen.', 'Alles mischen.'], 'Die Anleitung lesen.', 'Запис починається зі Lesen Sie die Anleitung.', 'Аудіювання') },
+        assignment: 'Напишіть п’ять кроків для простої щоденної процедури з реченнями в імперативі.',
+        practice: {
+          easy: [cefrChoice('Оберіть правильну форму: Ich ___ jeden Tag. (sich duschen)', ['dusche mich', 'duscht mich', 'dusche dich'], 'dusche mich', 'Для ich — mich після дієслова.', '', 'Рефлексивні дієслова'), cefrInput('Доповніть наказ: ___ bitte die Tür zu!', 'Mach', 'Du-імператив для machen: Mach.', '', 'Імператив'), cefrChoice('Що означає sich erinnern?', ['пам’ятати', 'зустрічатися', 'готуватися'], 'пам’ятати', 'Sich erinnern — пам’ятати/згадувати.', '', 'Лексика')],
+          medium: [cefrChoice('Оберіть правильний ввічливий наказ.', ['Bereiten Sie sich auf die Prüfung vor.', 'Bereiten du dich auf die Prüfung vor.', 'Bereitet Sie sich auf die Prüfung vor.'], 'Bereiten Sie sich auf die Prüfung vor.', 'Ввічлива форма uses Sie перед reflexivum sich.', '', 'Імператив'), cefrInput('Доповніть: Wir ___ uns um acht Uhr.', 'treffen', 'Для wir — treffen; reflexivum — uns.', '', 'Рефлексивні дієслова'), cefrChoice('Який наказ для ihr?', ['Öffnet die Fenster!', 'Öffne die Fenster!', 'Öffnen Sie die Fenster!'], 'Öffnet die Fenster!', 'Ihr-форма наказу закінчується на -t без займенника.', '', 'Імператив')],
+          hard: [cefrInput('Перекладіть: «Перш ніж спати, я готуюсь до завтрашнього дня».', 'Bevor ich schlafe, bereite ich mich auf den nächsten Tag vor.', 'Bereiten + sich + auf; підрядне перед основним реченням.', '', 'Речення'), cefrChoice('Оберіть коротку інструкцію.', ['Mischen Sie zuerst das Wasser mit dem Salz.', 'Du mischt zuerst das Wasser.', 'Sie mischen zuerst was.'], 'Mischen Sie zuerst das Wasser mit dem Salz.', 'Ввічливий імператив відповідає на Sie.', '', 'Інструкції'), cefrInput('Доповніть: Erinnerst du dich ___ an den Termin?', 'noch', 'Noch можна посилити «чи ти ще пам’ятаєш».', '', 'Рефлексивні дієслова')]
+        }
       }
     ],
     finalExam: [
@@ -211,6 +314,23 @@ const CEFR_CURRICULA = {
           easy: [cefrChoice('Оберіть правильний сполучник повторюваної умови: ___ ich Zeit habe, wiederhole ich den Stoff.', ['Wenn', 'Als', 'Obwohl'], 'Wenn', 'Для повторюваної умови або теперішнього часу вживаємо wenn.', 'Це правило діє не один раз.', 'Сполучники'), cefrInput('Заповніть: Das ist der Kurs, den ich besucht ___. (haben)', 'habe', 'У відносній частині допоміжне дієслово стоїть у кінці.', 'Perfekt у підрядному реченні.', 'Відносні речення'), cefrChoice('Що означає die Voraussetzung?', ['передумова', 'оцінка', 'перерва'], 'передумова', 'Voraussetzung — передумова або вимога.', '', 'Лексика')],
           medium: [cefrChoice('Оберіть коректне речення.', ['Als ich die Prüfung bestand, rief ich meine Familie an.', 'Wenn ich bestand die Prüfung, rief ich meine Familie an.', 'Als bestand ich die Prüfung, rief meine Familie ich an.'], 'Als ich die Prüfung bestand, rief ich meine Familie an.', 'Als позначає одноразову подію в минулому; у підрядному присудок наприкінці.', 'Одноразовий минулий момент.', 'Підрядні речення'), cefrInput('Заповніть: Das Praktikum, ___ ich absolviert habe, war anspruchsvoll.', 'das', 'Das Praktikum — середній рід; знахідний відмінок тут не змінює форму das.', 'Відносний займенник для das Praktikum.', 'Відносні речення'), cefrInput('Поставте дієслово в Präteritum: Wir ___ konstruktiv zusammen. (arbeiten)', 'arbeiteten', 'Präteritum слабкого дієслова: arbeiteten.', 'Основа + -te + множинне закінчення.', 'Präteritum')],
           hard: [cefrInput('Перекладіть: «Курс, який я завершив минулого року, допоміг мені знайти роботу».', 'Der Kurs, den ich letztes Jahr abgeschlossen habe, hat mir geholfen, eine Arbeit zu finden.', 'Відносний Akkusativ den; допоміжне habe наприкінці відносної частини.', 'Kurs — der, але в Akkusativ den.', 'Відносні речення'), cefrChoice('Оберіть найточніше формулювання результату.', ['Durch das Projekt konnte ich meine organisatorischen Fähigkeiten nachweisen.', 'Das Projekt war irgendwie gut für mich.', 'Ich war bei dem Projekt und machte Sachen.'], 'Durch das Projekt konnte ich meine organisatorischen Fähigkeiten nachweisen.', 'B1 вимагає пояснення зв’язку між досвідом і результатом.', '', 'Формальне мовлення'), cefrInput('Заповніть: Die Dozentin erklärte, warum die Frist ___ verlängert worden war. (Präteritum von werden)', 'worden war', 'У Plusquamperfekt Passiv вживаємо Partizip II + war наприкінці.', 'Пасив у минулому.', 'Пасив')]
+        }
+      },
+      {
+        id: 'b1-adjective-zu',
+        title: 'Прикметникові закінчення та Infinitiv mit zu',
+        focus: 'Вживати прикметники після означеного артикля та формувати цілі й наміри.',
+        lesson: 'Після означеного артикля прикметник має слабке закінчення: der neue Kurs, die neue Aufgabe, das neue Heft. Infinitiv mit zu виражає мету або намір після певних дієслів і іменників.',
+        grammar: 'Після der/die/das у називному відмінку: der neue, die neue, das neue. Твердження з um … zu: Ich lerne Deutsch, um besser arbeiten zu können.',
+        examples: [{ de: 'Der neue Kollege kommt heute.', ua: 'Новий колега приходить сьогодні.' }, { de: 'Ich habe vor, morgen zu lernen.', ua: 'Я маю намір завтра вчитися.' }],
+        vocabulary: [['neu', 'новий'], ['interessant', 'цікавий'], ['die Absicht', 'намір'], ['vorhaben', 'планувати'], ['beschließen', 'вирішити']],
+        reading: { text: 'Anna hat vor, einen neuen Kurs zu besuchen. Der interessante Kurs beginnt nächste Woche. Danach möchte sie eine wichtige Prüfung bestehen.', translation: 'Анна має намір відвідувати новий курс. Цікаві заняття починаються наступного тижня. Потім вона хоче скласти важливий іспит.', question: cefrContext('reading', '', 'Was hat Anna vor?', ['Einen neuen Kurs zu besuchen.', 'Eine Prüfung abzubrechen.', 'Keine Zeit zu haben.'], 'Einen neuen Kurs zu besuchen.', 'У тексті сказано „hat vor, einen neuen Kurs zu besuchen“.', 'Читання') },
+        listening: { script: 'Ich bin heute gekommen, um den neuen Kurs kennenzulernen. Danach möchte ich mich für eine Prüfung anmelden.', translation: 'Я прийшов сьогодні познайомитися з новим курсом. Потім хочу записатися на іспит.', question: cefrContext('listening', '', 'Was möchte die Person danach tun?', ['Sich für eine Prüfung anmelden.', 'Den Kurs verlassen.', 'Eine neue Sprache wählen.'], 'Sich für eine Prüfung anmelden.', 'Остання фраза містить цю мету.', 'Аудіювання') },
+        assignment: 'Напишіть чотири речення про свою мету навчання з neuen/интересантовим прикметником і zu-інфінітивом.',
+        practice: {
+          easy: [cefrChoice('Оберіть правильну форму: ___ neue Kurs beginnt heute.', ['Der', 'Die', 'Das'], 'Der', 'Kurs — der; der neue Kurs.', '', 'Прикметники'), cefrInput('Доповніть: Ich habe vor, Deutsch ___ lernen.', 'zu', 'Zu ставиться перед infinitiу у конструкції haben vor, zu.', '', 'Infinitiv mit zu'), cefrChoice('Яка форма правильна для die Aufgabe?', ['die neue Aufgabe', 'die neuen Aufgabe', 'der neue Aufgabe'], 'die neue Aufgabe', 'У називному для die нове закінчення -e.', '', 'Прикметники')],
+          medium: [cefrChoice('Оберіть правильне речення.', ['Ich lerne Deutsch, um mich besser verständigen zu können.', 'Ich lerne Deutsch, um mich besser können verständigen.', 'Ich lerne Deutsch, um besser verständige mich.'], 'Ich lerne Deutsch, um mich besser verständigen zu können.', 'Um … zu формується з Infinitiv mit zu наприкінці.', '', 'Цілі'), cefrInput('Доповніть: Die ___ Kollegen helfen mir. (freundlich)', 'freundlichen', 'Після die множини прикметник має закінчення -en.', '', 'Прикметники'), cefrChoice('Яка конструкція виражає намір?', ['Ich habe vor, einen Kurs zu besuchen.', 'Ich habe einen Kurs besuchen.', 'Ich bin Kurs besuchen.'], 'Ich habe vor, einen Kurs zu besuchen.', 'Haben vor — перед zu-Infinitiv.', '', 'zu-Інфінітив')],
+          hard: [cefrInput('Перекладіть: «Я хочу навчитися краще розуміти німецькі новини».', 'Ich möchte lernen, deutsche Nachrichten besser zu verstehen.', 'Після lernen уживається zu; understand — verstehen.', '', 'zu-Інфінітив'), cefrChoice('Оберіть правильне речення з прикметником.', ['Das interessante Seminar findet am Freitag statt.', 'Das interessant Seminar findet am Freitag statt.', 'Die interessant Seminar findet am Freitag statt.'], 'Das interessante Seminar findet am Freitag statt.', 'Das Seminar має закінчення -e після das.', '', 'Прикметники'), cefrInput('Доповніть мету: Ich lerne jeden Tag, um ___ Prüfung zu bestehen.', 'die', 'Перед Prüfung у Akkusativ потрібна die.', '', 'Цілі')]
         }
       },
       {
@@ -298,6 +418,24 @@ const CEFR_CURRICULA = {
           medium: [cefrChoice('Оберіть правильне протиставлення.', ['Während der Zugang leichter wird, bleibt die Beratung wichtig.', 'Während der Zugang wird leichter, bleibt die Beratung wichtig.', 'Während bleibt der Zugang leichter, die Beratung wichtig.'], 'Während der Zugang leichter wird, bleibt die Beratung wichtig.', 'У підрядному з während дієслово наприкінці.', '', 'Підрядні речення'), cefrInput('Заповніть пасив: Komplexe Fälle ___ online nicht immer sicher eingeschätzt ___. (können)', 'können; werden', 'Модальний пасив: können + Partizip II + werden.', 'Інфінітив пасиву — werden.', 'Пасив'), cefrChoice('Оберіть логічний запобіжний захід.', ['Bei Unsicherheit wird ein persönlicher Folgetermin angeboten.', 'Bei Unsicherheit werden alle Daten veröffentlicht.', 'Bei Unsicherheit entfällt jede Prüfung.'], 'Bei Unsicherheit wird ein persönlicher Folgetermin angeboten.', 'Запобіжний захід має зменшити ризик помилкової оцінки.', '', 'Аргументація')],
           hard: [cefrInput('Перекладіть: «Хоч цифровий доступ розширює охоплення, оцінка складних випадків має залишатися перевірюваною».', 'Obwohl der digitale Zugang die Reichweite erweitert, muss die Einschätzung komplexer Fälle nachvollziehbar bleiben.', 'Obwohl-підрядне має дієслово erweitert у кінці; модальне muss стоїть на другій позиції.', 'Підрядне obwohl, потім головне з muss.', 'Складні речення'), cefrChoice('Оберіть найточніше формулювання обмеження.', ['Die Ergebnisse sind nur dann belastbar, wenn die Datengrundlage transparent ist.', 'Die Ergebnisse sind immer belastbar, auch ohne Datengrundlage.', 'Die Ergebnisse sind transparent, weil niemand sie prüft.'], 'Die Ergebnisse sind nur dann belastbar, wenn die Datengrundlage transparent ist.', 'Nur dann … wenn точно встановлює необхідну умову.', '', 'Аргументація'), cefrInput('Доповніть: Die Auswertung, ___ Kriterien nachvollziehbar dokumentiert wurden, kann überprüft werden.', 'deren', 'Genitiv відносного займенника deren стосується множинних Kriterien? Here it should be deren Kriterien, refer to Auswertung: deren Kriterien = її критерії.', 'Зв’язок належності: критерії аналізу.', 'Відносні займенники')]
         }
+      },
+      {
+        id: 'b2-professional-email-idioms',
+        title: 'Ділові листи, ідіоми й точний регістр',
+        focus: 'Писати формальний лист, узгоджувати прохання й розуміти поширені німецькі вирази.',
+        lesson: 'Структурований лист містить привітання, мету, конкретну інформацію, прохання, ввічливе завершення та підпис. Ідіоми слід розуміти як цілісні вирази, а не перекладати слово за словом.',
+        grammar: 'Формальний Konjunktiv II пом’якшує прохання: Könnten Sie ..., wären Sie so freundlich ..., ich hätte eine Frage. Idiomatische частки передають ступінь впевненості та регістру.',
+        examples: [{ de: 'Könnten Sie mir bitte bis Freitag die Unterlagen zusenden?', ua: 'Чи могли б Ви надіслати мені документи до п’ятниці?' }, { de: 'Wir sind mit dem Vorschlag nicht ganz einverstanden.', ua: 'Ми не зовсім погоджуємося з пропозицією.' }],
+        vocabulary: [['die Unterlage', 'документ'], ['ein Termin vereinbaren', 'домовитися про зустріч'], ['jemandem eine Rückmeldung geben', 'дати людині зворотний зв’язок'], ['auf den Punkt kommen', 'перейти до суті'], ['ins Auge fassen', 'мати на увазі, розглядати']],
+        reading: { text: 'Sehr geehrte Frau Keller, bezüglich Ihres Anliegens können wir Ihnen bis Dienstag Rückmeldung geben. Bitte senden Sie uns die fehlenden Unterlagen zu. Dann können wir den Termin verbindlich vereinbaren.', translation: 'Шановна пані Келер, щодо вашого питання ми можемо дати відповідь до вівторка. Надішліть, будь ласка, відсутні документи. Тоді зможемо остаточно узгодити зустріч.', question: cefrContext('reading', '', 'Bis wann wird Rückmeldung gegeben?', ['Bis Dienstag.', 'Bis Freitag.', 'Bis Ende des Monats.'], 'Bis Dienstag.', 'У листі прямо названо Dienstag.', 'Читання') },
+        listening: { script: 'Ich möchte auf den Punkt kommen: Könnten Sie uns die Unterlagen bis Freitag zusenden, damit wir den Termin verbindlich vereinbarен können?', translation: 'Щоб перейти до суті: чи могли б Ви надіслати документи до п’ятниці, щоб ми могли остаточно узгодити зустріч?',
+          question: cefrContext('listening', '', 'Warum werden die Unterlagen benötigt?', ['Damit der Termin verbindlich vereinbart werden kann.', 'Damit der Termin abgesagt wird.', 'Damit die Person den Brief beendet.'], 'Damit der Termin verbindlich vereinbart werden kann.', 'Ви почули damit + мету.', 'Аудіювання') },
+        assignment: 'Напишіть офіційний лист із привітанням, метою, строком, проханням і ввічливим завершенням.',
+        practice: {
+          easy: [cefrChoice('Яке формулювання ввічливе?', ['Könnten Sie mir bitte die Unterlagen zusenden?', 'Sie schicken mir Unterlagen.', 'Du schickst mir jetzt Unterlagen.'], 'Könnten Sie mir bitte die Unterlagen zusenden?', 'Konjunktiv II пом’якшує прохання.', '', 'Ділове мовлення'), cefrInput('Доповніть лист: Sehr geehrte ___ Keller,', 'Frau', 'Перед прізвищем у формальному листі — Frau або Herr.', '', 'Етикет'), cefrChoice('Що означає auf den Punkt kommen?', ['перейти до суті', 'відкласти лист', 'скасувати зустріч'], 'перейти до суті', 'Це поширений діловий вираз.', '', 'Ідіоми')],
+          medium: [cefrChoice('Оберіть цільову конструкцію damit.', ['Damit wir den Termin bestätigen können.', 'Damit können wir bestätigen den Termin.', 'Damit der Termin wir bestätigen können.'], 'Damit wir den Termin bestätigen können.', 'У підрядному damit дієслово стоїть наприкінці.', '', 'Підрядні речення'), cefrInput('Доповніть ввічливе прохання: ___ Sie mir bis Freitag Rückmeldung geben?', 'Könnten', 'Кönnten Sie — стандартна ввічлива форма.', '', 'Konjunktiv II'), cefrChoice('Яке завершення підходить до офіційного листа?', ['Mit freundlichen Grüßen', 'Bis gleich', 'Tschüss'], 'Mit freundlichen Grüßen', 'Це формальне завершення листа.', '', 'Етикет')],
+          hard: [cefrInput('Перекладіть: «Для остаточного узгодження терміну надішліть, будь ласка, відсутні документи».', 'Bitte senden Sie die fehlenden Unterlagen zu, damit der Termin verbindlich vereinbart werden kann.', 'Підрядне damit пояснює мету; пасив стоїть наприкінці.', '', 'Формальний лист'), cefrChoice('Оберіть точний вміст листа.', ['Ich bitte um eine kurze Rückmeldung bis Dienstag.', 'Ich kann nichts machen.', 'Machen Sie bitte irgendwann etwas.'], 'Ich bitte um eine kurze Rückmeldung bis Dienstag.', 'Фраза чітко називає прохання й строк.', '', 'Ділове мовлення'), cefrInput('Доповніть: Wir ___ Ihnen gerne weitere Informationen.', 'können', 'Модальна ввічлива пропозиція: wir können Ihnen…', '', 'Формальне мовлення')]
+        }
       }
     ],
     finalExam: [
@@ -367,6 +505,23 @@ const CEFR_CURRICULA = {
           medium: [cefrChoice('Оберіть формально коректне речення.', ['Unbeschadet der verbleibenden Einwände sollte die Pilotphase ausgewertet werden.', 'Unbeschadet die verbleibenden Einwände soll Pilotphase ausgewertet.', 'Unbeschadet von Einwände wurde die Phase.'], 'Unbeschadet der verbleibenden Einwände sollte die Pilotphase ausgewertet werden.', 'Unbeschadet вимагає Genitiv; формальний стиль зберігає повну конструкцію.', '', 'Керування'), cefrInput('Доповніть: Die Ergebnisse wurden dokumentiert, ___ auch unbeabsichtigte Folgen erfasst wurden.', 'wobei', 'Wobei додає супровідне уточнення.', 'Потрібен зв’язок для додаткової інформації.', 'Зв’язки'), cefrChoice('Оберіть точне формулювання.', ['Die Finanzierung bleibt offen; deshalb ist eine weitere Prüfung erforderlich.', 'Die Finanzierung ist offen und darum alles unmöglich.', 'Die Finanzierung bleibt offen, wobei deshalb prüfen.'], 'Die Finanzierung bleibt offen; deshalb ist eine weitere Prüfung erforderlich.', 'Точне формулювання відокремлює факт і наслідок.', '', 'Стиль')],
           hard: [cefrInput('Перекладіть: «Попри невирішені заперечення, слід оцінити пілотний етап, причому ненавмисні наслідки мають бути задокументовані».', 'Unbeschadet der verbleibenden Einwände sollte die Pilotphase ausgewertet werden, wobei unbeabsichtigte Folgen dokumentiert werden müssten.', 'Unbeschadet + Genitiv; wobei вводить уточнення; пасивний Konjunktiv II — dokumentiert werden müssten.', 'Зверніть увагу на керування та кінцеву позицію модального дієслова.', 'Складні речення'), cefrChoice('Оберіть найкраще уточнення межі висновку.', ['Die Befunde sind insofern belastbar, als die Erhebung transparent dokumentiert wurde.', 'Die Befunde sind belastbar, obwohl niemand die Erhebung kennt.', 'Die Befunde sind immer belastbar, weil sie dokumentiert aussehen.'], 'Die Befunde sind insofern belastbar, als die Erhebung transparent dokumentiert wurde.', 'Insofern … als визначає, у якому сенсі твердження справедливе.', '', 'Аргументація'), cefrInput('Доповніть: Die Maßnahmen, ___ Wirksamkeit im Pilotprojekt geprüft wurde, sollen angepasst werden.', 'deren', 'Genitiv deren виражає належність: ефективність цих заходів.', 'Зв’язок «ефективність заходів».', 'Відносні займенники')]
         }
+      },
+      {
+        id: 'c1-word-formation-documents',
+        title: 'Словотвір, офіційні документи й точні формулювання',
+        focus: 'Розпізнавати префікси й суфікси, аналізувати офіційні тексти та утворювати точні терміни.',
+        lesson: 'Префікси і суфікси змінюють значення та рід слова. В офіційних документах важливі номіналізації, точні дієслівні конструкції, посилання на статті й чіткі часові строки.',
+        grammar: 'Словотвір: ver- часто означає завершення або перетворення; un- заперечення; -heit/-keit утворюють переважно жіночі абстрактні іменники. Пасивні номінальні конструкції ущільнюють офіційну мову.',
+        examples: [{ de: 'Die Verfügbarkeit der Unterlagen muss bis Ablauf der Frist gewährleistet sein.', ua: 'Наявність документів має бути забезпечена до закінчення строку.' }, { de: 'Die Regelung ist nur unter Voraussetzung der vorherigen Prüfung verbindlich.', ua: 'Положення є обов’язковим лише за умови попередньої перевірки.' }],
+        vocabulary: [['gewährleisten', 'гарантувати'], ['der Nachweis', 'підтвердження'], ['die Frist', 'строк'], ['geltend machen', 'заявляти, посилатися'], ['die Verordnung', 'розпорядження, постанова']],
+        reading: { text: 'Die Antragstellerin macht geltend, dass die angeforderte Unterlage innerhalb der gesetzlichen Frist eingereicht wurde. Die Behörde bestreitet dies nicht, fordert jedoch einen Nachweis über den rechtzeitigen Eingang.', translation: 'Заявниця стверджує, що потрібний документ подано у встановлений законом строк. Установа цього не заперечує, однак вимагає підтвердження своєчасного отримання.', question: cefrContext('reading', '', 'Was fordert die Behörde?', ['Einen Nachweis über den rechtzeitigen Eingang.', 'Eine neue Antragstellung.', 'Einen Verzicht auf die Unterlage.'], 'Einen Nachweis über den rechtzeitigen Eingang.', 'Останнє речення називає вимогу.', 'Читання') },
+        listening: { script: 'Die Frist verlängert sich nicht automatisch. Ein begründeter Antrag auf Verlängerung muss vor Ablauf eingereicht werden.', translation: 'Строк не продовжується автоматично. Обґрунтовану заяву на продовження треба подати до закінчення строку.', question: cefrContext('listening', '', 'Wann muss ein Antrag eingereicht werden?', ['Vor Ablauf der Frist.', 'Nach Ablauf der Frist.', 'Ohne begründeten Anlass.'], 'Vor Ablauf der Frist.', 'Ви почули vor Ablauf eingereicht werden.', 'Аудіювання') },
+        assignment: 'Проаналізуйте вигадане офіційне повідомлення: визначте вимогу, строк, доказ і наслідок пропуску строку.',
+        practice: {
+          easy: [cefrChoice('Що означає gewährleisten?', ['гарантувати', 'скасовувати', 'зменшувати'], 'гарантувати', 'Gewährleisten — забезпечувати, гарантувати виконання.', '', 'Лексика'), cefrInput('Доповніть: Der Antrag muss vor ___ der Frist eingereicht werden.', 'Ablauf', 'Ablauf der Frist — закінчення строку.', '', 'Офіційний стиль'), cefrChoice('Який суфікс утворює жіночий абстрактний іменник?', ['-heit', '-ig', '-lich'], '-heit', 'Наприклад, Sicherheit.', '', 'Словотвір')],
+          medium: [cefrChoice('Оберіть точне офіційне речення.', ['Die Unterlagen sind bis Freitag vorzulegen.', 'Die Unterlagen sind Freitag vielleicht dabei.', 'Bitte irgendwann Unterlagen schicken.'], 'Die Unterlagen sind bis Freitag vorzulegen.', 'Формальний пасив чітко називає вимогу й строк.', '', 'Документи'), cefrInput('Перетворіть на номінальний вираз: „Die Behörde prüft den Antrag.“ — „Die ___ des Antrags“', 'Prüfung', 'Von prüfen утворюємо іменник Prüfung.', '', 'Номіналізація'), cefrChoice('Що означає geltend machen?', ['заявляти, посилатися', 'відмовлятися', 'підписувати'], 'заявляти, посилатися', 'Geltend machen — офіційно заявляти вимогу або аргумент.', '', 'Лексика')],
+          hard: [cefrInput('Перекладіть: «Перш ніж ухвалити рішення, мають бути перевірені всі доступні доказові матеріали».', 'Bevor eine Entscheidung getroffen wird, müssen alle verfügbaren Beweismittel geprüft werden.', 'Bevor-підрядне з пасивом; головне речення має модальний пасив.', '', 'Складні речення'), cefrChoice('Оберіть найбільш точну парафразу.', ['Die Frist beginnt mit Eingang des vollständigen Antrags.', 'Die Frist beginnt irgendwann nach dem Antrag.', 'Der Antrag kann nach jeder Frist eingehen.'], 'Die Frist beginnt mit Eingang des vollständigen Antrags.', 'Формулювання точно пов’язує початок строку з документами.', '', 'Офіційні тексти'), cefrInput('Доповніть: Die Verlängerung wird nur ___ begründeten Antrag gewährt.', 'auf', 'Auf begründeten Antrag gewähren — типова офіційна конструкція.', '', 'Формальний регістр')]
+        }
       }
     ],
     finalExam: [
@@ -381,5 +536,147 @@ const CEFR_CURRICULA = {
       cefrChoice('Оберіть найкраще формулювання для формальної записки.', ['Die Finanzierung bleibt offen, weshalb vor einer Ausweitung weitere Daten erhoben werden sollten.', 'Die Finanzierung offen, also Daten machen.', 'Weil Geld fehlt, alles stoppen und nicht prüfen.'], 'Die Finanzierung bleibt offen, weshalb vor einer Ausweitung weitere Daten erhoben werden sollten.', 'Формальний висновок має чіткий причинний зв’язок і пропорційний наступний крок.', '', 'Стиль'),
       cefrInput('Вставте відносний займенник: Die Maßnahme, ___ Tragfähigkeit noch geprüft werden muss, wird zunächst erprobt.', 'deren', 'Genitiv deren виражає належність: життєздатність цього заходу.', '', 'Відносні займенники')
     ]
-  }
+  },
 };
+
+function createAdditionalUnit(config) {
+  return {
+    id: config.id,
+    title: config.title,
+    focus: config.focus,
+    lesson: config.lesson,
+    grammar: config.grammar,
+    examples: config.examples,
+    vocabulary: config.vocabulary,
+    reading: config.reading,
+    listening: config.listening,
+    assignment: config.assignment,
+    practice: config.practice
+  };
+}
+
+CEFR_CURRICULA.A0.units.push(
+  createAdditionalUnit({
+    id: 'a0-greetings',
+    title: 'Привітання, прощання та ввічливість',
+    focus: 'Контекстні привітання та короткі ввічливі фрази.',
+    lesson: 'Вибирайте привітання за часом і формальністю: Hallo і Hi — неформально, Guten Morgen — уранці, Guten Tag — вдень, Auf Wiedersehen — офіційне прощання.',
+    grammar: 'Прості фрази не потребують складної граматики. З Sie передайте ввічливість; з du — звернення до знайомої людини.',
+    examples: [{ de: 'Guten Morgen! Wie geht es Ihnen?', ua: 'Доброго ранку! Як у Вас справи?' }, { de: 'Tschüss! Bis morgen!', ua: 'Бувай! До завтра!' }],
+    vocabulary: [['Guten Morgen', 'доброго ранку'], ['Guten Tag', 'добрий день'], ['Wie geht es', 'як справи'], ['Bitte', 'будь ласка'], ['Tschüss', 'бувай']],
+    reading: { text: 'Am Morgen sagt Lena: Guten Morgen. Ihre Lehrerin antwortet: Guten Morgen, Lena. Wie geht es dir?', translation: 'Вранці Лена каже: Доброго ранку. Її вчителька відповідає: Доброго ранку, Лена. Як справи?', question: cefrContext('reading', '', 'Wann sagt Lena Guten Morgen?', ['Am Morgen.', 'Am Abend.', 'In der Nacht.'], 'Am Morgen.', 'Ситуація відбувається вранці.', 'Читання') },
+    listening: { script: 'Guten Tag, Frau Müller. Wie geht es Ihnen?', translation: 'Добрий день, пані Мюллер. Як у Вас справи?', question: cefrContext('listening', '', 'Wie ist die Anrede?', ['Formal.', 'Sehr informell.', 'Keine Anrede.'], 'Formal.', 'Vorm Frau Müller і Ihnen показують ввічливе звернення.', 'Аудіювання') },
+    assignment: 'Напишіть два мінідіалоги: офіційний ранок і неформальне прощання.',
+    practice: {
+      easy: [cefrChoice('Оберіть офіційне привітання вдень.', ['Guten Tag', 'Tschüss', 'Bitte'], 'Guten Tag', 'Guten Tag використовується вдень.', '', 'Лексика'), cefrInput('Доповніть: Wie geht es ___?', 'dir', 'Для знайомого du використовують dir.', '', 'Речення'), cefrChoice('Що означає Tschüss?', ['бувай', 'дякую', 'будь ласка'], 'бувай', 'Tschüss — неформальне прощання.', '', 'Лексика')],
+      medium: [cefrChoice('Оберіть ввічливу форму.', ['Wie geht es Ihnen?', 'Wie geht es du?', 'Wie gehen Sie?'], 'Wie geht es Ihnen?', 'Для Sie — Ihnen.', '', 'Формальне мовлення'), cefrInput('Доповніть: ___ Morgen!', 'Guten', 'Годинна привітання починається із Guten.', '', 'Лексика'), cefrChoice('Яка фраза найкраща для вечора?', ['Guten Abend', 'Guten Morgen', 'Guten Tag'], 'Guten Abend', 'Guten Abend — ввечері.', '', 'Лексика')],
+      hard: [cefrInput('Перекладіть ввічливо: «Добрий день, пане Кляйн. Як у Вас справи?»', 'Guten Tag, Herr Klein. Wie geht es Ihnen?', 'Використайте Herr і Ihnen.', '', 'Речення'), cefrChoice('Оберіть завершення офіційного листа на рівні знайомства.', ['Auf Wiedersehen', 'Tschüss', 'Bis gleich'], 'Auf Wiedersehen', 'Auf Wiedersehen — офіційне прощання.', '', 'Реєстр'), cefrInput('Доповніть: Bis ___!', 'morgen', 'Bis morgen — до завтра.', '', 'Лексика')]
+    }
+  }),
+  createAdditionalUnit({
+    id: 'a0-alphabet',
+    title: 'Алфавіт, літери та акценти',
+    focus: 'Розпізнавати німецький алфавіт і особливі літери.',
+    lesson: 'Німецький алфавіт має ä, ö, ü та ß. Літеру ß вимовляють як довге s у багатьох стандартних словах.',
+    grammar: 'Вимову ß і umlaut слід учити разом із словом, а не як окрему абстракцію.',
+    examples: [{ de: 'Äpfel, Öl, Müller, Straße.', ua: 'Яблука, олія, Мюллер, вулиця.' }, { de: 'Ich brauche Brot und Milch.', ua: 'Мені потрібні хліб і молоко.' }],
+    vocabulary: [['Äpfel', 'яблука'], ['Öl', 'олія'], ['über', 'над/через'], ['die Straße', 'вулиця'], ['heißen', 'називатися']],
+    reading: { text: 'Das Wort Straße hat ein ß. Müller schreibt seinen Namen mit ü.', translation: 'Слово Straße містить ß. Мюллер пише своє ім’я з ü.', question: cefrContext('reading', '', 'Welche besondere Buchstabengruppe steht in Müller?', ['ü', 'ä', 'ß'], 'ü', 'Müller пишеться через ü.', 'Читання') },
+    listening: { script: 'Bitte buchstabieren Sie Ihren Namen: Müller.', translation: 'Будь ласка, назвіть своє ім’я по буквах: Мюллер.', question: cefrContext('listening', '', 'Welcher Buchstabe ist besonders?', ['ü', 'ß', 'ch'], 'ü', 'Ви почули Müller з umlaut ü.', 'Аудіювання') },
+    assignment: 'Напишіть п’ять німецьких слів, які містять ä, ö, ü або ß.',
+    practice: {
+      easy: [cefrChoice('Яка літара є в Straße?', ['ß', 'ä', 'ö'], 'ß', 'Straße містить ÿ?', 'Не плутайте з ß.', 'Алфавіт'), cefrInput('Доповніть: __pfel', 'Ä', 'Äpfel починається з Ä.', '', 'Алфавіт'), cefrChoice('Що означає ü у Müller?', ['umlaut-голосний', 'ß-літера', 'відсутність голосного'], 'umlaut-голосний', 'ü позначає umlaut u.', '', 'Вимова')],
+      medium: [cefrChoice('Яке слово написане правильно?', ['schön', 'schonä', 'scheon'], 'schön', 'Schön має ö.', '', 'Орфографія'), cefrInput('Доповніть німецьке слово: die Stra___', 'ße', 'Straße пишеться з ß.', '', 'Орфографія'), cefrChoice('Який звук не є окремою буквою алфавітного ряду?', ['ei', 'M', 'ü'], 'ei', 'Ei є буквосполученням.', '', 'Алфавіт')],
+      hard: [cefrInput('Складіть слово «Мюллер» німецькою.', 'Müller', 'Потрібне ü.', '', 'Написання'), cefrChoice('Оберіть правильне речення.', ['Ich heiße Müller.', 'Ich heiße Mül ler.', 'Ich heiße Mullér.'], 'Ich heiße Müller.', 'Літера ü не замінюється на ue в цьому імені.', '', 'Речення'), cefrInput('Доповніть: ich heiße ___ (Гретель німецькою написанням?).', 'Gretel', 'Gretel — просте німецьке ім’я без umlaut.', '', 'Ім’я')]
+    }
+  }),
+  createAdditionalUnit({
+    id: 'a0-first-questions',
+    title: 'Перші запитання й короткі відповіді',
+    focus: 'Wie, wo, wer, ja/nein та просте розуміння.',
+    lesson: 'На початку учіть короткі питальні слова: wer — хто, was — що, wo — де, wie — як, ja/nein — так/ні.',
+    grammar: 'Так/ні питання починаються з дієслова: Kommst du? У питанні з Wie або Wo ставте питальне слово на перше місце.',
+    examples: [{ de: 'Wie heißt du? Ich heiße Sami.', ua: 'Як тебе звати? Мене звати Самі.' }, { de: 'Wo wohnst du? In Wien.', ua: 'Де ти живеш? У Відні.' }],
+    vocabulary: [['wer', 'хто'], ['was', 'що'], ['wo', 'де'], ['wie', 'як'], ['ja/nein', 'так/ні']],
+    reading: { text: 'Jon fragt Mia: Wie heißt du? Mia sagt: Ich heiße Mia. Wo wohnst du? sagt Mia. Jon: Ich wohne in Graz.', translation: 'Йон запитує Мію: Як тебе звати? Мія каже: Мене звати Мія. Де ти живеш? Каже Мія. Йон: Я живу в Граці.', question: cefrContext('reading', '', 'Wo wohnt Jon?', ['In Graz.', 'In Wien.', 'In Berlin.'], 'In Graz.', 'У діалозі сказано Ich wohne in Graz.', 'Читання') },
+    listening: { script: 'Wie heißt du? — Ich heiße Leo. Wo wohnst du? — Ich wohne in Linz.', translation: 'Як тебе звати? — Мене звати Лео. Де ти живеш? — Я живу в Лінці.', question: cefrContext('listening', '', 'Wo wohnt Leo?', ['In Linz.', 'In Wien.', 'In Graz.'], 'In Linz.', 'Ви почули Ich wohne in Linz.', 'Аудіювання') },
+    assignment: 'Запишіть 4 запитання й свої короткі відповіді: ім’я, місто, вік і мова.',
+    practice: {
+      easy: [cefrChoice('Яке питальне слово запитує про місце?', ['wo', 'wer', 'wie'], 'wo', 'Wo — де.', '', 'Запитання'), cefrInput('Доповніть: ___ heißt du?', 'Wie', 'Wie heißt du — як тебе звати.', '', 'Запитання'), cefrChoice('Що означає ja?', ['так', 'ні', 'хто'], 'так', 'Ja — так.', '', 'Лексика')],
+      medium: [cefrChoice('Оберіть правильне запитання.', ['Wo wohnst du?', 'Wo du wohnst?', 'Du wo wohnst?'], 'Wo wohnst du?', 'Питальне слово першим, дієслово другим.', '', 'Порядок слів'), cefrInput('Доповніть: ___ ist das?', 'Was', 'Was запитує про предмет або подію.', '', 'Запитання'), cefrChoice('Яка відповідь на Kommst du aus Wien?', ['Ja, ich komme aus Wien.', 'Nein, ich heißt Wien.', 'Wo ich Wien.'], 'Ja, ich komme aus Wien.', 'Початок ja і повна коротка відповідь.', '', 'Спілкування')],
+      hard: [cefrInput('Перекладіть: «Хто ти?»', 'Wer bist du?', 'Wer — хто; sein має форму bist для du.', '', 'Запитання'), cefrChoice('Оберіть природну відповідь на Wie geht es dir?', ['Gut, danke.', 'Ich danke geht.', 'Mir geht danke gut ja.'], 'Gut, danke.', 'Коротка ввічлива відповідь.', '', 'Спілкування'), cefrInput('Складіть запитання «Де ти живеш?»', 'Wo wohnst du?', 'Wo запитує про місце.', '', 'Речення')]
+    }
+  })
+);
+
+CEFR_CURRICULA.A2.units.push(createAdditionalUnit({
+  id: 'a2-dates-communication',
+  title: 'Дати, час і короткі домовленості',
+  focus: 'Скласти дату, узгодити зустріч і запросити підтвердження.',
+  lesson: 'Для дати називайте порядкове числівник із am: am zweiten Mai. Для годин використовують um або von … bis.',
+  grammar: 'Розділовий запит: Können wir uns am Dienstag treffen? У відповіді можно використати gern, geht leider nicht або passt mir nicht.',
+  examples: [{ de: 'Hast du am Dienstag zwischen zehn und zwölf Zeit?', ua: 'У тебе є час у вівторок між десятью й дванадцятою?' }, { de: 'Am besten treffen wir uns um neun Uhr.', ua: 'Найкраще зустрітися о дев’ятій.' }],
+  vocabulary: [['der Termin', 'зустріч'], ['verschieben', 'переносити'], ['bestätigen', 'підтверджувати'], ['verfügbar', 'доступний'], ['zwischen', 'між']],
+  reading: { text: 'Nora bittet Paul um einen Termin am dritten Mai. Paul kann von zehn bis zwölf Uhr. Nora bestätigt die Zeit per Nachricht.', translation: 'Нора просить Пола про зустріч третього травня. Пол може з десяти до дванадцятої. Нора підтверджує час повідомленням.', question: cefrContext('reading', '', 'Wann kann Paul?', ['Von zehn bis zwölf Uhr.', 'Am Abend.', 'Am Montag.'], 'Von zehn bis zwölf Uhr.', 'У тексті прямо названо відрізок часу.', 'Читання') },
+  listening: { script: 'Passt Ihnen Dienstag um elf Uhr? Ich habe von zehn bis zwölf Zeit.', translation: 'Вам підходить вівторок о одинадцятій? Я маю час із десяти до дванадцятої.', question: cefrContext('listening', '', 'Wann wird die Zeit vorgeschlagen?', ['Dienstag um elf Uhr.', 'Dienstag um acht Uhr.', 'Montag um elf Uhr.'], 'Dienstag um elf Uhr.', 'Ви почули Dienstag um elf Uhr.', 'Аудіювання') },
+  assignment: 'Напишіть коротке повідомлення з датою, часом, місцем і проханням підтвердити зустріч.',
+  practice: {
+    easy: [cefrChoice('Оберіть час: о 11:30.', ['um halb zwölf', 'am halb zwölf', 'in halb zwölf'], 'um halb zwölf', 'Для німецького часу вживаємо um.', '', 'Час'), cefrInput('Доповніть: ___ Dienstag habe ich Zeit.', 'Am', 'Дні: am Dienstag.', '', 'Дати'), cefrChoice('Що означає verschieben?', ['переносити', 'підтверджувати', 'скасовувати'], 'переносити', 'Verschieben — переносити термін.', '', 'Лексика')],
+    medium: [cefrChoice('Оберіть природне запитання.', ['Passt Ihnen Montag um zehn Uhr?', 'Passt Ihnen Montag in zehn Uhr?', 'Passt Montag Ihnen um zehn Uhr?'], 'Passt Ihnen Montag um zehn Uhr?', 'У формальному запитанні passt + Ihnen.', '', 'Домовленості'), cefrInput('Доповніть: Ich habe ___ zehn bis zwölf Zeit.', 'von', 'Відрізок часу вводиться von … bis.', '', 'Час'), cefrChoice('Яке речення підтверджує зустріч?', ['Ja, das passt mir.', 'Ja, das verschiebt mich.', 'Ja, das ist spät.'], 'Ja, das passt mir.', 'Das passt mir — підходить мені.', '', 'Спілкування')],
+    hard: [cefrInput('Перекладіть: «Чи можемо ми перенести зустріч на вівторок о третій?»', 'Können wir den Termin auf Dienstag um drei Uhr verschieben?', 'Verschieben auf + час або дату.', '', 'Речення'), cefrChoice('Оберіть ввічливу відмову.', ['Es tut mir leid, da habe ich keine Zeit.', 'Ich habe keine Zeit, Schluss.', 'Montag geht nicht, du.'], 'Es tut mir leid, da habe ich keine Zeit.', 'Ввічливе пояснення з es tut mir leid.', '', 'Спілкування'), cefrInput('Доповніть: Bitte ___ Sie mir den Termin.', 'bestätigen', 'Bestätigen — підтвердити.', '', 'Комунікація')]
+  }
+}));
+
+CEFR_CURRICULA.B1.units.push(createAdditionalUnit({
+  id: 'b1-job-applications',
+  title: 'Заявка на роботу та Bewerbung',
+  focus: 'Структура мотиваційного листа, досвід і професійні цілі.',
+  lesson: 'Bewerbungsbrief має чітку мету, посилання на вакансію, релевантний досвід і прохання про співбесіду.',
+  grammar: 'Використовуйте Konjunktiv II для ввічливих форм і відносні речення для зв’язку досвіду: Die Erfahrung, die ich gesammelt habe, …',
+  examples: [{ de: 'Ich bewerbe mich für die ausgeschriebene Stelle als Projektassistent.', ua: 'Я подаю заявку на оголошену вакансію асистента проєктів.' }, { de: 'Gerne würde ich meine Kenntnisse in einem persönlichen Gespräch vorstellen.', ua: 'Я охоче представив/представила б свої знання на особистій бесіді.' }],
+  vocabulary: [['die Bewerbung', 'заявка'], ['die Stelle', 'посада'], ['die Qualifikation', 'кваліфікація'], ['das Anschreiben', 'супровідний лист'], ['das Vorstellungsgespräch', 'співбесіда']],
+  reading: { text: 'Samira bewirbt sich als Kundendienstmitarbeiterin. In ihrer Ausbildung hat sie viel Erfahrung im Umgang mit Menschen gesammelt. Im Anschreiben beschreibt sie ihre Kenntnisse und bittet um ein Vorstellungsgespräch.', translation: 'Саміра подає заявку на посаду працівниця служби підтримки. Під час навчання вона здобула досвід спілкування з людьми. У листі описує знання й просить про співбесіду.', question: cefrContext('reading', '', 'Warum bewirbt sich Samira?', ['Für eine Stelle im Kundendienst.', 'Für eine Stelle als Ärztin.', 'Für ein Praktikum im Ausland.'], 'Für eine Stelle im Kundendienst.', 'У тексті названо Kundendienstmitarbeiterin.', 'Читання') },
+  listening: { script: 'Guten Tag, ich bewerbe mich um die Stelle als Projektassistent. Meine Ausbildung und meine Erfahrung passen gut zu Ihrer Anzeige.', translation: 'Добрий день, я подаю заявку на посаду асистента проєктів. Моє навчання й досвід відповідають оголошенню.', question: cefrContext('listening', '', 'Was passt zur Anzeige?', ['Ausbildung und Erfahrung.', 'Nur ein Arbeitszeugnis.', 'Keine Qualifikation.'], 'Ausbildung und Erfahrung.', 'Говорить саме про Ausbildung і Erfahrung.', 'Аудіювання') },
+  assignment: 'Напишіть короткий Bewerbung-Anschreiben: посада, досвід, мотив і прохання про співбесіду.',
+  practice: {
+    easy: [cefrChoice('Що означає die Stelle?', ['посада, вакантна робота', 'відпустка', 'співбесіда'], 'посада, вакантна робота', 'Die Stelle — посада або робоче місце.', '', 'Лексика'), cefrInput('Доповніть: Ich bewerbe mich ___ die Stelle.', 'um', 'Sich bewerben um eine Stelle.', '', 'Речення'), cefrChoice('Яка фраза про співбесіду?', ['das Vorstellungsgespräch', 'die Prüfung', 'der Abschluss'], 'das Vorstellungsgespräch', 'Vorstellungsgespräch — співбесіда.', '', 'Лексика')],
+    medium: [cefrChoice('Оберіть ввічливу фразу.', ['Gerne würde ich mich vorstellen.', 'Ich stellen mich gerne.', 'Gern ich mich vorstellen würde.'], 'Gerne würde ich mich vorstellen.', 'Würde + інфінітив пом’якшує прохання.', '', 'Konjunktiv II'), cefrInput('Доповніть відносне речення: Die Erfahrung, ___ ich gesammelt habe, ist relevant.', 'die', 'Erfahrung — die; Akkusativ die.', '', 'Відносні речення'), cefrChoice('Що належить до Bewerbung?', ['Lebenslauf und Anschreiben', 'Nur Passwort', 'Nur Urlaubplan'], 'Lebenslauf und Anschreiben', 'Класична заявка містить резюме й лист.', '', 'Практика')],
+    hard: [cefrInput('Перекладіть: «Я хотів/хотіла б представити свої знання на співбесіді».', 'Gerne würde ich meine Kenntnisse in einem Vorstellungsgespräch vorstellen.', 'Würde-формула + інфінітив vorstellen наприкінці.', '', 'Речення'), cefrChoice('Оберіть найкращий вступ.', ['Sehr geehrte Damen und Herren, hiermit bewerbe ich mich um die ausgeschriebene Stelle.', 'Hallo, ich brauche Arbeit.', 'Eine Stelle wäre nett.'], 'Sehr geehrte Damen und Herren, hiermit bewerbe ich mich um die ausgeschriebene Stelle.', 'Це офіційний вступ до Bewerbung.', '', 'Формальне письмо'), cefrInput('Доповніть прохання: Ich freue mich auf ein ___ Gespräch.', 'persönliches', 'Persönliches Gespräch — особиста бесіда.', '', 'Лексика')]
+  }
+}));
+
+CEFR_CURRICULA.B2.units.push(createAdditionalUnit({
+  id: 'b2-media-critical',
+  title: 'Критичний аналіз медіатекстів',
+  focus: 'Розрізняти факт, оцінку, джерело та риторичну мету.',
+  lesson: 'Під час читання медіатексту перевіряйте джерело, факт, оцінку й припущення. Непряма мова відокремлює чужу позицію від підтвердженої авторами.',
+  grammar: 'Konjunktiv I передає позицію джерела: Der Bericht legt dar, die Zahlen seien vorläufig. Für dennoch, allerdings, gleichwohl використовуйте контраст.',
+  examples: [{ de: 'Der Bericht deutet darauf hin, dass sich die Lage verändert habe.', ua: 'Доповідь вказує на те, що ситуація змінилася.' }, { de: 'Allerdings bleibt offen, wer die Daten ausgewertet hat.', ua: 'Однак лишається відкритим, хто проаналізував дані.' }],
+  vocabulary: [['die Quelle', 'джерело'], ['die Einschätzung', 'оцінка'], ['der Hinweis', 'зазначення, доказова підказка'], ['vorläufig', 'попередній'], ['der Widerspruch', 'суперечність']],
+  reading: { text: 'Der Bericht nennt einen deutlichen Anstieg der Nutzerzahlen. Zugleich sei laut Redaktion unklar, wie viele Nutzer mehrfach gezählt wurden. Ohne diese Angabe bleibt der Vergleich nur bedingt aussagekräftig.', translation: 'Доповідь називає суттєве зростання кількості користувачів. Водночас, за даними редакції, неясно, скільки користувачів було пораховано кілька разів. Без цієї інформації порівняння має обмежену інформативність.', question: cefrContext('reading', '', 'Was bleibt unklar?', ['Wie viele Nutzer mehrfach gezählt wurden.', 'Ob der Bericht existiert.', 'Ob es Nutzer gibt.'], 'Wie viele Nutzer mehrfach gezählt wurden.', 'У тексті названо цю проблему.', 'Читання') },
+  listening: { script: 'Der Bericht sei vorläufig, erklärte die Redaktion. Zudem müsse geklärt werden, ob einzelne Nutzer mehrfach gezählt wurden.', translation: 'Доповідь попередня, пояснила редакція. Крім того, слід з’ясувати, чи нерахували окремих користувачів кілька разів.', question: cefrContext('listening', '', 'Was muss geklärt werden?', ['Ob mehrfach gezählt wurde.', 'Ob der Bericht gedruckt wird.', 'Ob die Redaktion schließt.'], 'Ob mehrfach gezählt wurde.', 'Ви почули müss geklärt werden.', 'Аудіювання') },
+  assignment: 'Проаналізуйте один новинний уривок: джерело, факт, оцінка, одна невизначеність і логічне запитання.',
+  practice: {
+    easy: [cefrChoice('Що означає vorläufig?', ['попередній', 'остаточний', 'секретний'], 'попередній', 'Vorläufig — тимчасовий або попередній.', '', 'Лексика'), cefrInput('Доповніть непряму мову: Die Redaktion meldete, die Zahlen ___ vorläufig. (sein)', 'seien', 'Konjunktiv I множини від sein.', '', 'Непряма мова'), cefrChoice('Що має перевірити критичний читач?', ['джерело й підтвердження', 'лише заголовок', 'колір шрифту'], 'джерело й підтвердження', 'Критичне читання перевіряє доказову основу.', '', 'Читання')],
+    medium: [cefrChoice('Оберіть точне протиставлення.', ['Allerdings bleibt offen, wer die Daten ausgewertet hat.', 'Allerdings wer hat Daten ausgewertet bleibt offen.', 'Allerdings offen bleibt wer Daten.'], 'Allerdings bleibt offen, wer die Daten ausgewertet hat.', 'Порядок слів після allerdings — присудок другого?', '', 'Підрядні речення'), cefrInput('Доповніть: Die Quelle ___ den Bericht, ohne Belege zu nennen.', 'kritisiert', 'Для die Quelle форма kritisiert у Präsens.', '', 'Граматика'), cefrChoice('Що відокремлює факт від оцінки?', ['Чітка назва джерела й дієслова say/berichte', 'Один довгий заголовок', 'Кількість картинок'], 'Чітка назва джерела й дієслова say/berichte', 'Джерело й непряма мова позначають чужу позицію.', '', 'Критичний аналіз')],
+    hard: [cefrInput('Перекладіть: «Редакція визнає, що жодної остаточної перевірки ще не проведено».', 'Die Redaktion räumt ein, dass noch keine abschließende Prüfung durchgeführt worden sei.', 'Dass-підрядне в непрямій мові має Konjunktiv I пасив.', '', 'Непряма мова'), cefrChoice('Оберіть коректний висновок.', ['Die Zahlen können nur mit Vorbehalt interpretiert werden.', 'Die Zahlen beweisen jede mögliche Ursache.', 'Die Zahlen sind unbedeutend, weil sie vorläufig sind.'], 'Die Zahlen können nur mit Vorbehalt interpretiert werden.', 'Vorläufig означає обмеженість висновку.', '', 'Аргументація'), cefrInput('Доповніть: Die Aussage, ___ Urheber nicht genannt wurde, bleibt unklar.', 'deren', 'Genitiv deren позначає належність джерела?', '', 'Відносні займенники')]
+  }
+}));
+
+CEFR_CURRICULA.C1.units.push(createAdditionalUnit({
+  id: 'c1-written-argument',
+  title: 'Довгий аргументований текст',
+  focus: 'Позиція, доказ, контраргумент, обмеження й висновок у письмовому тексті.',
+  lesson: 'Аргументований текст будується не як список думок, а як цілісна лінія доказів. Кожен абзац має одну функцію: теза, доказ, контраргумент або узагальнення.',
+  grammar: 'У C1 використовуйте Partizipialattribute, номіналізацію, insofern/als, zwar/aber і різні способи вираження ступеня впевненості.',
+  examples: [{ de: 'Zwar sind digitale Angebote effizient, dennoch müssen ihre Grenzen transparent benannt werden.', ua: 'Цифрові пропозиції ефективні, однак їхні межі слід прозоро назвати.' }, { de: 'Die Befunde erlauben keine eindeutige Kausalaussage, sondern lediglich einen begründeten Zusammenhang.', ua: 'Дані не дозволяють однозначного висновку про причинність, а лише обґрунтований зв’язок.' }],
+  vocabulary: [['die Belegbarkeit', 'доказовість'], ['einräumen', 'визнати, погодитися частково'], ['der Einwand', 'заперечення'], ['relativieren', 'уточнювати обмеження'], ['die Schlussfolgerung', 'висновок']],
+  reading: { text: 'Der Autor räumt ein, dass digitale Lösungen effizient sein können. Dennoch müsse geprüft werden, welche Gruppen von analogen Angeboten ausgeschlossen würden. Eine pauschale Befürwortung verkenne deshalb mögliche soziale Kosten.', translation: 'Автор визнає, що цифрові рішення можуть бути ефективними. Однак слід перевірити, які групи залишаться поза аналоговими пропозиціями. Тому загальна підтримка ігнорувала б можливі соціальні витрати.', question: cefrContext('reading', '', 'Welchen möglichen Fehler kritisiert der Autor?', ['Eine pauschale Befürwortung digitaler Lösungen.', 'Die Nutzung jeder Analogie.', 'Die Existenz digitaler Angebote.'], 'Eine pauschale Befürwortung digitaler Lösungen.', 'Автор критикує повну, необґрунтовану підтримку.', 'Читання') },
+  listening: { script: 'Zwar seien digitale Angebote effizient, betonte die Sprecherin, dennoch dürften soziale Folgen nicht ausgeblendet werden.', translation: 'Цифрові пропозиції ефективні, наголосила доповідачка, однак не варто приховувати соціальні наслідки.', question: cefrContext('listening', '', 'Was darf nicht ausgeblendet werden?', ['Soziale Folgen.', 'Die Effizienz.', 'Alle digitalen Angebote.'], 'Soziale Folgen.', 'Ви почули soziale Folgen nicht ausgeblendet werden.', 'Аудіювання') },
+  assignment: 'Напишіть текст 180–220 слів: теза, два докази, контраргумент, обмеження й висновок.',
+  practice: {
+    easy: [cefrChoice('Що означає einräumen?', ['частково визнати', 'повністю заперечити', 'скасувати'], 'частково визнати', 'Einräumen — визнавати аргумент супротивника частково.', '', 'Лексика'), cefrInput('Доповніть: ___ der Autor die Effizienz ein, kritisiert er die Kosten.', 'Zwar', 'Zwar вводить поступку перед aber/dennoch.', '', 'Зв’язки'), cefrChoice('Який елемент завершує аргумент?', ['Schlussfolgerung', 'Beispielüberschrift', 'Datengrundlage'], 'Schlussfolgerung', 'Висновок узагальнює аргументацію.', '', 'Структура')],
+    medium: [cefrChoice('Оберіть логічний контраргумент.', ['Zwar ist die Lösung effizient, dennoch könnten soziale Kosten entstehen.', 'Die Lösung ist effizient und sozial immer perfekt.', 'Es gibt keinen Grund, die Lösung zu prüfen.'], 'Zwar ist die Lösung effizient, dennoch könnten soziale Kosten entstehen.', 'Zwar/dennoch поєднує перевагу й обмеження.', '', 'Аргументація'), cefrInput('Доповніть: Die Befunde ___ keinen eindeutigen Kausalschluss zu.', 'lassen', 'Lassen einen Schluss zu — допускають певний висновок.', '', 'Методологія'), cefrChoice('Яке речення найкраще відокремлює доказ від висновку?', ['Die Daten weisen auf einen Zusammenhang hin; daraus folgt jedoch keine absolute Kausalität.', 'Die Daten beweisen alles.', 'Die Daten sind ein Schluss.'], 'Die Daten weisen auf einen Zusammenhang hin; daraus folgt jedoch keine absolute Kausalität.', 'Воно розмежовує виявлений зв’язок і межу висновку.', '', 'Аргументація')],
+    hard: [cefrInput('Перекладіть: «Хоча переваги очевидні, висновок слід обмежити до досліджуваного контексту».', 'Zwar sind die Vorteile offensichtlich, dennoch sollte der Schluss auf den untersuchten Kontext beschränkt werden.', 'Zwar/dennoch для поступки; beschränkt werden — пасив.', '', 'Складне речення'), cefrChoice('Оберіть найнюансованішу тезу.', ['Die Studie erlaubt eine vorsichtige Indikation, keine endgültige Generalisierung.', 'Die Studie beweist alles für alle Menschen.', 'Die Studie ist bedeutungslos.'], 'Die Studie erlaubt eine vorsichtige Indikation, keine endgültige Generalisierung.', 'Вона чітко обмежує силу висновку.', '', 'Академічний стиль'), cefrInput('Доповніть формальний висновок: Insgesamt lässt sich festhalten, dass die Ergebnisse ___ zu interpretieren sind.', 'vorsichtig', 'Висновок має обмежуватися словом vorsichtig.', '', 'Стиль')]
+  }
+}));

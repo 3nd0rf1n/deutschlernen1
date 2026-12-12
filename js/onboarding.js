@@ -1,6 +1,6 @@
 (function () {
   const LEVELS = [
-    { value: 'A0', title: 'A0 — Починаю з нуля', description: 'Я тільки починаю вивчати німецьку.' },
+    { value: 'A0', title: 'A0 — Починаю з нуля', description: 'Я хочу знайомитися зі звуками, числами та найпростішими фразами.' },
     { value: 'A1', title: 'A1 — Початковий рівень', description: 'Я знаю прості слова та базові фрази.' },
     { value: 'A2', title: 'A2 — Базовий рівень', description: 'Я можу спілкуватися у простих повсякденних ситуаціях.' },
     { value: 'B1', title: 'B1 — Середній рівень', description: 'Я можу підтримувати розмову та розуміти основний зміст.' },
@@ -22,7 +22,7 @@
     { value: 'medium', title: 'Середньо', description: 'Збалансовані вправи та перевірка знань.' },
     { value: 'hard', title: 'Важко', description: 'Складніші завдання, менше підказок та серйозніші перевірки.' }
   ];
-  const STEP_ORDER = ['welcome', 'level', 'goals', 'daily', 'difficulty', 'complete'];
+  const STEP_ORDER = ['welcome', 'level', 'goals', 'daily', 'difficulty', 'placement', 'complete'];
   let root = null;
   let step = 'welcome';
   let editing = false;
@@ -135,6 +135,47 @@
     return selectionScreen('Обери комфортний рівень складності.', 'Його можна змінити в налаштуваннях у будь-який час.', 'panda-encourage.png', 'Панда підбадьорює обрати комфортний виклик', options);
   }
 
+  function placementScreen() {
+    const test = appState.placementTest;
+    if (!test || test.status !== 'running') {
+      if (test && test.status === 'complete') {
+        return `<div class="onboarding-step-content onboarding-completion-content">
+          ${characterMarkup('panda-happy.png', 'Щаслива панда показує результат рівня', false)}
+          <p class="onboarding-eyebrow">ОБОВ’ЯЗКОВЕ ВХІДНЕ ТЕСТУВАННЯ</p>
+          <h1 id="onboardingHeading" tabindex="-1">Рекомендовано рівень ${test.recommended}</h1>
+          <p class="onboarding-welcome-copy">Результат: ${test.percent}% (${test.correct} із ${test.total}). Це внутрішня оцінка для старту навчання, а не офіційний сертифікат.</p>
+          <div class="onboarding-navigation">
+            <button type="button" class="btn btn-outline" data-onboarding-back>Назад</button>
+            <button type="button" class="btn btn-primary" data-onboarding-next>Продовжити</button>
+          </div>
+        </div>`;
+      }
+      return `<div class="onboarding-step-content onboarding-completion-content">
+        ${characterMarkup('panda-thinking.png', 'Панда допомагає пройти обов’язковий тест', false)}
+        <p class="onboarding-eyebrow">ОБОВ’ЯЗКОВЕ ВХІДНЕ ТЕСТУВАННЯ</p>
+        <h1 id="onboardingHeading" tabindex="-1">Визначимо твій рівень німецької</h1>
+        <p class="onboarding-welcome-copy">Тест адаптує складність і охоплює лексику, граматику, читання, аудіювання та аргументацію. Пропустити тест неможливо.</p>
+        <div class="onboarding-navigation">
+          <button type="button" class="btn btn-outline" data-onboarding-back>Назад</button>
+          <button type="button" class="btn btn-primary" data-onboarding-placement-start>Розпочати тест</button>
+        </div>
+      </div>`;
+    }
+    const question = test.questions[test.index];
+    const progress = Math.round((test.index / test.questions.length) * 100);
+    return `<div class="onboarding-step-content">
+      <div class="onboarding-step-heading">
+        <p class="onboarding-eyebrow">ПИТАННЯ ${test.index + 1} ІЗ ${test.questions.length}</p>
+        <h1 id="onboardingHeading" tabindex="-1">${question.q}</h1>
+        <p>${question.skill} · адаптивна перевірка рівня ${question.level}</p>
+      </div>
+      <div class="onboarding-progress-track" role="progressbar" aria-label="Прогрес тестування" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
+      <div class="onboarding-level-grid" role="group" aria-label="Варіанти відповіді">
+        ${question.options.map(option => `<button type="button" class="onboarding-option onboarding-level-option" data-onboarding-placement-answer="${encodeURIComponent(option)}"><span class="onboarding-option-title">${option}</span></button>`).join('')}
+      </div>
+    </div>`;
+  }
+
   function completionScreen() {
     const level = LEVELS.find(option => option.value === draft.level);
     const difficulty = DIFFICULTIES.find(option => option.value === draft.difficulty);
@@ -175,6 +216,7 @@
     if (step === 'goals') return goalsScreen();
     if (step === 'daily') return dailyScreen();
     if (step === 'difficulty') return difficultyScreen();
+    if (step === 'placement') return placementScreen();
     return completionScreen();
   }
 
@@ -248,6 +290,14 @@
     if (step === 'difficulty' && !DIFFICULTIES.some(option => option.value === draft.difficulty)) {
       showError('Обери комфортний рівень складності.');
       return false;
+    }
+    if (step === 'placement') {
+      const test = appState.placementTest;
+      if (!test || test.status !== 'complete' || !test.recommended) {
+        showError('Для продовження потрібно завершити обов’язкове тестування.');
+        return false;
+      }
+      draft.level = test.recommended;
     }
     clearError();
     return true;
@@ -334,8 +384,12 @@
   function finish() {
     if (!validateStep() || !persistPreferences()) return;
     const target = getRoot();
-    if (!AppRouter.navigate('home')) {
-      showError('Не вдалося відкрити панель. Спробуй ще раз.');
+    const level = appState.placementTest && appState.placementTest.recommended
+      ? appState.placementTest.recommended : draft.level;
+    const unit = CEFR_CURRICULA[level] && CEFR_CURRICULA[level].units[0];
+    if (unit) CurriculumManager.openUnit(level, unit.id);
+    else if (!AppRouter.navigate('curriculum')) {
+      showError('Не вдалося відкрити навчальний план. Спробуй ще раз.');
       return;
     }
     target.classList.add('is-exiting');
@@ -358,7 +412,13 @@
   function handleClick(event) {
     const button = event.target.closest('button');
     if (!button || !getRoot().contains(button)) return;
-    if (button.hasAttribute('data-onboarding-start')) {
+    if (button.hasAttribute('data-onboarding-placement-start')) {
+      if (window.PlacementManager) PlacementManager.start();
+      render();
+    } else if (button.hasAttribute('data-onboarding-placement-answer')) {
+      if (window.PlacementManager) PlacementManager.answer(decodeURIComponent(button.dataset.onboardingPlacementAnswer));
+      render();
+    } else if (button.hasAttribute('data-onboarding-start')) {
       moveForward();
     } else if (button.hasAttribute('data-onboarding-next')) {
       moveForward();
@@ -408,7 +468,7 @@
       listening: 'Почни з коротких аудіотекстів і поступово переходь до складніших.',
       fluency: 'Розвивай вільне мовлення через змістовні ситуаційні завдання.'
     };
-    const level = appSettings.learning.level === 'A0' ? 'A1' : appSettings.learning.level;
+    const level = appSettings.learning.level;
     return {
       route: 'curriculum',
       title: `Навчальний план ${level}`,
@@ -422,5 +482,5 @@
     if (target) target.addEventListener('click', handleClick);
   }, { once: true });
 
-  window.OnboardingManager = { start, getRecommendation };
+  window.OnboardingManager = { start, render, getRecommendation };
 })();
