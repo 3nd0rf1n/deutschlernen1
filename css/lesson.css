@@ -1,0 +1,946 @@
+/**
+ * DeutschLernen 2.0 — Lesson View CSS
+ * Styles for the 7-stage lesson flow
+ */
+
+/* ==========================================================================
+   LESSON CONTAINER
+   ========================================================================== */
+.lesson-view {
+  max-width: var(--max-lesson-width);
+  margin: 0 auto;
+  animation: fadeIn var(--transition-normal);
+}
+
+.lesson-view > * + * {
+  margin-top: var(--space-6);
+}
+
+/* ==========================================================================
+   LESSON PROGRESS BAR
+   ========================================================================== */
+.lesson-progress {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-border-primary);
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.progress-step.completed .step-icon {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: white;
+}
+
+.progress-step.completed .step-label {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+}
+
+.progress-step.active .step-icon {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.progress-step.active .step-label {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.progress-step .step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border-primary);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-lg);
+  transition: all var(--transition-fast);
+}
+
+.progress-step .step-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.step-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  color: white;
+  font-size: 12px;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: var(--color-bg-hover);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow) var(--ease-out);
+}
+
+.progress-text {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-top: var(--space-3);
+}
+
+/* ==========================================================================
+   STAGE CONTENT
+   ========================================================================== */
+.stage-content {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.stage-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border-primary);
+  background-color: var(--color-bg-card-alt);
+  flex-wrap: wrap;
+}
+
+.stage-header h2 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+.stage-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: var(--space-1) 0 0;
+}
+
+/* ==========================================================================
+   INTRODUCTION STAGE
+   ========================================================================== */
+.lesson-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.panda-intro {
+  flex-shrink: 0;
+}
+
+.panda-image {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+.lesson-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-level-badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-2);
+}
+
+.lesson-info h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  margin: 0 0 var(--space-2);
+}
+
+.panda-message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+  font-style: italic;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+}
+
+.meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.meta-icon {
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.meta-item strong {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.meta-item ul {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.meta-item li {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+  line-height: var(--line-height-relaxed);
+}
+
+.lesson-actions {
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--color-border-primary);
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+/* ==========================================================================
+   THEORY STAGE
+   ========================================================================== */
+.theory-content {
+  padding: var(--space-6);
+  line-height: var(--line-height-relaxed);
+}
+
+.theory-content h4 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin: var(--space-6) 0 var(--space-3);
+  color: var(--color-text-primary);
+}
+
+.theory-content h5 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.theory-content p {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.theory-content ul {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-6);
+}
+
+.theory-content li {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.theory-content li::marker {
+  color: var(--color-primary);
+}
+
+.theory-content table {
+  width: 100%;
+  margin: var(--space-4) 0;
+  font-size: var(--font-size-sm);
+}
+
+.theory-content th,
+.theory-content td {
+  padding: var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.theory-content th {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-card-alt);
+}
+
+.comparison-table th:first-child {
+  width: 30%;
+}
+
+.conjugation-table th {
+  text-align: center;
+}
+
+.conjugation-table td {
+  text-align: center;
+}
+
+.info-box {
+  padding: var(--space-4);
+  background-color: var(--color-info-soft);
+  border: 1px solid var(--color-info-border);
+  border-radius: var(--radius-lg);
+  margin: var(--space-4) 0;
+}
+
+.info-box strong {
+  color: var(--color-info);
+}
+
+/* ==========================================================================
+   EXAMPLES STAGE
+   ========================================================================== */
+.examples-list {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.example-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--color-bg-card-alt);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3);
+  transition: all var(--transition-fast);
+}
+
+.example-card:hover {
+  background-color: var(--color-bg-hover);
+  transform: translateX(4px);
+}
+
+.example-de {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.example-text {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.play-btn:hover {
+  background-color: var(--color-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.play-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.example-ua {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   EXERCISE STAGES (Guided, Independent, Assessment)
+   ========================================================================== */
+.exercise-sequence {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.exercise-card {
+  background-color: var(--color-bg-card-alt);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: all var(--transition-fast);
+}
+
+.exercise-card.answered.correct {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.exercise-card.answered.incorrect {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+.exercise-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.exercise-number {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.exercise-type {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exercise-question {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4);
+  line-height: var(--line-height-relaxed);
+}
+
+.exercise-input-area {
+  margin-bottom: var(--space-3);
+}
+
+.choice-option {
+  margin-bottom: var(--space-2);
+}
+
+.choice-option:last-child {
+  margin-bottom: 0;
+}
+
+.boolean-options {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.boolean-options .choice-option {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+
+.exercise-feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  animation: slideInDown var(--transition-fast);
+}
+
+.exercise-feedback.correct {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
+}
+
+.exercise-feedback.incorrect {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+}
+
+.feedback-icon {
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.assessment-actions {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-primary);
+}
+
+/* ==========================================================================
+   RESULTS STAGE
+   ========================================================================== */
+.results-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+
+.score-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: var(--space-6);
+}
+
+.score-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.score-circle-bg {
+  fill: none;
+  stroke: var(--color-border-primary);
+  stroke-width: 8;
+}
+
+.score-circle-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 1s var(--ease-out);
+}
+
+.score-circle.pass .score-circle-fill {
+  stroke: var(--color-success);
+}
+
+.score-circle.fail .score-circle-fill {
+  stroke: var(--color-danger);
+}
+
+.score-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+}
+
+.score-breakdown {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-bg-card-alt);
+  border-radius: var(--radius-lg);
+  min-width: 100px;
+}
+
+.score-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.score-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+}
+
+.xp-reward {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-6);
+  background: linear-gradient(135deg, var(--color-accent-soft), var(--color-primary-soft));
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+.xp-icon {
+  font-size: var(--font-size-xl);
+}
+
+.retry-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-xl);
+  margin: var(--space-4) var(--space-6);
+  text-align: center;
+}
+
+.retry-message img {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+}
+
+.retry-message p {
+  font-size: var(--font-size-base);
+  color: var(--color-warning);
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.mistakes-review {
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+.mistakes-review h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin: var(--space-4) 0;
+  color: var(--color-text-primary);
+}
+
+.mistakes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mistake-card {
+  padding: var(--space-4);
+  background-color: var(--color-danger-soft);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-lg);
+}
+
+.mistake-question {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-2);
+}
+
+.mistake-answers {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.mistake-answers .wrong {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-medium);
+}
+
+.mistake-answers .correct {
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+}
+
+.mistake-explanation {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   STAGE ACTIONS
+   ========================================================================== */
+.stage-actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--color-border-primary);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   PANDA COMPANION (Floating)
+   ========================================================================== */
+.panda-companion-wrapper {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-panda);
+  pointer-events: none;
+}
+
+.panda-companion {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-slow) var(--ease-bounce), opacity var(--transition-normal);
+  animation: pandaFloat 3s ease-in-out infinite;
+}
+
+@keyframes pandaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.panda-speech {
+  position: absolute;
+  bottom: 130px;
+  right: 0;
+  max-width: 240px;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
+  pointer-events: none;
+  animation: speechPop var(--transition-normal) var(--ease-bounce);
+}
+
+.panda-speech::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 20px;
+  border: 8px solid transparent;
+  border-top-color: var(--color-bg-card);
+}
+
+@keyframes speechPop {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 640px) {
+  .lesson-progress {
+    padding: var(--space-4);
+  }
+  
+  .progress-step .step-icon {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-base);
+  }
+  
+  .progress-step .step-label {
+    display: none;
+  }
+  
+  .lesson-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+  
+  .panda-image {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .lesson-meta {
+    padding: var(--space-4);
+  }
+  
+  .meta-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+  
+  .stage-header {
+    padding: var(--space-4);
+  }
+  
+  .theory-content,
+  .examples-list,
+  .exercise-sequence {
+    padding: var(--space-4);
+  }
+  
+  .exercise-card {
+    padding: var(--space-4);
+  }
+  
+  .results-summary {
+    padding: var(--space-6) var(--space-4);
+  }
+  
+  .score-circle {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .score-value {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .score-breakdown {
+    gap: var(--space-3);
+  }
+  
+  .score-item {
+    padding: var(--space-2) var(--space-4);
+    min-width: 80px;
+  }
+  
+  .panda-companion {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .panda-speech {
+    max-width: 200px;
+    bottom: 110px;
+    font-size: var(--font-size-xs);
+  }
+  
+  .stage-actions {
+    flex-direction: column;
+    padding: var(--space-4);
+  }
+  
+  .stage-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .lesson-view > * + * {
+    margin-top: var(--space-4);
+  }
+  
+  .meta-item li {
+    font-size: var(--font-size-xs);
+  }
+  
+  .example-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  
+  .example-ua {
+    white-space: normal;
+  }
+  
+  .boolean-options {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+@media print {
+  .lesson-progress,
+  .stage-actions,
+  .panda-companion-wrapper,
+  .play-btn {
+    display: none !important;
+  }
+  
+  .stage-content {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .exercise-card.answered {
+    border-color: #ccc !important;
+    background: #f9f9f9 !important;
+  }
+}

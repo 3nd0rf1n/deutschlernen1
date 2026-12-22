@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeutschLernen · Каталог ассетов</title>
+<link rel="icon" href="assets/dl-v2/brand/favicon.svg">
+<link rel="stylesheet" href="assets/dl-v2/themes/deutsch.css">
+<link rel="stylesheet" href="guide/gallery.css">
+<script src="guide/catalog.js" defer></script>
+<script src="assets/dl-v2/widgets/german-speech.js" defer></script>
+<script src="guide/gallery.js" defer></script></head>
+<body>
+<header><img width="205" height="38" alt="DeutschLernen" id="logo" src="assets/dl-v2/brand/wordmark.svg"><span>2.0</span>
+<div class="spacer"></div><a href="guide/PROMPT-RU.txt">Промпт</a><button type="button" class="theme" id="theme" aria-label="Сменить тему">◐</button></header>
+<main>
+<section class="hero"><div><div class="over">A0 — C1 &nbsp; / &nbsp; DE + UK</div><h1 lang="de">Guten Morgen!</h1>
+<p>Материалы для DeutschLernen</p>
+<button type="button" class="primary" id="example">Попробовать урок <span aria-hidden="true">→</span></button></div>
+<img width="290" height="290" src="assets/dl-v2/mascot/journey.webp" alt=""></section>
+<div class="bar"><h2>Каталог <span id="count"></span></h2>
+<input type="search" aria-label="Поиск по каталогу" id="search" placeholder="Поиск по слову или файлу"></div>
+<nav id="filters" aria-label="Разделы каталога"></nav>
+<section id="grid" aria-label="Ассеты"></section>
+<footer>DeutschLernen &nbsp;·&nbsp; <a href="README-RU.txt">Как подключить</a> &nbsp;·&nbsp; <a href="assets/dl-v2/manifest.json">Список файлов</a></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="mhead"><b id="modalTitle"></b><button type="button" id="close" aria-label="Закрыть">×</button></div>
+<div id="inside"></div>
+<div class="path"><input aria-label="Путь к файлу" id="path" readonly><button type="button" id="copy">Копировать</button></div>
+<div class="mnav"><button type="button" id="prev" aria-label="Назад">←</button><span id="position"></span><button type="button" id="next" aria-label="Вперёд">→</button></div>
+</dialog>
+</body></html>
