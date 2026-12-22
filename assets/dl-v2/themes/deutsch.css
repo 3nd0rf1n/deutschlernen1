@@ -1,0 +1,67 @@
+@font-face {
+  font-family: "DL Nunito";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/nunito-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DL Nunito";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/nunito-700.ttf") format("truetype");
+}
+:root {
+  --dl-font: "DL Nunito", system-ui, sans-serif;
+  --dl-paper: #f5f7fb;
+  --dl-panel: #fff;
+  --dl-ink: #1f243e;
+  --dl-secondary: #506078;
+  --dl-line: #dce4ef;
+  --dl-action: #1756c0;
+  --dl-on-action: #fff;
+  --dl-tint: #e6efff;
+  --dl-gold: #ffbf39;
+  --dl-mint: #d0f4e7;
+  --dl-correct: #067153;
+  --dl-retry: #a8392b;
+  --dl-der: #1552c3;
+  --dl-die: #ae345a;
+  --dl-das: #00765a;
+  --dl-card-radius: 22px;
+  --dl-control-radius: 15px;
+  --dl-touch: 48px;
+  --dl-fast: 170ms;
+  --dl-ease: cubic-bezier(.22,.75,.35,1);
+}
+[data-dl-theme="dark"] {
+  --dl-paper: #12182a;
+  --dl-panel: #1c253a;
+  --dl-ink: #f4f6ff;
+  --dl-secondary: #b6c4df;
+  --dl-line: #374664;
+  --dl-action: #98c7ff;
+  --dl-on-action: #102446;
+  --dl-tint: #24395a;
+  --dl-mint: #174940;
+  --dl-correct: #79ebc8;
+  --dl-retry: #ffaba2;
+  --dl-der: #98c7ff;
+  --dl-die: #ffacc6;
+  --dl-das: #78ebba;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dl-fast: 0ms; }
+}
+.dl-icon {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--dl-icon) no-repeat center / contain;
+  mask: var(--dl-icon) no-repeat center / contain;
+}
+.dl-art { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.dl-focus:focus-visible { outline: 3px solid var(--dl-action); outline-offset: 3px; }

@@ -1,0 +1,101 @@
+{
+  "splash": [
+    "motion/panda-loading.gif",
+    "brand/wordmark.svg",
+    "hero/rhine-mobile.webp"
+  ],
+  "onboarding": [
+    "mascot/journey.webp",
+    "icons/target.svg",
+    "icons/calendar.svg"
+  ],
+  "placement": [
+    "mascot/laptop.webp",
+    "icons/exam.svg"
+  ],
+  "home": [
+    "hero/rhine.webp",
+    "mascot/welcome.webp",
+    "icons/path.svg"
+  ],
+  "level": [
+    "content/levels.json",
+    "icons/lock.svg",
+    "icons/check.svg"
+  ],
+  "grammar": [
+    "mascot/teacher.webp",
+    "content/prepositions.json",
+    "content/time.json"
+  ],
+  "dictionary": [
+    "mascot/search.webp",
+    "content/words.json",
+    "icons/bookmark.svg"
+  ],
+  "reading": [
+    "mascot/reading.webp",
+    "icons/read.svg"
+  ],
+  "listening": [
+    "motion/panda-listening.gif",
+    "icons/volume.svg",
+    "icons/slow.svg",
+    "icons/repeat.svg"
+  ],
+  "speaking": [
+    "motion/panda-speaking.gif",
+    "icons/speak.svg",
+    "icons/wave.svg"
+  ],
+  "writing": [
+    "mascot/writing.webp",
+    "icons/keyboard.svg"
+  ],
+  "dialogue": [
+    "content/dialogues.json",
+    "icons/dialog.svg"
+  ],
+  "supermarket": [
+    "scenes/supermarket.webp",
+    "mascot/market.webp",
+    "icons/basket.svg",
+    "cards/receipt.webp"
+  ],
+  "hint": [
+    "mascot/thinking.webp",
+    "icons/hint.svg"
+  ],
+  "correct": [
+    "motion/panda-joy.gif",
+    "sounds/correct.wav"
+  ],
+  "retry": [
+    "mascot/support.webp",
+    "sounds/retry.wav"
+  ],
+  "exam": [
+    "mascot/timer.webp",
+    "icons/timer.svg",
+    "icons/flag.svg"
+  ],
+  "lessonComplete": [
+    "mascot/trophy.webp",
+    "sounds/complete.wav"
+  ],
+  "levelComplete": [
+    "mascot/graduate.webp",
+    "badges/graduate.svg",
+    "sounds/unlock.wav"
+  ],
+  "emptyReview": [
+    "mascot/rest.webp",
+    "icons/review.svg"
+  ],
+  "settings": [
+    "icons/settings.svg",
+    "icons/volume.svg",
+    "icons/moon.svg",
+    "icons/download.svg"
+  ]
+}

@@ -22,15 +22,15 @@ const CEFR_CURRICULA = {
         title: 'Звуки, ритм і базова вимова',
         focus: 'Розпізнавати німецькі umlaut-звуки, довгі й короткі голосні та наголос у коротких словах.',
         lesson: 'Починайте з прослуховування окремих звукових груп: ä звучить не зовсім як e, ö і ü потребують округлення губ. У німецьких словах наголос найчастіше падає на корінь або перший склад.',
-        grammar: 'Німецькі літери ch, sch, äu, ei та ie позначають певні звукові групи. Не вимовляйте h у de, di, du: h після приголосного може подовжувати голосний.',
+        grammar: 'Буквосполучення ch, sch, äu, ei та ie позначають певні звукові групи. Після голосної h часто позначає її довготу: gehen, Uhr. Сполука ei звучить як [aɪ], а ie — як довге [iː].',
         examples: [{ de: 'Ich, schön, Straße, Schule, spielen.', ua: 'Я, гарно, вулиця, школа, грати.' }, { de: 'Liebe Grüße aus Berlin.', ua: 'Любі вітання з Берліна.' }],
         vocabulary: [['hören', 'слухати'], ['sprechen', 'говорити'], ['laut', 'голосно'], ['leise', 'тихо'], ['langsamer', 'повільніше']],
         reading: { text: 'Mara übt jeden Tag. Sie hört, spricht und wiederholt die Wörter langsam.', translation: 'Мара тренується щодня. Вона слухає, говорить і повільно повторює слова.', question: cefrContext('reading', '', 'Wie übt Mara die Wörter?', ['Langsam.', 'Sehr schnell.', 'Nur laut.'], 'Langsam.', 'У тексті сказано: „wiederholt ... langsam“.', 'Читання') },
         listening: { script: 'Bitte sprechen Sie langsam und wiederholen Sie das Wort.', translation: 'Будь ласка, говоріть повільно й повторіть слово.', question: cefrContext('listening', '', 'Was bittet die Person?', ['Langsam zu sprechen.', 'Schneller zu schreiben.', 'Nicht zu sprechen.'], 'Langsam zu sprechen.', 'Ви почули bitte sprechen Sie langsam.', 'Аудіювання') },
         assignment: 'Запишіть 6 знайомих німецьких слів і виділіть наголошений склад: Hallo, Morgen, Schule, Straße, schön, Grüße.',
         practice: {
-          easy: [cefrChoice('Як вимовляють буквосполучення ich в типових словах?', ['М’яко зі звуком у середині рота', 'Як uk-ich', 'Як довге a'], 'М’яко зі звуком у середині рота', 'Звуковий склад залежить від umlaut або ie перед ним.', '', 'Вимова'), cefrInput('Доповніть: Ich hö___ zu.', 're', 'Hören пишеться з -ören.', 'Корінь hör-, закінчення -e.', 'Вимова'), cefrChoice('Що означає langsamer?', ['повільніше', 'швидше', 'тихіше'], 'повільніше', 'Langsamer — повільніше.', '', 'Лексика')],
-          medium: [cefrChoice('У якому слові є umlaut ü?', ['schön', 'schone', 'schan'], 'schön', 'ü позначається двома крапками над u.', '', 'Вимова'), cefrInput('Доповніть за змістом: Bitte sprechen Sie ___.', 'langsamer', 'Langsamer — ввічлива прохальна фраза.', '', 'Речення'), cefrChoice('Який склад має наголос у Hallo?', ['Перший', 'Другий', 'Жодного'], 'Перший', 'У Hallo наголос падає переважно на Hallo-корінь.', '', 'Ритм')],
+          easy: [cefrChoice('Як вимовляють буквосполучення ich в типових словах?', ['М’яко зі звуком у середині рота', 'Як у Bach', 'Як довге a'], 'М’яко зі звуком у середині рота', 'Після i у слові ich звучить м’який [ç].', '', 'Вимова'), cefrInput('Доповніть: Ich hö___ zu.', 're', 'Hören пишеться з -ören.', 'Корінь hör-, закінчення -e.', 'Вимова'), cefrChoice('Що означає langsamer?', ['повільніше', 'швидше', 'тихіше'], 'повільніше', 'Langsamer — повільніше.', '', 'Лексика')],
+          medium: [cefrChoice('У якому слові є літера ö?', ['schön', 'schone', 'schan'], 'schön', 'У schön бачимо дві крапки над o — це літера ö.', '', 'Вимова'), cefrInput('Попросіть говорити повільніше: Bitte sprechen Sie ___.', 'langsamer', 'Langsamer — ввічлива прохальна фраза.', '', 'Речення'), cefrChoice('Який склад наголошений у слові Mutter?', ['Перший', 'Другий', 'Жодного'], 'Перший', 'У Mutter наголошений перший склад: MUT-ter.', '', 'Ритм')],
           hard: [cefrInput('Складіть фразу «Говоріть, будь ласка, повільніше».', 'Sprechen Sie bitte langsamer.', 'Почніть із дієслова й уведіть bitte.', '', 'Речення'), cefrChoice('Яке поєднання позначає довгий звук i?', ['ie', 'ei', 'ch'], 'ie', 'Наприклад, Liebe має довге i через ie.', '', 'Вимова'), cefrInput('Доповніть привітання: ___ Grüße!', 'Liebe', 'Liebe Grüße — стандартна частина листа або привітання.', '', 'Лексика')]
         }
       },
@@ -46,9 +46,9 @@ const CEFR_CURRICULA = {
         listening: { script: 'Der Kurs beginnt am Montag um acht Uhr dreißig.', translation: 'Курс починається в понеділок о восьмій тридцять.', question: cefrContext('listening', '', 'Um wie viel Uhr beginnt der Kurs?', ['Um acht Uhr dreißig.', 'Um neun Uhr.', 'Um sechs Uhr.'], 'Um acht Uhr dreißig.', 'Ви почули acht Uhr dreißig.', 'Аудіювання') },
         assignment: 'Складіть три речення: свій вік, час пробудження та день вашого наступного уроку.',
         practice: {
-          easy: [cefrChoice('Як сказати «сьогодні»?', ['heute', 'morgen', 'gestern'], 'heute', 'Heute — сьогодні.', '', 'Час'), cefrInput('Доповніть: Der Kurs beginnt um ___ Uhr.', 'neun', 'О дев’ятій: um neun Uhr.', '', 'Числа'), cefrChoice('Що означає der Monat?', ['місяць', 'тиждень', 'рік'], 'місяць', 'Der Monat — місяць у календарі.', '', 'Календар')],
+          easy: [cefrChoice('Як сказати «сьогодні»?', ['heute', 'morgen', 'gestern'], 'heute', 'Heute — сьогодні.', '', 'Час'), cefrInput('Курс починається о дев’ятій. Der Kurs beginnt um ___ Uhr.', 'neun', 'О дев’ятій: um neun Uhr.', '', 'Числа'), cefrChoice('Що означає der Monat?', ['місяць', 'тиждень', 'рік'], 'місяць', 'Der Monat — місяць у календарі.', '', 'Календар')],
           medium: [cefrChoice('Яке речення правильне?', ['Ich bin zwanzig Jahre alt.', 'Ich habe zwanzig Jahre alt.', 'Ich bin alt zwanzig Jahre.'], 'Ich bin zwanzig Jahre alt.', 'Вік виражається дієсловом sein.', '', 'Речення'), cefrInput('Заповніть: ___ viel Uhr ist es?', 'Wie', 'Wie viel Uhr — котра година.', '', 'Запитання'), cefrChoice('Який день йде після Montag?', ['Dienstag', 'Sonntag', 'Freitag'], 'Dienstag', 'Dienstag — вівторок, наступний після понеділка.', '', 'Календар')],
-          hard: [cefrInput('Складіть: «Курс починається о восьмій тридцять».', 'Der Kurs beginnt um acht Uhr dreißig.', 'Почніть із підмета der Kurs і вживайте um.', '', 'Речення'), cefrChoice('Оберіть природну форму дати.', ['am dritten Mai', 'auf dritten Mai', 'in dritte Mai'], 'am dritten Mai', 'Для дати вживають am + порядкове числівник.', '', 'Дати'), cefrInput('Доповніть: Wir treffen uns ___ Montag.', 'am', 'Für Wochentage: am Montag.', '', 'Прийменники')]
+          hard: [cefrInput('Складіть: «Курс починається о восьмій тридцять».', 'Der Kurs beginnt um acht Uhr dreißig.', 'Почніть із підмета der Kurs і вживайте um.', '', 'Речення'), cefrChoice('Оберіть природну форму дати.', ['am dritten Mai', 'auf dritten Mai', 'in dritte Mai'], 'am dritten Mai', 'Для дати вживають am + порядковий числівник.', '', 'Дати'), cefrInput('Доповніть: Wir treffen uns ___ Montag.', 'am', 'Für Wochentage: am Montag.', '', 'Прийменники')]
         }
       }
     ],
@@ -249,7 +249,7 @@ const CEFR_CURRICULA = {
       },
       {
         id: 'a2-reflexive-imperative',
-        title: 'Рутинні дії, reflexive Verben і накази',
+        title: 'Щоденні справи й поради',
         focus: 'Описати власну рутину, дати короткі інструкції та поєднати моделі повсякденного мовлення.',
         lesson: 'Рефлексивні дієслова називають дію, спрямовану на самого себе: ich erinnere mich, du wäschst dich, wir treffen uns. В імперативі звертаються без займенника.',
         grammar: 'Du-форма імперативу: Mach die Tür zu! Ihr-форма: Macht die Tür zu! Ввічлива форма: Machen Sie die Tür zu! Nach Reflexivpronomen richtet sich die Form nach der Person.',
@@ -318,7 +318,7 @@ const CEFR_CURRICULA = {
       },
       {
         id: 'b1-adjective-zu',
-        title: 'Прикметникові закінчення та Infinitiv mit zu',
+        title: 'Опис колег і намірів',
         focus: 'Вживати прикметники після означеного артикля та формувати цілі й наміри.',
         lesson: 'Після означеного артикля прикметник має слабке закінчення: der neue Kurs, die neue Aufgabe, das neue Heft. Infinitiv mit zu виражає мету або намір після певних дієслів і іменників.',
         grammar: 'Після der/die/das у називному відмінку: der neue, die neue, das neue. Твердження з um … zu: Ich lerne Deutsch, um besser arbeiten zu können.',
@@ -426,7 +426,7 @@ const CEFR_CURRICULA = {
         lesson: 'Структурований лист містить привітання, мету, конкретну інформацію, прохання, ввічливе завершення та підпис. Ідіоми слід розуміти як цілісні вирази, а не перекладати слово за словом.',
         grammar: 'Формальний Konjunktiv II пом’якшує прохання: Könnten Sie ..., wären Sie so freundlich ..., ich hätte eine Frage. Idiomatische частки передають ступінь впевненості та регістру.',
         examples: [{ de: 'Könnten Sie mir bitte bis Freitag die Unterlagen zusenden?', ua: 'Чи могли б Ви надіслати мені документи до п’ятниці?' }, { de: 'Wir sind mit dem Vorschlag nicht ganz einverstanden.', ua: 'Ми не зовсім погоджуємося з пропозицією.' }],
-        vocabulary: [['die Unterlage', 'документ'], ['ein Termin vereinbaren', 'домовитися про зустріч'], ['jemandem eine Rückmeldung geben', 'дати людині зворотний зв’язок'], ['auf den Punkt kommen', 'перейти до суті'], ['ins Auge fassen', 'мати на увазі, розглядати']],
+        vocabulary: [['die Unterlage', 'документ'], ['einen Termin vereinbaren', 'домовитися про зустріч'], ['jemandem eine Rückmeldung geben', 'дати людині зворотний зв’язок'], ['auf den Punkt kommen', 'перейти до суті'], ['ins Auge fassen', 'мати на увазі, розглядати']],
         reading: { text: 'Sehr geehrte Frau Keller, bezüglich Ihres Anliegens können wir Ihnen bis Dienstag Rückmeldung geben. Bitte senden Sie uns die fehlenden Unterlagen zu. Dann können wir den Termin verbindlich vereinbaren.', translation: 'Шановна пані Келер, щодо вашого питання ми можемо дати відповідь до вівторка. Надішліть, будь ласка, відсутні документи. Тоді зможемо остаточно узгодити зустріч.', question: cefrContext('reading', '', 'Bis wann wird Rückmeldung gegeben?', ['Bis Dienstag.', 'Bis Freitag.', 'Bis Ende des Monats.'], 'Bis Dienstag.', 'У листі прямо названо Dienstag.', 'Читання') },
         listening: { script: 'Ich möchte auf den Punkt kommen: Könnten Sie uns die Unterlagen bis Freitag zusenden, damit wir den Termin verbindlich vereinbarен können?', translation: 'Щоб перейти до суті: чи могли б Ви надіслати документи до п’ятниці, щоб ми могли остаточно узгодити зустріч?',
           question: cefrContext('listening', '', 'Warum werden die Unterlagen benötigt?', ['Damit der Termin verbindlich vereinbart werden kann.', 'Damit der Termin abgesagt wird.', 'Damit die Person den Brief beendet.'], 'Damit der Termin verbindlich vereinbart werden kann.', 'Ви почули damit + мету.', 'Аудіювання') },
@@ -565,29 +565,29 @@ CEFR_CURRICULA.A0.units.push(
     examples: [{ de: 'Guten Morgen! Wie geht es Ihnen?', ua: 'Доброго ранку! Як у Вас справи?' }, { de: 'Tschüss! Bis morgen!', ua: 'Бувай! До завтра!' }],
     vocabulary: [['Guten Morgen', 'доброго ранку'], ['Guten Tag', 'добрий день'], ['Wie geht es', 'як справи'], ['Bitte', 'будь ласка'], ['Tschüss', 'бувай']],
     reading: { text: 'Am Morgen sagt Lena: Guten Morgen. Ihre Lehrerin antwortet: Guten Morgen, Lena. Wie geht es dir?', translation: 'Вранці Лена каже: Доброго ранку. Її вчителька відповідає: Доброго ранку, Лена. Як справи?', question: cefrContext('reading', '', 'Wann sagt Lena Guten Morgen?', ['Am Morgen.', 'Am Abend.', 'In der Nacht.'], 'Am Morgen.', 'Ситуація відбувається вранці.', 'Читання') },
-    listening: { script: 'Guten Tag, Frau Müller. Wie geht es Ihnen?', translation: 'Добрий день, пані Мюллер. Як у Вас справи?', question: cefrContext('listening', '', 'Wie ist die Anrede?', ['Formal.', 'Sehr informell.', 'Keine Anrede.'], 'Formal.', 'Vorm Frau Müller і Ihnen показують ввічливе звернення.', 'Аудіювання') },
+    listening: { script: 'Guten Tag, Frau Müller. Wie geht es Ihnen?', translation: 'Добрий день, пані Мюллер. Як у Вас справи?', question: cefrContext('listening', '', 'Wie ist die Anrede?', ['Formal.', 'Sehr informell.', 'Keine Anrede.'], 'Formal.', 'Форма Frau Müller і Ihnen показують ввічливе звернення.', 'Аудіювання') },
     assignment: 'Напишіть два мінідіалоги: офіційний ранок і неформальне прощання.',
     practice: {
-      easy: [cefrChoice('Оберіть офіційне привітання вдень.', ['Guten Tag', 'Tschüss', 'Bitte'], 'Guten Tag', 'Guten Tag використовується вдень.', '', 'Лексика'), cefrInput('Доповніть: Wie geht es ___?', 'dir', 'Для знайомого du використовують dir.', '', 'Речення'), cefrChoice('Що означає Tschüss?', ['бувай', 'дякую', 'будь ласка'], 'бувай', 'Tschüss — неформальне прощання.', '', 'Лексика')],
-      medium: [cefrChoice('Оберіть ввічливу форму.', ['Wie geht es Ihnen?', 'Wie geht es du?', 'Wie gehen Sie?'], 'Wie geht es Ihnen?', 'Для Sie — Ihnen.', '', 'Формальне мовлення'), cefrInput('Доповніть: ___ Morgen!', 'Guten', 'Годинна привітання починається із Guten.', '', 'Лексика'), cefrChoice('Яка фраза найкраща для вечора?', ['Guten Abend', 'Guten Morgen', 'Guten Tag'], 'Guten Abend', 'Guten Abend — ввечері.', '', 'Лексика')],
-      hard: [cefrInput('Перекладіть ввічливо: «Добрий день, пане Кляйн. Як у Вас справи?»', 'Guten Tag, Herr Klein. Wie geht es Ihnen?', 'Використайте Herr і Ihnen.', '', 'Речення'), cefrChoice('Оберіть завершення офіційного листа на рівні знайомства.', ['Auf Wiedersehen', 'Tschüss', 'Bis gleich'], 'Auf Wiedersehen', 'Auf Wiedersehen — офіційне прощання.', '', 'Реєстр'), cefrInput('Доповніть: Bis ___!', 'morgen', 'Bis morgen — до завтра.', '', 'Лексика')]
+      easy: [cefrChoice('Оберіть офіційне привітання вдень.', ['Guten Tag', 'Tschüss', 'Bitte'], 'Guten Tag', 'Guten Tag використовується вдень.', '', 'Лексика'), cefrInput('Зверніться до друга: Wie geht es ___?', 'dir', 'Для знайомого du використовують dir.', '', 'Речення'), cefrChoice('Що означає Tschüss?', ['бувай', 'дякую', 'будь ласка'], 'бувай', 'Tschüss — неформальне прощання.', '', 'Лексика')],
+      medium: [cefrChoice('Оберіть ввічливу форму.', ['Wie geht es Ihnen?', 'Wie geht es du?', 'Wie gehen Sie?'], 'Wie geht es Ihnen?', 'Для Sie — Ihnen.', '', 'Формальне мовлення'), cefrInput('Доповніть: ___ Morgen!', 'Guten', 'Ранкове привітання починається зі слова Guten.', '', 'Лексика'), cefrChoice('Яка фраза найкраща для вечора?', ['Guten Abend', 'Guten Morgen', 'Guten Tag'], 'Guten Abend', 'Guten Abend — ввечері.', '', 'Лексика')],
+      hard: [cefrInput('Перекладіть ввічливо: «Добрий день, пане Кляйн. Як у Вас справи?»', 'Guten Tag, Herr Klein. Wie geht es Ihnen?', 'Використайте Herr і Ihnen.', '', 'Речення'), cefrChoice('Як попрощатися після офіційної зустрічі?', ['Auf Wiedersehen', 'Tschüss', 'Bis gleich'], 'Auf Wiedersehen', 'Auf Wiedersehen — офіційне прощання.', '', 'Реєстр'), cefrInput('До завтра! Bis ___!', 'morgen', 'Bis morgen — до завтра.', '', 'Лексика')]
     }
   }),
   createAdditionalUnit({
     id: 'a0-alphabet',
-    title: 'Алфавіт, літери та акценти',
+    title: 'Німецька абетка й умлаути',
     focus: 'Розпізнавати німецький алфавіт і особливі літери.',
-    lesson: 'Німецький алфавіт має ä, ö, ü та ß. Літеру ß вимовляють як довге s у багатьох стандартних словах.',
-    grammar: 'Вимову ß і umlaut слід учити разом із словом, а не як окрему абстракцію.',
+    lesson: 'Німецька абетка має 26 основних літер. Додатково вживають три літери з умлаутом (ä, ö, ü) та ß (Eszett). Після довгої голосної або дифтонга глухий [s] часто записують як ß: Straße, heiß.',
+    grammar: 'Для ü вимов [і], округливши губи, а для ö так само округли губи під час вимови [е]. Порівняй: Mutter — Mütter, schon — schön.',
     examples: [{ de: 'Äpfel, Öl, Müller, Straße.', ua: 'Яблука, олія, Мюллер, вулиця.' }, { de: 'Ich brauche Brot und Milch.', ua: 'Мені потрібні хліб і молоко.' }],
     vocabulary: [['Äpfel', 'яблука'], ['Öl', 'олія'], ['über', 'над/через'], ['die Straße', 'вулиця'], ['heißen', 'називатися']],
-    reading: { text: 'Das Wort Straße hat ein ß. Müller schreibt seinen Namen mit ü.', translation: 'Слово Straße містить ß. Мюллер пише своє ім’я з ü.', question: cefrContext('reading', '', 'Welche besondere Buchstabengruppe steht in Müller?', ['ü', 'ä', 'ß'], 'ü', 'Müller пишеться через ü.', 'Читання') },
+    reading: { text: 'Das Wort Straße hat ein ß. Müller schreibt seinen Namen mit ü.', translation: 'Слово Straße містить ß. Мюллер пише своє ім’я з ü.', question: cefrContext('reading', '', 'Welcher Umlaut steht in Müller?', ['ü', 'ä', 'ß'], 'ü', 'Müller пишеться через ü.', 'Читання') },
     listening: { script: 'Bitte buchstabieren Sie Ihren Namen: Müller.', translation: 'Будь ласка, назвіть своє ім’я по буквах: Мюллер.', question: cefrContext('listening', '', 'Welcher Buchstabe ist besonders?', ['ü', 'ß', 'ch'], 'ü', 'Ви почули Müller з umlaut ü.', 'Аудіювання') },
     assignment: 'Напишіть п’ять німецьких слів, які містять ä, ö, ü або ß.',
     practice: {
-      easy: [cefrChoice('Яка літара є в Straße?', ['ß', 'ä', 'ö'], 'ß', 'Straße містить ÿ?', 'Не плутайте з ß.', 'Алфавіт'), cefrInput('Доповніть: __pfel', 'Ä', 'Äpfel починається з Ä.', '', 'Алфавіт'), cefrChoice('Що означає ü у Müller?', ['umlaut-голосний', 'ß-літера', 'відсутність голосного'], 'umlaut-голосний', 'ü позначає umlaut u.', '', 'Вимова')],
+      easy: [cefrChoice('Яка літера є в Straße?', ['ß', 'ä', 'ö'], 'ß', 'Після довгого a у Straße пишемо ß.', 'Цю літеру називають Eszett.', 'Алфавіт'), cefrInput('Доповніть: __pfel', 'Ä', 'Äpfel починається з Ä.', '', 'Алфавіт'), cefrChoice('Що означає ü у Müller?', ['umlaut-голосний', 'ß-літера', 'відсутність голосного'], 'umlaut-голосний', 'ü позначає umlaut u.', '', 'Вимова')],
       medium: [cefrChoice('Яке слово написане правильно?', ['schön', 'schonä', 'scheon'], 'schön', 'Schön має ö.', '', 'Орфографія'), cefrInput('Доповніть німецьке слово: die Stra___', 'ße', 'Straße пишеться з ß.', '', 'Орфографія'), cefrChoice('Який звук не є окремою буквою алфавітного ряду?', ['ei', 'M', 'ü'], 'ei', 'Ei є буквосполученням.', '', 'Алфавіт')],
-      hard: [cefrInput('Складіть слово «Мюллер» німецькою.', 'Müller', 'Потрібне ü.', '', 'Написання'), cefrChoice('Оберіть правильне речення.', ['Ich heiße Müller.', 'Ich heiße Mül ler.', 'Ich heiße Mullér.'], 'Ich heiße Müller.', 'Літера ü не замінюється на ue в цьому імені.', '', 'Речення'), cefrInput('Доповніть: ich heiße ___ (Гретель німецькою написанням?).', 'Gretel', 'Gretel — просте німецьке ім’я без umlaut.', '', 'Ім’я')]
+      hard: [cefrInput('Складіть слово «Мюллер» німецькою.', 'Müller', 'Потрібне ü.', '', 'Написання'), cefrChoice('Оберіть правильне речення.', ['Ich heiße Müller.', 'Ich heiße Mül ler.', 'Ich heiße Mullér.'], 'Ich heiße Müller.', 'Літера ü не замінюється на ue в цьому імені.', '', 'Речення'), cefrInput('Запишіть ім’я Ґретель: Ich heiße ___.', 'Gretel', 'Gretel — просте німецьке ім’я без umlaut.', '', 'Ім’я')]
     }
   }),
   createAdditionalUnit({
@@ -603,7 +603,7 @@ CEFR_CURRICULA.A0.units.push(
     assignment: 'Запишіть 4 запитання й свої короткі відповіді: ім’я, місто, вік і мова.',
     practice: {
       easy: [cefrChoice('Яке питальне слово запитує про місце?', ['wo', 'wer', 'wie'], 'wo', 'Wo — де.', '', 'Запитання'), cefrInput('Доповніть: ___ heißt du?', 'Wie', 'Wie heißt du — як тебе звати.', '', 'Запитання'), cefrChoice('Що означає ja?', ['так', 'ні', 'хто'], 'так', 'Ja — так.', '', 'Лексика')],
-      medium: [cefrChoice('Оберіть правильне запитання.', ['Wo wohnst du?', 'Wo du wohnst?', 'Du wo wohnst?'], 'Wo wohnst du?', 'Питальне слово першим, дієслово другим.', '', 'Порядок слів'), cefrInput('Доповніть: ___ ist das?', 'Was', 'Was запитує про предмет або подію.', '', 'Запитання'), cefrChoice('Яка відповідь на Kommst du aus Wien?', ['Ja, ich komme aus Wien.', 'Nein, ich heißt Wien.', 'Wo ich Wien.'], 'Ja, ich komme aus Wien.', 'Початок ja і повна коротка відповідь.', '', 'Спілкування')],
+      medium: [cefrChoice('Оберіть правильне запитання.', ['Wo wohnst du?', 'Wo du wohnst?', 'Du wo wohnst?'], 'Wo wohnst du?', 'Питальне слово першим, дієслово другим.', '', 'Порядок слів'), cefrInput('Що це? ___ ist das?', 'Was', 'Was запитує про предмет або подію.', '', 'Запитання'), cefrChoice('Яка відповідь на Kommst du aus Wien?', ['Ja, ich komme aus Wien.', 'Nein, ich heißt Wien.', 'Wo ich Wien.'], 'Ja, ich komme aus Wien.', 'Початок ja і повна коротка відповідь.', '', 'Спілкування')],
       hard: [cefrInput('Перекладіть: «Хто ти?»', 'Wer bist du?', 'Wer — хто; sein має форму bist для du.', '', 'Запитання'), cefrChoice('Оберіть природну відповідь на Wie geht es dir?', ['Gut, danke.', 'Ich danke geht.', 'Mir geht danke gut ja.'], 'Gut, danke.', 'Коротка ввічлива відповідь.', '', 'Спілкування'), cefrInput('Складіть запитання «Де ти живеш?»', 'Wo wohnst du?', 'Wo запитує про місце.', '', 'Речення')]
     }
   })
@@ -614,8 +614,8 @@ CEFR_CURRICULA.A2.units.push(createAdditionalUnit({
   title: 'Дати, час і короткі домовленості',
   focus: 'Скласти дату, узгодити зустріч і запросити підтвердження.',
   lesson: 'Для дати називайте порядкове числівник із am: am zweiten Mai. Для годин використовують um або von … bis.',
-  grammar: 'Розділовий запит: Können wir uns am Dienstag treffen? У відповіді можно використати gern, geht leider nicht або passt mir nicht.',
-  examples: [{ de: 'Hast du am Dienstag zwischen zehn und zwölf Zeit?', ua: 'У тебе є час у вівторок між десятью й дванадцятою?' }, { de: 'Am besten treffen wir uns um neun Uhr.', ua: 'Найкраще зустрітися о дев’ятій.' }],
+  grammar: 'Розділовий запит: Können wir uns am Dienstag treffen? У відповіді можна використати gern, geht leider nicht або passt mir nicht.',
+  examples: [{ de: 'Hast du am Dienstag zwischen zehn und zwölf Zeit?', ua: 'У тебе є час у вівторок між десятою й дванадцятою?' }, { de: 'Am besten treffen wir uns um neun Uhr.', ua: 'Найкраще зустрітися о дев’ятій.' }],
   vocabulary: [['der Termin', 'зустріч'], ['verschieben', 'переносити'], ['bestätigen', 'підтверджувати'], ['verfügbar', 'доступний'], ['zwischen', 'між']],
   reading: { text: 'Nora bittet Paul um einen Termin am dritten Mai. Paul kann von zehn bis zwölf Uhr. Nora bestätigt die Zeit per Nachricht.', translation: 'Нора просить Пола про зустріч третього травня. Пол може з десяти до дванадцятої. Нора підтверджує час повідомленням.', question: cefrContext('reading', '', 'Wann kann Paul?', ['Von zehn bis zwölf Uhr.', 'Am Abend.', 'Am Montag.'], 'Von zehn bis zwölf Uhr.', 'У тексті прямо названо відрізок часу.', 'Читання') },
   listening: { script: 'Passt Ihnen Dienstag um elf Uhr? Ich habe von zehn bis zwölf Zeit.', translation: 'Вам підходить вівторок о одинадцятій? Я маю час із десяти до дванадцятої.', question: cefrContext('listening', '', 'Wann wird die Zeit vorgeschlagen?', ['Dienstag um elf Uhr.', 'Dienstag um acht Uhr.', 'Montag um elf Uhr.'], 'Dienstag um elf Uhr.', 'Ви почули Dienstag um elf Uhr.', 'Аудіювання') },

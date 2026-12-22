@@ -1,0 +1,2662 @@
+{
+  "name": "DeutschLernen",
+  "version": "2.0.0",
+  "base": "assets/dl-v2/",
+  "groups": {
+    "mascot": "Панда",
+    "motion": "Анимации",
+    "scenes": "Диалоги",
+    "cards": "Словарь",
+    "grammar": "Грамматика",
+    "levels": "Уровни",
+    "hero": "Фоны",
+    "icons": "Иконки",
+    "badges": "Медали",
+    "brand": "Логотипы",
+    "sounds": "Звуки",
+    "content": "Данные",
+    "fonts": "Шрифты",
+    "themes": "Темы",
+    "widgets": "Озвучка"
+  },
+  "entries": [
+    {
+      "path": "mascot/graduate.png",
+      "group": "mascot",
+      "id": "mascot/graduate",
+      "format": "png",
+      "title": "Рівень пройдено",
+      "bytes": 224155,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/graduate.webp",
+      "group": "mascot",
+      "id": "mascot/graduate",
+      "format": "webp",
+      "title": "Рівень пройдено",
+      "bytes": 33906,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/journey.png",
+      "group": "mascot",
+      "id": "mascot/journey",
+      "format": "png",
+      "title": "Початок курсу",
+      "bytes": 229688,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/journey.webp",
+      "group": "mascot",
+      "id": "mascot/journey",
+      "format": "webp",
+      "title": "Початок курсу",
+      "bytes": 34370,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/joy.png",
+      "group": "mascot",
+      "id": "mascot/joy",
+      "format": "png",
+      "title": "Правильна відповідь",
+      "bytes": 206111,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/joy.webp",
+      "group": "mascot",
+      "id": "mascot/joy",
+      "format": "webp",
+      "title": "Правильна відповідь",
+      "bytes": 34948,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/laptop.png",
+      "group": "mascot",
+      "id": "mascot/laptop",
+      "format": "png",
+      "title": "Вступний тест",
+      "bytes": 231551,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/laptop.webp",
+      "group": "mascot",
+      "id": "mascot/laptop",
+      "format": "webp",
+      "title": "Вступний тест",
+      "bytes": 31392,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/listening.png",
+      "group": "mascot",
+      "id": "mascot/listening",
+      "format": "png",
+      "title": "Аудіювання",
+      "bytes": 229845,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/listening.webp",
+      "group": "mascot",
+      "id": "mascot/listening",
+      "format": "webp",
+      "title": "Аудіювання",
+      "bytes": 34440,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/market.png",
+      "group": "mascot",
+      "id": "mascot/market",
+      "format": "png",
+      "title": "Покупки",
+      "bytes": 252757,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/market.webp",
+      "group": "mascot",
+      "id": "mascot/market",
+      "format": "webp",
+      "title": "Покупки",
+      "bytes": 37736,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/phone.png",
+      "group": "mascot",
+      "id": "mascot/phone",
+      "format": "png",
+      "title": "Навчання з телефона",
+      "bytes": 226546,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/phone.webp",
+      "group": "mascot",
+      "id": "mascot/phone",
+      "format": "webp",
+      "title": "Навчання з телефона",
+      "bytes": 32586,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/reading.png",
+      "group": "mascot",
+      "id": "mascot/reading",
+      "format": "png",
+      "title": "Читання",
+      "bytes": 246996,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/reading.webp",
+      "group": "mascot",
+      "id": "mascot/reading",
+      "format": "webp",
+      "title": "Читання",
+      "bytes": 32566,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/rest.png",
+      "group": "mascot",
+      "id": "mascot/rest",
+      "format": "png",
+      "title": "Перерва",
+      "bytes": 237113,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/rest.webp",
+      "group": "mascot",
+      "id": "mascot/rest",
+      "format": "webp",
+      "title": "Перерва",
+      "bytes": 39136,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/search.png",
+      "group": "mascot",
+      "id": "mascot/search",
+      "format": "png",
+      "title": "Пошук у словнику",
+      "bytes": 224194,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/search.webp",
+      "group": "mascot",
+      "id": "mascot/search",
+      "format": "webp",
+      "title": "Пошук у словнику",
+      "bytes": 33148,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/speaking.png",
+      "group": "mascot",
+      "id": "mascot/speaking",
+      "format": "png",
+      "title": "Вимова",
+      "bytes": 200709,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/speaking.webp",
+      "group": "mascot",
+      "id": "mascot/speaking",
+      "format": "webp",
+      "title": "Вимова",
+      "bytes": 29354,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/support.png",
+      "group": "mascot",
+      "id": "mascot/support",
+      "format": "png",
+      "title": "Ще одна спроба",
+      "bytes": 228097,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/support.webp",
+      "group": "mascot",
+      "id": "mascot/support",
+      "format": "webp",
+      "title": "Ще одна спроба",
+      "bytes": 30028,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/teacher.png",
+      "group": "mascot",
+      "id": "mascot/teacher",
+      "format": "png",
+      "title": "Граматика",
+      "bytes": 218792,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/teacher.webp",
+      "group": "mascot",
+      "id": "mascot/teacher",
+      "format": "webp",
+      "title": "Граматика",
+      "bytes": 33582,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/thinking.png",
+      "group": "mascot",
+      "id": "mascot/thinking",
+      "format": "png",
+      "title": "Підказка",
+      "bytes": 176885,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/thinking.webp",
+      "group": "mascot",
+      "id": "mascot/thinking",
+      "format": "webp",
+      "title": "Підказка",
+      "bytes": 28304,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/timer.png",
+      "group": "mascot",
+      "id": "mascot/timer",
+      "format": "png",
+      "title": "Час іспиту",
+      "bytes": 239616,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/timer.webp",
+      "group": "mascot",
+      "id": "mascot/timer",
+      "format": "webp",
+      "title": "Час іспиту",
+      "bytes": 34972,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/trophy.png",
+      "group": "mascot",
+      "id": "mascot/trophy",
+      "format": "png",
+      "title": "Урок завершено",
+      "bytes": 236431,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/trophy.webp",
+      "group": "mascot",
+      "id": "mascot/trophy",
+      "format": "webp",
+      "title": "Урок завершено",
+      "bytes": 36238,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/welcome.png",
+      "group": "mascot",
+      "id": "mascot/welcome",
+      "format": "png",
+      "title": "Вітання",
+      "bytes": 207453,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/welcome.webp",
+      "group": "mascot",
+      "id": "mascot/welcome",
+      "format": "webp",
+      "title": "Вітання",
+      "bytes": 30084,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/writing.png",
+      "group": "mascot",
+      "id": "mascot/writing",
+      "format": "png",
+      "title": "Письмо",
+      "bytes": 234852,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "mascot/writing.webp",
+      "group": "mascot",
+      "id": "mascot/writing",
+      "format": "webp",
+      "title": "Письмо",
+      "bytes": 30282,
+      "width": 416,
+      "height": 416
+    },
+    {
+      "path": "motion/panda-joy.gif",
+      "group": "motion",
+      "id": "motion/panda-joy",
+      "format": "gif",
+      "title": "Правильна відповідь",
+      "bytes": 264603,
+      "width": 416,
+      "height": 416,
+      "frames": 9
+    },
+    {
+      "path": "motion/panda-listening.gif",
+      "group": "motion",
+      "id": "motion/panda-listening",
+      "format": "gif",
+      "title": "Аудіювання",
+      "bytes": 347019,
+      "width": 416,
+      "height": 416,
+      "frames": 9
+    },
+    {
+      "path": "motion/panda-loading.gif",
+      "group": "motion",
+      "id": "motion/panda-loading",
+      "format": "gif",
+      "title": "Вітання",
+      "bytes": 330615,
+      "width": 416,
+      "height": 416,
+      "frames": 9
+    },
+    {
+      "path": "motion/panda-speaking.gif",
+      "group": "motion",
+      "id": "motion/panda-speaking",
+      "format": "gif",
+      "title": "Вимова",
+      "bytes": 303949,
+      "width": 416,
+      "height": 416,
+      "frames": 9
+    },
+    {
+      "path": "scenes/apartment.webp",
+      "group": "scenes",
+      "id": "scenes/apartment",
+      "format": "webp",
+      "title": "Die Wohnungsbesichtigung",
+      "bytes": 59948,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/bakery.webp",
+      "group": "scenes",
+      "id": "scenes/bakery",
+      "format": "webp",
+      "title": "In der Bäckerei",
+      "bytes": 68698,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/bus.webp",
+      "group": "scenes",
+      "id": "scenes/bus",
+      "format": "webp",
+      "title": "An der Haltestelle",
+      "bytes": 65094,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/cafe.webp",
+      "group": "scenes",
+      "id": "scenes/cafe",
+      "format": "webp",
+      "title": "Im Café",
+      "bytes": 67594,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/course.webp",
+      "group": "scenes",
+      "id": "scenes/course",
+      "format": "webp",
+      "title": "Wir lernen Deutsch",
+      "bytes": 50544,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/debate.webp",
+      "group": "scenes",
+      "id": "scenes/debate",
+      "format": "webp",
+      "title": "Eine These hinterfragen",
+      "bytes": 48794,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/directions.webp",
+      "group": "scenes",
+      "id": "scenes/directions",
+      "format": "webp",
+      "title": "Nach dem Weg fragen",
+      "bytes": 60582,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/doctor.webp",
+      "group": "scenes",
+      "id": "scenes/doctor",
+      "format": "webp",
+      "title": "In der Praxis",
+      "bytes": 49186,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/energy.webp",
+      "group": "scenes",
+      "id": "scenes/energy",
+      "format": "webp",
+      "title": "Energie vor Ort",
+      "bytes": 77602,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/interview.webp",
+      "group": "scenes",
+      "id": "scenes/interview",
+      "format": "webp",
+      "title": "Im Vorstellungsgespräch",
+      "bytes": 49594,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/library.webp",
+      "group": "scenes",
+      "id": "scenes/library",
+      "format": "webp",
+      "title": "In der Bibliothek",
+      "bytes": 59276,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/pharmacy.webp",
+      "group": "scenes",
+      "id": "scenes/pharmacy",
+      "format": "webp",
+      "title": "In der Apotheke",
+      "bytes": 49248,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/post.webp",
+      "group": "scenes",
+      "id": "scenes/post",
+      "format": "webp",
+      "title": "Ein Paket verschicken",
+      "bytes": 39636,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/project.webp",
+      "group": "scenes",
+      "id": "scenes/project",
+      "format": "webp",
+      "title": "Ein Projekt planen",
+      "bytes": 59362,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/rain.webp",
+      "group": "scenes",
+      "id": "scenes/rain",
+      "format": "webp",
+      "title": "Ein Regentag",
+      "bytes": 72342,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/station.webp",
+      "group": "scenes",
+      "id": "scenes/station",
+      "format": "webp",
+      "title": "Am Bahnhof",
+      "bytes": 68412,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/supermarket.webp",
+      "group": "scenes",
+      "id": "scenes/supermarket",
+      "format": "webp",
+      "title": "Im Supermarkt",
+      "bytes": 69122,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "scenes/town-hall.webp",
+      "group": "scenes",
+      "id": "scenes/town-hall",
+      "format": "webp",
+      "title": "Einen Termin verschieben",
+      "bytes": 71888,
+      "width": 495,
+      "height": 330
+    },
+    {
+      "path": "cards/alarm.webp",
+      "group": "cards",
+      "id": "cards/alarm",
+      "format": "webp",
+      "title": "der Wecker",
+      "bytes": 29264,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/apple.webp",
+      "group": "cards",
+      "id": "cards/apple",
+      "format": "webp",
+      "title": "der Apfel",
+      "bytes": 27622,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/backpack.webp",
+      "group": "cards",
+      "id": "cards/backpack",
+      "format": "webp",
+      "title": "der Rucksack",
+      "bytes": 30502,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/banana.webp",
+      "group": "cards",
+      "id": "cards/banana",
+      "format": "webp",
+      "title": "die Banane",
+      "bytes": 17644,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/bank-card.webp",
+      "group": "cards",
+      "id": "cards/bank-card",
+      "format": "webp",
+      "title": "die Bankkarte",
+      "bytes": 20524,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/basket.webp",
+      "group": "cards",
+      "id": "cards/basket",
+      "format": "webp",
+      "title": "der Einkaufskorb",
+      "bytes": 32100,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/bed.webp",
+      "group": "cards",
+      "id": "cards/bed",
+      "format": "webp",
+      "title": "das Bett",
+      "bytes": 25618,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/bike.webp",
+      "group": "cards",
+      "id": "cards/bike",
+      "format": "webp",
+      "title": "das Fahrrad",
+      "bytes": 37016,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/book.webp",
+      "group": "cards",
+      "id": "cards/book",
+      "format": "webp",
+      "title": "das Buch",
+      "bytes": 24164,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/bread.webp",
+      "group": "cards",
+      "id": "cards/bread",
+      "format": "webp",
+      "title": "das Brot",
+      "bytes": 27806,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/bus.webp",
+      "group": "cards",
+      "id": "cards/bus",
+      "format": "webp",
+      "title": "der Bus",
+      "bytes": 24942,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/camera.webp",
+      "group": "cards",
+      "id": "cards/camera",
+      "format": "webp",
+      "title": "die Kamera",
+      "bytes": 30746,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/car.webp",
+      "group": "cards",
+      "id": "cards/car",
+      "format": "webp",
+      "title": "das Auto",
+      "bytes": 24488,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/carrot.webp",
+      "group": "cards",
+      "id": "cards/carrot",
+      "format": "webp",
+      "title": "die Karotte",
+      "bytes": 30900,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/cart.webp",
+      "group": "cards",
+      "id": "cards/cart",
+      "format": "webp",
+      "title": "der Einkaufswagen",
+      "bytes": 44748,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/chair.webp",
+      "group": "cards",
+      "id": "cards/chair",
+      "format": "webp",
+      "title": "der Stuhl",
+      "bytes": 25540,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/cheese.webp",
+      "group": "cards",
+      "id": "cards/cheese",
+      "format": "webp",
+      "title": "der Käse",
+      "bytes": 20124,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/chicken.webp",
+      "group": "cards",
+      "id": "cards/chicken",
+      "format": "webp",
+      "title": "das Hähnchen",
+      "bytes": 30744,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/cloud.webp",
+      "group": "cards",
+      "id": "cards/cloud",
+      "format": "webp",
+      "title": "die Wolke",
+      "bytes": 20084,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/coffee.webp",
+      "group": "cards",
+      "id": "cards/coffee",
+      "format": "webp",
+      "title": "der Kaffee",
+      "bytes": 24580,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/cucumber.webp",
+      "group": "cards",
+      "id": "cards/cucumber",
+      "format": "webp",
+      "title": "die Gurke",
+      "bytes": 22964,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/door.webp",
+      "group": "cards",
+      "id": "cards/door",
+      "format": "webp",
+      "title": "die Tür",
+      "bytes": 17298,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/egg.webp",
+      "group": "cards",
+      "id": "cards/egg",
+      "format": "webp",
+      "title": "das Ei",
+      "bytes": 20242,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/fish.webp",
+      "group": "cards",
+      "id": "cards/fish",
+      "format": "webp",
+      "title": "der Fisch",
+      "bytes": 21008,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/hat.webp",
+      "group": "cards",
+      "id": "cards/hat",
+      "format": "webp",
+      "title": "die Mütze",
+      "bytes": 31748,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/house.webp",
+      "group": "cards",
+      "id": "cards/house",
+      "format": "webp",
+      "title": "das Haus",
+      "bytes": 26962,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/jacket.webp",
+      "group": "cards",
+      "id": "cards/jacket",
+      "format": "webp",
+      "title": "die Jacke",
+      "bytes": 30644,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/jeans.webp",
+      "group": "cards",
+      "id": "cards/jeans",
+      "format": "webp",
+      "title": "die Jeans",
+      "bytes": 27952,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/key.webp",
+      "group": "cards",
+      "id": "cards/key",
+      "format": "webp",
+      "title": "der Schlüssel",
+      "bytes": 24588,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/lamp.webp",
+      "group": "cards",
+      "id": "cards/lamp",
+      "format": "webp",
+      "title": "die Lampe",
+      "bytes": 22308,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/map.webp",
+      "group": "cards",
+      "id": "cards/map",
+      "format": "webp",
+      "title": "die Landkarte",
+      "bytes": 33370,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/milk.webp",
+      "group": "cards",
+      "id": "cards/milk",
+      "format": "webp",
+      "title": "die Milch",
+      "bytes": 19242,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/onion.webp",
+      "group": "cards",
+      "id": "cards/onion",
+      "format": "webp",
+      "title": "die Zwiebel",
+      "bytes": 26016,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/orange.webp",
+      "group": "cards",
+      "id": "cards/orange",
+      "format": "webp",
+      "title": "die Orange",
+      "bytes": 28374,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/pear.webp",
+      "group": "cards",
+      "id": "cards/pear",
+      "format": "webp",
+      "title": "die Birne",
+      "bytes": 25716,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/pencil.webp",
+      "group": "cards",
+      "id": "cards/pencil",
+      "format": "webp",
+      "title": "der Bleistift",
+      "bytes": 14186,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/phone.webp",
+      "group": "cards",
+      "id": "cards/phone",
+      "format": "webp",
+      "title": "das Handy",
+      "bytes": 20864,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/plane.webp",
+      "group": "cards",
+      "id": "cards/plane",
+      "format": "webp",
+      "title": "das Flugzeug",
+      "bytes": 20540,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/plant.webp",
+      "group": "cards",
+      "id": "cards/plant",
+      "format": "webp",
+      "title": "die Pflanze",
+      "bytes": 35714,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/plate.webp",
+      "group": "cards",
+      "id": "cards/plate",
+      "format": "webp",
+      "title": "der Teller",
+      "bytes": 21458,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/pot.webp",
+      "group": "cards",
+      "id": "cards/pot",
+      "format": "webp",
+      "title": "der Topf",
+      "bytes": 19512,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/potato.webp",
+      "group": "cards",
+      "id": "cards/potato",
+      "format": "webp",
+      "title": "die Kartoffel",
+      "bytes": 23242,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/pretzel.webp",
+      "group": "cards",
+      "id": "cards/pretzel",
+      "format": "webp",
+      "title": "die Brezel",
+      "bytes": 32758,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/rainbow.webp",
+      "group": "cards",
+      "id": "cards/rainbow",
+      "format": "webp",
+      "title": "der Regenbogen",
+      "bytes": 20454,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/receipt.webp",
+      "group": "cards",
+      "id": "cards/receipt",
+      "format": "webp",
+      "title": "der Kassenbon",
+      "bytes": 18244,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/scarf.webp",
+      "group": "cards",
+      "id": "cards/scarf",
+      "format": "webp",
+      "title": "der Schal",
+      "bytes": 34870,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/shoe.webp",
+      "group": "cards",
+      "id": "cards/shoe",
+      "format": "webp",
+      "title": "der Schuh",
+      "bytes": 22198,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/snowflake.webp",
+      "group": "cards",
+      "id": "cards/snowflake",
+      "format": "webp",
+      "title": "die Schneeflocke",
+      "bytes": 34104,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/sofa.webp",
+      "group": "cards",
+      "id": "cards/sofa",
+      "format": "webp",
+      "title": "das Sofa",
+      "bytes": 19216,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/soup.webp",
+      "group": "cards",
+      "id": "cards/soup",
+      "format": "webp",
+      "title": "die Suppe",
+      "bytes": 27920,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/spoon.webp",
+      "group": "cards",
+      "id": "cards/spoon",
+      "format": "webp",
+      "title": "der Löffel",
+      "bytes": 12576,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/strawberry.webp",
+      "group": "cards",
+      "id": "cards/strawberry",
+      "format": "webp",
+      "title": "die Erdbeere",
+      "bytes": 27850,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/suitcase.webp",
+      "group": "cards",
+      "id": "cards/suitcase",
+      "format": "webp",
+      "title": "der Koffer",
+      "bytes": 21438,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/sun.webp",
+      "group": "cards",
+      "id": "cards/sun",
+      "format": "webp",
+      "title": "die Sonne",
+      "bytes": 30184,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/table.webp",
+      "group": "cards",
+      "id": "cards/table",
+      "format": "webp",
+      "title": "der Tisch",
+      "bytes": 24586,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/teapot.webp",
+      "group": "cards",
+      "id": "cards/teapot",
+      "format": "webp",
+      "title": "die Teekanne",
+      "bytes": 22884,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/tomato.webp",
+      "group": "cards",
+      "id": "cards/tomato",
+      "format": "webp",
+      "title": "die Tomate",
+      "bytes": 26958,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/train.webp",
+      "group": "cards",
+      "id": "cards/train",
+      "format": "webp",
+      "title": "der Zug",
+      "bytes": 23912,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/umbrella.webp",
+      "group": "cards",
+      "id": "cards/umbrella",
+      "format": "webp",
+      "title": "der Regenschirm",
+      "bytes": 19826,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/vacuum.webp",
+      "group": "cards",
+      "id": "cards/vacuum",
+      "format": "webp",
+      "title": "der Staubsauger",
+      "bytes": 19798,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/wallet.webp",
+      "group": "cards",
+      "id": "cards/wallet",
+      "format": "webp",
+      "title": "der Geldbeutel",
+      "bytes": 28232,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/washer.webp",
+      "group": "cards",
+      "id": "cards/washer",
+      "format": "webp",
+      "title": "die Waschmaschine",
+      "bytes": 24456,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/water.webp",
+      "group": "cards",
+      "id": "cards/water",
+      "format": "webp",
+      "title": "das Wasser",
+      "bytes": 23606,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "cards/window.webp",
+      "group": "cards",
+      "id": "cards/window",
+      "format": "webp",
+      "title": "das Fenster",
+      "bytes": 22176,
+      "width": 288,
+      "height": 288
+    },
+    {
+      "path": "grammar/an.svg",
+      "group": "grammar",
+      "id": "grammar/an",
+      "format": "svg",
+      "title": "an",
+      "bytes": 534,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/auf.svg",
+      "group": "grammar",
+      "id": "grammar/auf",
+      "format": "svg",
+      "title": "auf",
+      "bytes": 571,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/hinter.svg",
+      "group": "grammar",
+      "id": "grammar/hinter",
+      "format": "svg",
+      "title": "hinter",
+      "bytes": 571,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/in.svg",
+      "group": "grammar",
+      "id": "grammar/in",
+      "format": "svg",
+      "title": "in",
+      "bytes": 630,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/neben.svg",
+      "group": "grammar",
+      "id": "grammar/neben",
+      "format": "svg",
+      "title": "neben",
+      "bytes": 572,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/time-0100.svg",
+      "group": "grammar",
+      "id": "grammar/time-0100",
+      "format": "svg",
+      "title": "01:00",
+      "bytes": 9012,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0205.svg",
+      "group": "grammar",
+      "id": "grammar/time-0205",
+      "format": "svg",
+      "title": "02:05",
+      "bytes": 9015,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0310.svg",
+      "group": "grammar",
+      "id": "grammar/time-0310",
+      "format": "svg",
+      "title": "03:10",
+      "bytes": 9013,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0415.svg",
+      "group": "grammar",
+      "id": "grammar/time-0415",
+      "format": "svg",
+      "title": "04:15",
+      "bytes": 9016,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0520.svg",
+      "group": "grammar",
+      "id": "grammar/time-0520",
+      "format": "svg",
+      "title": "05:20",
+      "bytes": 9015,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0625.svg",
+      "group": "grammar",
+      "id": "grammar/time-0625",
+      "format": "svg",
+      "title": "06:25",
+      "bytes": 9017,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0730.svg",
+      "group": "grammar",
+      "id": "grammar/time-0730",
+      "format": "svg",
+      "title": "07:30",
+      "bytes": 9015,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0835.svg",
+      "group": "grammar",
+      "id": "grammar/time-0835",
+      "format": "svg",
+      "title": "08:35",
+      "bytes": 9017,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-0940.svg",
+      "group": "grammar",
+      "id": "grammar/time-0940",
+      "format": "svg",
+      "title": "09:40",
+      "bytes": 9015,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-1045.svg",
+      "group": "grammar",
+      "id": "grammar/time-1045",
+      "format": "svg",
+      "title": "10:45",
+      "bytes": 9017,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-1150.svg",
+      "group": "grammar",
+      "id": "grammar/time-1150",
+      "format": "svg",
+      "title": "11:50",
+      "bytes": 9015,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/time-1255.svg",
+      "group": "grammar",
+      "id": "grammar/time-1255",
+      "format": "svg",
+      "title": "12:55",
+      "bytes": 9017,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "grammar/unter.svg",
+      "group": "grammar",
+      "id": "grammar/unter",
+      "format": "svg",
+      "title": "unter",
+      "bytes": 470,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/vor.svg",
+      "group": "grammar",
+      "id": "grammar/vor",
+      "format": "svg",
+      "title": "vor",
+      "bytes": 571,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/zwischen.svg",
+      "group": "grammar",
+      "id": "grammar/zwischen",
+      "format": "svg",
+      "title": "zwischen",
+      "bytes": 804,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "grammar/über.svg",
+      "group": "grammar",
+      "id": "grammar/über",
+      "format": "svg",
+      "title": "über",
+      "bytes": 571,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "path": "levels/a0-village.webp",
+      "group": "levels",
+      "id": "levels/a0-village",
+      "format": "webp",
+      "title": "A0 · Das Dorf",
+      "bytes": 113842,
+      "width": 606,
+      "height": 404
+    },
+    {
+      "path": "levels/a1-koeln.webp",
+      "group": "levels",
+      "id": "levels/a1-koeln",
+      "format": "webp",
+      "title": "A1 · Köln",
+      "bytes": 94264,
+      "width": 606,
+      "height": 404
+    },
+    {
+      "path": "levels/a2-hamburg.webp",
+      "group": "levels",
+      "id": "levels/a2-hamburg",
+      "format": "webp",
+      "title": "A2 · Hamburg",
+      "bytes": 98826,
+      "width": 606,
+      "height": 404
+    },
+    {
+      "path": "levels/b1-berlin.webp",
+      "group": "levels",
+      "id": "levels/b1-berlin",
+      "format": "webp",
+      "title": "B1 · Berlin",
+      "bytes": 82062,
+      "width": 606,
+      "height": 404
+    },
+    {
+      "path": "levels/b2-alps.webp",
+      "group": "levels",
+      "id": "levels/b2-alps",
+      "format": "webp",
+      "title": "B2 · Die Alpen",
+      "bytes": 98020,
+      "width": 606,
+      "height": 404
+    },
+    {
+      "path": "levels/c1-frankfurt.webp",
+      "group": "levels",
+      "id": "levels/c1-frankfurt",
+      "format": "webp",
+      "title": "C1 · Frankfurt am Main",
+      "bytes": 91336,
+      "width": 606,
+      "height": 404
+    },
+    {
+      "path": "hero/rhine-mobile.webp",
+      "group": "hero",
+      "id": "hero/rhine-mobile",
+      "format": "webp",
+      "title": "rhine mobile",
+      "bytes": 217430,
+      "width": 770,
+      "height": 930
+    },
+    {
+      "path": "hero/rhine.webp",
+      "group": "hero",
+      "id": "hero/rhine",
+      "format": "webp",
+      "title": "rhine",
+      "bytes": 450330,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "icons/back.svg",
+      "group": "icons",
+      "id": "icons/back",
+      "format": "svg",
+      "title": "back",
+      "bytes": 242,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/bag.svg",
+      "group": "icons",
+      "id": "icons/bag",
+      "format": "svg",
+      "title": "bag",
+      "bytes": 256,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/basket.svg",
+      "group": "icons",
+      "id": "icons/basket",
+      "format": "svg",
+      "title": "basket",
+      "bytes": 276,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/bell.svg",
+      "group": "icons",
+      "id": "icons/bell",
+      "format": "svg",
+      "title": "bell",
+      "bytes": 273,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/bookmark.svg",
+      "group": "icons",
+      "id": "icons/bookmark",
+      "format": "svg",
+      "title": "bookmark",
+      "bytes": 258,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/calendar.svg",
+      "group": "icons",
+      "id": "icons/calendar",
+      "format": "svg",
+      "title": "calendar",
+      "bytes": 305,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/cards.svg",
+      "group": "icons",
+      "id": "icons/cards",
+      "format": "svg",
+      "title": "cards",
+      "bytes": 326,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/chart.svg",
+      "group": "icons",
+      "id": "icons/chart",
+      "format": "svg",
+      "title": "chart",
+      "bytes": 262,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/check.svg",
+      "group": "icons",
+      "id": "icons/check",
+      "format": "svg",
+      "title": "check",
+      "bytes": 232,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/clock.svg",
+      "group": "icons",
+      "id": "icons/clock",
+      "format": "svg",
+      "title": "clock",
+      "bytes": 264,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/close.svg",
+      "group": "icons",
+      "id": "icons/close",
+      "format": "svg",
+      "title": "close",
+      "bytes": 238,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/copy.svg",
+      "group": "icons",
+      "id": "icons/copy",
+      "format": "svg",
+      "title": "copy",
+      "bytes": 245,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/course.svg",
+      "group": "icons",
+      "id": "icons/course",
+      "format": "svg",
+      "title": "course",
+      "bytes": 275,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/dialog.svg",
+      "group": "icons",
+      "id": "icons/dialog",
+      "format": "svg",
+      "title": "dialog",
+      "bytes": 283,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/dictionary.svg",
+      "group": "icons",
+      "id": "icons/dictionary",
+      "format": "svg",
+      "title": "dictionary",
+      "bytes": 308,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/down.svg",
+      "group": "icons",
+      "id": "icons/down",
+      "format": "svg",
+      "title": "down",
+      "bytes": 233,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/download.svg",
+      "group": "icons",
+      "id": "icons/download",
+      "format": "svg",
+      "title": "download",
+      "bytes": 253,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/exam.svg",
+      "group": "icons",
+      "id": "icons/exam",
+      "format": "svg",
+      "title": "exam",
+      "bytes": 300,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/eye.svg",
+      "group": "icons",
+      "id": "icons/eye",
+      "format": "svg",
+      "title": "eye",
+      "bytes": 279,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/filter.svg",
+      "group": "icons",
+      "id": "icons/filter",
+      "format": "svg",
+      "title": "filter",
+      "bytes": 244,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/fire.svg",
+      "group": "icons",
+      "id": "icons/fire",
+      "format": "svg",
+      "title": "fire",
+      "bytes": 311,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/flag.svg",
+      "group": "icons",
+      "id": "icons/flag",
+      "format": "svg",
+      "title": "flag",
+      "bytes": 259,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/graduate.svg",
+      "group": "icons",
+      "id": "icons/graduate",
+      "format": "svg",
+      "title": "graduate",
+      "bytes": 270,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/grammar.svg",
+      "group": "icons",
+      "id": "icons/grammar",
+      "format": "svg",
+      "title": "grammar",
+      "bytes": 268,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/grid.svg",
+      "group": "icons",
+      "id": "icons/grid",
+      "format": "svg",
+      "title": "grid",
+      "bytes": 276,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/heart.svg",
+      "group": "icons",
+      "id": "icons/heart",
+      "format": "svg",
+      "title": "heart",
+      "bytes": 295,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/help.svg",
+      "group": "icons",
+      "id": "icons/help",
+      "format": "svg",
+      "title": "help",
+      "bytes": 298,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/hint.svg",
+      "group": "icons",
+      "id": "icons/hint",
+      "format": "svg",
+      "title": "hint",
+      "bytes": 298,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/home.svg",
+      "group": "icons",
+      "id": "icons/home",
+      "format": "svg",
+      "title": "home",
+      "bytes": 273,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/info.svg",
+      "group": "icons",
+      "id": "icons/info",
+      "format": "svg",
+      "title": "info",
+      "bytes": 270,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/keyboard.svg",
+      "group": "icons",
+      "id": "icons/keyboard",
+      "format": "svg",
+      "title": "keyboard",
+      "bytes": 304,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/list.svg",
+      "group": "icons",
+      "id": "icons/list",
+      "format": "svg",
+      "title": "list",
+      "bytes": 261,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/listen.svg",
+      "group": "icons",
+      "id": "icons/listen",
+      "format": "svg",
+      "title": "listen",
+      "bytes": 319,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/location.svg",
+      "group": "icons",
+      "id": "icons/location",
+      "format": "svg",
+      "title": "location",
+      "bytes": 296,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/lock.svg",
+      "group": "icons",
+      "id": "icons/lock",
+      "format": "svg",
+      "title": "lock",
+      "bytes": 266,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/match.svg",
+      "group": "icons",
+      "id": "icons/match",
+      "format": "svg",
+      "title": "match",
+      "bytes": 288,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/menu.svg",
+      "group": "icons",
+      "id": "icons/menu",
+      "format": "svg",
+      "title": "menu",
+      "bytes": 241,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/minus.svg",
+      "group": "icons",
+      "id": "icons/minus",
+      "format": "svg",
+      "title": "minus",
+      "bytes": 226,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/moon.svg",
+      "group": "icons",
+      "id": "icons/moon",
+      "format": "svg",
+      "title": "moon",
+      "bytes": 260,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/mute.svg",
+      "group": "icons",
+      "id": "icons/mute",
+      "format": "svg",
+      "title": "mute",
+      "bytes": 262,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/next.svg",
+      "group": "icons",
+      "id": "icons/next",
+      "format": "svg",
+      "title": "next",
+      "bytes": 239,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/offline.svg",
+      "group": "icons",
+      "id": "icons/offline",
+      "format": "svg",
+      "title": "offline",
+      "bytes": 310,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/path.svg",
+      "group": "icons",
+      "id": "icons/path",
+      "format": "svg",
+      "title": "path",
+      "bytes": 309,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/pause.svg",
+      "group": "icons",
+      "id": "icons/pause",
+      "format": "svg",
+      "title": "pause",
+      "bytes": 245,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/play.svg",
+      "group": "icons",
+      "id": "icons/play",
+      "format": "svg",
+      "title": "play",
+      "bytes": 234,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/plus.svg",
+      "group": "icons",
+      "id": "icons/plus",
+      "format": "svg",
+      "title": "plus",
+      "bytes": 234,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/profile.svg",
+      "group": "icons",
+      "id": "icons/profile",
+      "format": "svg",
+      "title": "profile",
+      "bytes": 272,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/read.svg",
+      "group": "icons",
+      "id": "icons/read",
+      "format": "svg",
+      "title": "read",
+      "bytes": 292,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/repeat.svg",
+      "group": "icons",
+      "id": "icons/repeat",
+      "format": "svg",
+      "title": "repeat",
+      "bytes": 285,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/review.svg",
+      "group": "icons",
+      "id": "icons/review",
+      "format": "svg",
+      "title": "review",
+      "bytes": 264,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/save.svg",
+      "group": "icons",
+      "id": "icons/save",
+      "format": "svg",
+      "title": "save",
+      "bytes": 261,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/search.svg",
+      "group": "icons",
+      "id": "icons/search",
+      "format": "svg",
+      "title": "search",
+      "bytes": 263,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/sentence.svg",
+      "group": "icons",
+      "id": "icons/sentence",
+      "format": "svg",
+      "title": "sentence",
+      "bytes": 275,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/settings.svg",
+      "group": "icons",
+      "id": "icons/settings",
+      "format": "svg",
+      "title": "settings",
+      "bytes": 367,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/slow.svg",
+      "group": "icons",
+      "id": "icons/slow",
+      "format": "svg",
+      "title": "slow",
+      "bytes": 303,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/speak.svg",
+      "group": "icons",
+      "id": "icons/speak",
+      "format": "svg",
+      "title": "speak",
+      "bytes": 293,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/star.svg",
+      "group": "icons",
+      "id": "icons/star",
+      "format": "svg",
+      "title": "star",
+      "bytes": 286,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/stop.svg",
+      "group": "icons",
+      "id": "icons/stop",
+      "format": "svg",
+      "title": "stop",
+      "bytes": 231,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/sun.svg",
+      "group": "icons",
+      "id": "icons/sun",
+      "format": "svg",
+      "title": "sun",
+      "bytes": 319,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/target.svg",
+      "group": "icons",
+      "id": "icons/target",
+      "format": "svg",
+      "title": "target",
+      "bytes": 294,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/timer.svg",
+      "group": "icons",
+      "id": "icons/timer",
+      "format": "svg",
+      "title": "timer",
+      "bytes": 288,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/translate.svg",
+      "group": "icons",
+      "id": "icons/translate",
+      "format": "svg",
+      "title": "translate",
+      "bytes": 288,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/trophy.svg",
+      "group": "icons",
+      "id": "icons/trophy",
+      "format": "svg",
+      "title": "trophy",
+      "bytes": 302,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/undo.svg",
+      "group": "icons",
+      "id": "icons/undo",
+      "format": "svg",
+      "title": "undo",
+      "bytes": 257,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/unlock.svg",
+      "group": "icons",
+      "id": "icons/unlock",
+      "format": "svg",
+      "title": "unlock",
+      "bytes": 263,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/up.svg",
+      "group": "icons",
+      "id": "icons/up",
+      "format": "svg",
+      "title": "up",
+      "bytes": 234,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/upload.svg",
+      "group": "icons",
+      "id": "icons/upload",
+      "format": "svg",
+      "title": "upload",
+      "bytes": 252,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/volume.svg",
+      "group": "icons",
+      "id": "icons/volume",
+      "format": "svg",
+      "title": "volume",
+      "bytes": 274,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/warning.svg",
+      "group": "icons",
+      "id": "icons/warning",
+      "format": "svg",
+      "title": "warning",
+      "bytes": 250,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/wave.svg",
+      "group": "icons",
+      "id": "icons/wave",
+      "format": "svg",
+      "title": "wave",
+      "bytes": 259,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "icons/write.svg",
+      "group": "icons",
+      "id": "icons/write",
+      "format": "svg",
+      "title": "write",
+      "bytes": 284,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "badges/cards.svg",
+      "group": "badges",
+      "id": "badges/cards",
+      "format": "svg",
+      "title": "cards",
+      "bytes": 680,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/course.svg",
+      "group": "badges",
+      "id": "badges/course",
+      "format": "svg",
+      "title": "course",
+      "bytes": 629,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/dialog.svg",
+      "group": "badges",
+      "id": "badges/dialog",
+      "format": "svg",
+      "title": "dialog",
+      "bytes": 637,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/exam.svg",
+      "group": "badges",
+      "id": "badges/exam",
+      "format": "svg",
+      "title": "exam",
+      "bytes": 654,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/graduate.svg",
+      "group": "badges",
+      "id": "badges/graduate",
+      "format": "svg",
+      "title": "graduate",
+      "bytes": 624,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/grammar.svg",
+      "group": "badges",
+      "id": "badges/grammar",
+      "format": "svg",
+      "title": "grammar",
+      "bytes": 622,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/listen.svg",
+      "group": "badges",
+      "id": "badges/listen",
+      "format": "svg",
+      "title": "listen",
+      "bytes": 673,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/read.svg",
+      "group": "badges",
+      "id": "badges/read",
+      "format": "svg",
+      "title": "read",
+      "bytes": 646,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/review.svg",
+      "group": "badges",
+      "id": "badges/review",
+      "format": "svg",
+      "title": "review",
+      "bytes": 618,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/speak.svg",
+      "group": "badges",
+      "id": "badges/speak",
+      "format": "svg",
+      "title": "speak",
+      "bytes": 647,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/target.svg",
+      "group": "badges",
+      "id": "badges/target",
+      "format": "svg",
+      "title": "target",
+      "bytes": 648,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "badges/write.svg",
+      "group": "badges",
+      "id": "badges/write",
+      "format": "svg",
+      "title": "write",
+      "bytes": 638,
+      "width": 112,
+      "height": 128
+    },
+    {
+      "path": "brand/apple-touch-icon.png",
+      "group": "brand",
+      "id": "brand/apple-touch-icon",
+      "format": "png",
+      "title": "apple touch icon",
+      "bytes": 9689,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "path": "brand/favicon-32.png",
+      "group": "brand",
+      "id": "brand/favicon-32",
+      "format": "png",
+      "title": "favicon 32",
+      "bytes": 1725,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "brand/favicon.svg",
+      "group": "brand",
+      "id": "brand/favicon",
+      "format": "svg",
+      "title": "favicon",
+      "bytes": 1053,
+      "width": 100,
+      "height": 100
+    },
+    {
+      "path": "brand/icon-192.png",
+      "group": "brand",
+      "id": "brand/icon-192",
+      "format": "png",
+      "title": "icon 192",
+      "bytes": 10804,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "path": "brand/icon-512.png",
+      "group": "brand",
+      "id": "brand/icon-512",
+      "format": "png",
+      "title": "icon 512",
+      "bytes": 33788,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "brand/mark.svg",
+      "group": "brand",
+      "id": "brand/mark",
+      "format": "svg",
+      "title": "mark",
+      "bytes": 998,
+      "width": 100,
+      "height": 100
+    },
+    {
+      "path": "brand/maskable-512.png",
+      "group": "brand",
+      "id": "brand/maskable-512",
+      "format": "png",
+      "title": "maskable 512",
+      "bytes": 29638,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "brand/wordmark-dark.svg",
+      "group": "brand",
+      "id": "brand/wordmark-dark",
+      "format": "svg",
+      "title": "wordmark dark",
+      "bytes": 10486,
+      "width": 546,
+      "height": 100
+    },
+    {
+      "path": "brand/wordmark.svg",
+      "group": "brand",
+      "id": "brand/wordmark",
+      "format": "svg",
+      "title": "wordmark",
+      "bytes": 10486,
+      "width": 546,
+      "height": 100
+    },
+    {
+      "path": "sounds/back.wav",
+      "group": "sounds",
+      "id": "sounds/back",
+      "format": "wav",
+      "title": "Назад",
+      "bytes": 17420,
+      "seconds": 0.197
+    },
+    {
+      "path": "sounds/complete.wav",
+      "group": "sounds",
+      "id": "sounds/complete",
+      "format": "wav",
+      "title": "Урок завершено",
+      "bytes": 84540,
+      "seconds": 0.958
+    },
+    {
+      "path": "sounds/correct.wav",
+      "group": "sounds",
+      "id": "sounds/correct",
+      "format": "wav",
+      "title": "Правильно",
+      "bytes": 39912,
+      "seconds": 0.452
+    },
+    {
+      "path": "sounds/flip.wav",
+      "group": "sounds",
+      "id": "sounds/flip",
+      "format": "wav",
+      "title": "Переворот картки",
+      "bytes": 14068,
+      "seconds": 0.159
+    },
+    {
+      "path": "sounds/reminder.wav",
+      "group": "sounds",
+      "id": "sounds/reminder",
+      "format": "wav",
+      "title": "Нагадування",
+      "bytes": 45908,
+      "seconds": 0.52
+    },
+    {
+      "path": "sounds/retry.wav",
+      "group": "sounds",
+      "id": "sounds/retry",
+      "format": "wav",
+      "title": "Ще одна спроба",
+      "bytes": 33120,
+      "seconds": 0.375
+    },
+    {
+      "path": "sounds/save.wav",
+      "group": "sounds",
+      "id": "sounds/save",
+      "format": "wav",
+      "title": "Збережено",
+      "bytes": 36912,
+      "seconds": 0.418
+    },
+    {
+      "path": "sounds/select.wav",
+      "group": "sounds",
+      "id": "sounds/select",
+      "format": "wav",
+      "title": "Вибір",
+      "bytes": 14246,
+      "seconds": 0.161
+    },
+    {
+      "path": "sounds/start.wav",
+      "group": "sounds",
+      "id": "sounds/start",
+      "format": "wav",
+      "title": "Початок вправи",
+      "bytes": 40616,
+      "seconds": 0.46
+    },
+    {
+      "path": "sounds/tap.wav",
+      "group": "sounds",
+      "id": "sounds/tap",
+      "format": "wav",
+      "title": "Натискання",
+      "bytes": 8248,
+      "seconds": 0.093
+    },
+    {
+      "path": "sounds/unlock.wav",
+      "group": "sounds",
+      "id": "sounds/unlock",
+      "format": "wav",
+      "title": "Відкрито новий рівень",
+      "bytes": 113822,
+      "seconds": 1.29
+    },
+    {
+      "path": "sounds/welcome.wav",
+      "group": "sounds",
+      "id": "sounds/welcome",
+      "format": "wav",
+      "title": "Вітальна мелодія",
+      "bytes": 134110,
+      "seconds": 1.52
+    },
+    {
+      "path": "content/dialogues.json",
+      "group": "content",
+      "id": "content/dialogues",
+      "format": "json",
+      "title": "dialogues",
+      "bytes": 18442
+    },
+    {
+      "path": "content/levels.json",
+      "group": "content",
+      "id": "content/levels",
+      "format": "json",
+      "title": "levels",
+      "bytes": 1434
+    },
+    {
+      "path": "content/mascots.json",
+      "group": "content",
+      "id": "content/mascots",
+      "format": "json",
+      "title": "mascots",
+      "bytes": 4434
+    },
+    {
+      "path": "content/prepositions.json",
+      "group": "content",
+      "id": "content/prepositions",
+      "format": "json",
+      "title": "prepositions",
+      "bytes": 2086
+    },
+    {
+      "path": "content/screens.json",
+      "group": "content",
+      "id": "content/screens",
+      "format": "json",
+      "title": "screens",
+      "bytes": 1891
+    },
+    {
+      "path": "content/time.json",
+      "group": "content",
+      "id": "content/time",
+      "format": "json",
+      "title": "time",
+      "bytes": 1252
+    },
+    {
+      "path": "content/words.json",
+      "group": "content",
+      "id": "content/words",
+      "format": "json",
+      "title": "words",
+      "bytes": 21026
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "group": "fonts",
+      "id": "fonts/OFL",
+      "format": "txt",
+      "title": "OFL",
+      "bytes": 4385
+    },
+    {
+      "path": "fonts/nunito-400.ttf",
+      "group": "fonts",
+      "id": "fonts/nunito-400",
+      "format": "ttf",
+      "title": "nunito 400",
+      "bytes": 132200
+    },
+    {
+      "path": "fonts/nunito-700.ttf",
+      "group": "fonts",
+      "id": "fonts/nunito-700",
+      "format": "ttf",
+      "title": "nunito 700",
+      "bytes": 132148
+    },
+    {
+      "path": "themes/deutsch.css",
+      "group": "themes",
+      "id": "themes/deutsch",
+      "format": "css",
+      "title": "deutsch",
+      "bytes": 1686
+    },
+    {
+      "path": "widgets/german-speech.js",
+      "group": "widgets",
+      "id": "widgets/german-speech",
+      "format": "js",
+      "title": "german speech",
+      "bytes": 1693
+    }
+  ]
+}

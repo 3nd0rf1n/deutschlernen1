@@ -3,29 +3,6 @@
        ========================================================================== */
     const STORAGE_KEY = 'deutsch_a1_a2_state_v1';
     const APP_SETTINGS_KEY = 'deutsch_a1_a2_settings_v1';
-    const RESET_MIGRATION_KEY = 'deutschlernen_reset_migration_v1';
-    const RESET_MIGRATION_VERSION = '2026-12-12-final-exams';
-    function runOneTimeLocalResetMigration() {
-      try {
-        if (localStorage.getItem(RESET_MIGRATION_KEY) === RESET_MIGRATION_VERSION) return;
-        const migrationFlag = [RESET_MIGRATION_KEY, RESET_MIGRATION_VERSION];
-        localStorage.clear();
-        sessionStorage.clear();
-        if (window.indexedDB) {
-          if (typeof indexedDB.databases === 'function') {
-            indexedDB.databases().then(databases => {
-              databases.forEach(database => {
-                if (database.name) indexedDB.deleteDatabase(database.name);
-              });
-            }).catch(() => {});
-          }
-        }
-        localStorage.setItem(migrationFlag[0], migrationFlag[1]);
-      } catch (error) {
-        console.warn('Не вдалося виконати одноразове очищення локальних даних:', error);
-      }
-    }
-    runOneTimeLocalResetMigration();
     const APP_VERSION = '2.0.0';
     const DEFAULT_APP_SETTINGS = {
       appearance: { theme: 'light', accent: 'blue', density: 'comfortable' },

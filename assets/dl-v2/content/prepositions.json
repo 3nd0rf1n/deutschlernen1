@@ -1,0 +1,92 @@
+[
+  {
+    "id": "auf",
+    "uk": "на",
+    "image": "grammar/auf.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist auf der Kiste.",
+      "uk": "М’яч на ящику."
+    }
+  },
+  {
+    "id": "unter",
+    "uk": "під",
+    "image": "grammar/unter.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist unter dem Tisch.",
+      "uk": "М’яч під столом."
+    }
+  },
+  {
+    "id": "neben",
+    "uk": "поруч із",
+    "image": "grammar/neben.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist neben der Kiste.",
+      "uk": "М’яч поруч із ящиком."
+    }
+  },
+  {
+    "id": "zwischen",
+    "uk": "між",
+    "image": "grammar/zwischen.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist zwischen den Kisten.",
+      "uk": "М’яч між ящиками."
+    }
+  },
+  {
+    "id": "vor",
+    "uk": "перед",
+    "image": "grammar/vor.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist vor der Kiste.",
+      "uk": "М’яч перед ящиком."
+    }
+  },
+  {
+    "id": "hinter",
+    "uk": "за",
+    "image": "grammar/hinter.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist hinter der Kiste.",
+      "uk": "М’яч за ящиком."
+    }
+  },
+  {
+    "id": "über",
+    "uk": "над",
+    "image": "grammar/über.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist über der Kiste.",
+      "uk": "М’яч над ящиком."
+    }
+  },
+  {
+    "id": "in",
+    "uk": "у",
+    "image": "grammar/in.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist in der Kiste.",
+      "uk": "М’яч у ящику."
+    }
+  },
+  {
+    "id": "an",
+    "uk": "біля, впритул до",
+    "image": "grammar/an.svg",
+    "question": "Wo ist der Ball?",
+    "answer": {
+      "de": "Der Ball ist an der Wand.",
+      "uk": "М’яч біля стіни."
+    }
+  }
+]

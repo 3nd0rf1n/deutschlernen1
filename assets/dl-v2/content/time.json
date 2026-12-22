@@ -1,0 +1,62 @@
+[
+  {
+    "time": "01:00",
+    "image": "grammar/time-0100.svg",
+    "de": "Es ist ein Uhr."
+  },
+  {
+    "time": "02:05",
+    "image": "grammar/time-0205.svg",
+    "de": "Es ist fünf nach zwei."
+  },
+  {
+    "time": "03:10",
+    "image": "grammar/time-0310.svg",
+    "de": "Es ist zehn nach drei."
+  },
+  {
+    "time": "04:15",
+    "image": "grammar/time-0415.svg",
+    "de": "Es ist Viertel nach vier."
+  },
+  {
+    "time": "05:20",
+    "image": "grammar/time-0520.svg",
+    "de": "Es ist zwanzig nach fünf."
+  },
+  {
+    "time": "06:25",
+    "image": "grammar/time-0625.svg",
+    "de": "Es ist fünf vor halb sieben."
+  },
+  {
+    "time": "07:30",
+    "image": "grammar/time-0730.svg",
+    "de": "Es ist halb acht."
+  },
+  {
+    "time": "08:35",
+    "image": "grammar/time-0835.svg",
+    "de": "Es ist fünf nach halb neun."
+  },
+  {
+    "time": "09:40",
+    "image": "grammar/time-0940.svg",
+    "de": "Es ist zwanzig vor zehn."
+  },
+  {
+    "time": "10:45",
+    "image": "grammar/time-1045.svg",
+    "de": "Es ist Viertel vor elf."
+  },
+  {
+    "time": "11:50",
+    "image": "grammar/time-1150.svg",
+    "de": "Es ist zehn vor zwölf."
+  },
+  {
+    "time": "12:55",
+    "image": "grammar/time-1255.svg",
+    "de": "Es ist fünf vor eins."
+  }
+]

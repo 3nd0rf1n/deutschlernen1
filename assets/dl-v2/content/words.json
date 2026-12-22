@@ -1,0 +1,898 @@
+[
+  {
+    "id": "apple",
+    "topic": "food",
+    "de": "der Apfel",
+    "article": "der",
+    "noun": "Apfel",
+    "plural": "Äpfel",
+    "uk": "яблуко",
+    "example": {
+      "de": "Der Apfel ist rot.",
+      "uk": "Яблуко червоне."
+    },
+    "image": "cards/apple.webp"
+  },
+  {
+    "id": "bread",
+    "topic": "food",
+    "de": "das Brot",
+    "article": "das",
+    "noun": "Brot",
+    "plural": "Brote",
+    "uk": "хліб",
+    "example": {
+      "de": "Wir kaufen frisches Brot.",
+      "uk": "Ми купуємо свіжий хліб."
+    },
+    "image": "cards/bread.webp"
+  },
+  {
+    "id": "pretzel",
+    "topic": "food",
+    "de": "die Brezel",
+    "article": "die",
+    "noun": "Brezel",
+    "plural": "Brezeln",
+    "uk": "брецель",
+    "example": {
+      "de": "Eine Brezel, bitte!",
+      "uk": "Один брецель, будь ласка!"
+    },
+    "image": "cards/pretzel.webp"
+  },
+  {
+    "id": "cheese",
+    "topic": "food",
+    "de": "der Käse",
+    "article": "der",
+    "noun": "Käse",
+    "plural": null,
+    "uk": "сир",
+    "example": {
+      "de": "Magst du Käse?",
+      "uk": "Ти любиш сир?"
+    },
+    "image": "cards/cheese.webp"
+  },
+  {
+    "id": "water",
+    "topic": "food",
+    "de": "das Wasser",
+    "article": "das",
+    "noun": "Wasser",
+    "plural": null,
+    "uk": "вода",
+    "example": {
+      "de": "Ich trinke ein Glas Wasser.",
+      "uk": "Я п’ю склянку води."
+    },
+    "image": "cards/water.webp"
+  },
+  {
+    "id": "coffee",
+    "topic": "food",
+    "de": "der Kaffee",
+    "article": "der",
+    "noun": "Kaffee",
+    "plural": null,
+    "uk": "кава",
+    "example": {
+      "de": "Der Kaffee ist noch heiß.",
+      "uk": "Кава ще гаряча."
+    },
+    "image": "cards/coffee.webp"
+  },
+  {
+    "id": "milk",
+    "topic": "food",
+    "de": "die Milch",
+    "article": "die",
+    "noun": "Milch",
+    "plural": null,
+    "uk": "молоко",
+    "example": {
+      "de": "Die Milch steht im Kühlschrank.",
+      "uk": "Молоко в холодильнику."
+    },
+    "image": "cards/milk.webp"
+  },
+  {
+    "id": "carrot",
+    "topic": "food",
+    "de": "die Karotte",
+    "article": "die",
+    "noun": "Karotte",
+    "plural": "Karotten",
+    "uk": "морквина",
+    "example": {
+      "de": "Ich brauche zwei Karotten.",
+      "uk": "Мені потрібні дві морквини."
+    },
+    "image": "cards/carrot.webp"
+  },
+  {
+    "id": "book",
+    "topic": "everyday",
+    "de": "das Buch",
+    "article": "das",
+    "noun": "Buch",
+    "plural": "Bücher",
+    "uk": "книжка",
+    "example": {
+      "de": "Liest du gerade ein Buch?",
+      "uk": "Ти зараз читаєш книжку?"
+    },
+    "image": "cards/book.webp"
+  },
+  {
+    "id": "pencil",
+    "topic": "everyday",
+    "de": "der Bleistift",
+    "article": "der",
+    "noun": "Bleistift",
+    "plural": "Bleistifte",
+    "uk": "олівець",
+    "example": {
+      "de": "Darf ich deinen Bleistift benutzen?",
+      "uk": "Можна взяти твій олівець?"
+    },
+    "image": "cards/pencil.webp"
+  },
+  {
+    "id": "backpack",
+    "topic": "everyday",
+    "de": "der Rucksack",
+    "article": "der",
+    "noun": "Rucksack",
+    "plural": "Rucksäcke",
+    "uk": "рюкзак",
+    "example": {
+      "de": "Mein Rucksack ist schwer.",
+      "uk": "Мій рюкзак важкий."
+    },
+    "image": "cards/backpack.webp"
+  },
+  {
+    "id": "phone",
+    "topic": "everyday",
+    "de": "das Handy",
+    "article": "das",
+    "noun": "Handy",
+    "plural": "Handys",
+    "uk": "мобільний телефон",
+    "example": {
+      "de": "Wo ist mein Handy?",
+      "uk": "Де мій телефон?"
+    },
+    "image": "cards/phone.webp"
+  },
+  {
+    "id": "key",
+    "topic": "everyday",
+    "de": "der Schlüssel",
+    "article": "der",
+    "noun": "Schlüssel",
+    "plural": "Schlüssel",
+    "uk": "ключ",
+    "example": {
+      "de": "Ich finde meinen Schlüssel nicht.",
+      "uk": "Я не можу знайти свій ключ."
+    },
+    "image": "cards/key.webp"
+  },
+  {
+    "id": "umbrella",
+    "topic": "everyday",
+    "de": "der Regenschirm",
+    "article": "der",
+    "noun": "Regenschirm",
+    "plural": "Regenschirme",
+    "uk": "парасолька",
+    "example": {
+      "de": "Nimm einen Regenschirm mit!",
+      "uk": "Візьми із собою парасольку!"
+    },
+    "image": "cards/umbrella.webp"
+  },
+  {
+    "id": "scarf",
+    "topic": "everyday",
+    "de": "der Schal",
+    "article": "der",
+    "noun": "Schal",
+    "plural": "Schals",
+    "uk": "шарф",
+    "example": {
+      "de": "Der rote Schal ist warm.",
+      "uk": "Червоний шарф теплий."
+    },
+    "image": "cards/scarf.webp"
+  },
+  {
+    "id": "bike",
+    "topic": "everyday",
+    "de": "das Fahrrad",
+    "article": "das",
+    "noun": "Fahrrad",
+    "plural": "Fahrräder",
+    "uk": "велосипед",
+    "example": {
+      "de": "Ich fahre mit dem Fahrrad zum Kurs.",
+      "uk": "Я їду на курси велосипедом."
+    },
+    "image": "cards/bike.webp"
+  },
+  {
+    "id": "table",
+    "topic": "living",
+    "de": "der Tisch",
+    "article": "der",
+    "noun": "Tisch",
+    "plural": "Tische",
+    "uk": "стіл",
+    "example": {
+      "de": "Das Buch liegt auf dem Tisch.",
+      "uk": "Книжка лежить на столі."
+    },
+    "image": "cards/table.webp"
+  },
+  {
+    "id": "chair",
+    "topic": "living",
+    "de": "der Stuhl",
+    "article": "der",
+    "noun": "Stuhl",
+    "plural": "Stühle",
+    "uk": "стілець",
+    "example": {
+      "de": "Ist der Stuhl noch frei?",
+      "uk": "Цей стілець вільний?"
+    },
+    "image": "cards/chair.webp"
+  },
+  {
+    "id": "lamp",
+    "topic": "living",
+    "de": "die Lampe",
+    "article": "die",
+    "noun": "Lampe",
+    "plural": "Lampen",
+    "uk": "лампа",
+    "example": {
+      "de": "Mach bitte die Lampe an.",
+      "uk": "Увімкни, будь ласка, лампу."
+    },
+    "image": "cards/lamp.webp"
+  },
+  {
+    "id": "bed",
+    "topic": "living",
+    "de": "das Bett",
+    "article": "das",
+    "noun": "Bett",
+    "plural": "Betten",
+    "uk": "ліжко",
+    "example": {
+      "de": "Ich gehe früh ins Bett.",
+      "uk": "Я рано лягаю спати."
+    },
+    "image": "cards/bed.webp"
+  },
+  {
+    "id": "door",
+    "topic": "living",
+    "de": "die Tür",
+    "article": "die",
+    "noun": "Tür",
+    "plural": "Türen",
+    "uk": "двері",
+    "example": {
+      "de": "Kannst du die Tür schließen?",
+      "uk": "Можеш зачинити двері?"
+    },
+    "image": "cards/door.webp"
+  },
+  {
+    "id": "window",
+    "topic": "living",
+    "de": "das Fenster",
+    "article": "das",
+    "noun": "Fenster",
+    "plural": "Fenster",
+    "uk": "вікно",
+    "example": {
+      "de": "Ich öffne das Fenster.",
+      "uk": "Я відчиняю вікно."
+    },
+    "image": "cards/window.webp"
+  },
+  {
+    "id": "sofa",
+    "topic": "living",
+    "de": "das Sofa",
+    "article": "das",
+    "noun": "Sofa",
+    "plural": "Sofas",
+    "uk": "диван",
+    "example": {
+      "de": "Wir sitzen auf dem Sofa.",
+      "uk": "Ми сидимо на дивані."
+    },
+    "image": "cards/sofa.webp"
+  },
+  {
+    "id": "plant",
+    "topic": "living",
+    "de": "die Pflanze",
+    "article": "die",
+    "noun": "Pflanze",
+    "plural": "Pflanzen",
+    "uk": "рослина",
+    "example": {
+      "de": "Die Pflanze braucht Wasser.",
+      "uk": "Рослині потрібна вода."
+    },
+    "image": "cards/plant.webp"
+  },
+  {
+    "id": "pot",
+    "topic": "home",
+    "de": "der Topf",
+    "article": "der",
+    "noun": "Topf",
+    "plural": "Töpfe",
+    "uk": "каструля",
+    "example": {
+      "de": "Die Suppe ist im Topf.",
+      "uk": "Суп у каструлі."
+    },
+    "image": "cards/pot.webp"
+  },
+  {
+    "id": "spoon",
+    "topic": "home",
+    "de": "der Löffel",
+    "article": "der",
+    "noun": "Löffel",
+    "plural": "Löffel",
+    "uk": "ложка",
+    "example": {
+      "de": "Ich brauche einen Löffel.",
+      "uk": "Мені потрібна ложка."
+    },
+    "image": "cards/spoon.webp"
+  },
+  {
+    "id": "plate",
+    "topic": "home",
+    "de": "der Teller",
+    "article": "der",
+    "noun": "Teller",
+    "plural": "Teller",
+    "uk": "тарілка",
+    "example": {
+      "de": "Die Teller sind sauber.",
+      "uk": "Тарілки чисті."
+    },
+    "image": "cards/plate.webp"
+  },
+  {
+    "id": "teapot",
+    "topic": "home",
+    "de": "die Teekanne",
+    "article": "die",
+    "noun": "Teekanne",
+    "plural": "Teekannen",
+    "uk": "заварник",
+    "example": {
+      "de": "Die Teekanne ist leer.",
+      "uk": "Заварник порожній."
+    },
+    "image": "cards/teapot.webp"
+  },
+  {
+    "id": "washer",
+    "topic": "home",
+    "de": "die Waschmaschine",
+    "article": "die",
+    "noun": "Waschmaschine",
+    "plural": "Waschmaschinen",
+    "uk": "пральна машина",
+    "example": {
+      "de": "Die Waschmaschine läuft noch.",
+      "uk": "Пральна машина ще працює."
+    },
+    "image": "cards/washer.webp"
+  },
+  {
+    "id": "vacuum",
+    "topic": "home",
+    "de": "der Staubsauger",
+    "article": "der",
+    "noun": "Staubsauger",
+    "plural": "Staubsauger",
+    "uk": "пилосос",
+    "example": {
+      "de": "Der Staubsauger ist zu laut.",
+      "uk": "Пилосос надто гучний."
+    },
+    "image": "cards/vacuum.webp"
+  },
+  {
+    "id": "alarm",
+    "topic": "home",
+    "de": "der Wecker",
+    "article": "der",
+    "noun": "Wecker",
+    "plural": "Wecker",
+    "uk": "будильник",
+    "example": {
+      "de": "Der Wecker klingelt um sieben.",
+      "uk": "Будильник дзвонить о сьомій."
+    },
+    "image": "cards/alarm.webp"
+  },
+  {
+    "id": "house",
+    "topic": "home",
+    "de": "das Haus",
+    "article": "das",
+    "noun": "Haus",
+    "plural": "Häuser",
+    "uk": "будинок",
+    "example": {
+      "de": "Das Haus hat ein rotes Dach.",
+      "uk": "У будинку червоний дах."
+    },
+    "image": "cards/house.webp"
+  },
+  {
+    "id": "car",
+    "topic": "travel",
+    "de": "das Auto",
+    "article": "das",
+    "noun": "Auto",
+    "plural": "Autos",
+    "uk": "автомобіль",
+    "example": {
+      "de": "Unser Auto steht vor dem Haus.",
+      "uk": "Наша машина стоїть перед будинком."
+    },
+    "image": "cards/car.webp"
+  },
+  {
+    "id": "bus",
+    "topic": "travel",
+    "de": "der Bus",
+    "article": "der",
+    "noun": "Bus",
+    "plural": "Busse",
+    "uk": "автобус",
+    "example": {
+      "de": "Wann kommt der nächste Bus?",
+      "uk": "Коли прибуде наступний автобус?"
+    },
+    "image": "cards/bus.webp"
+  },
+  {
+    "id": "train",
+    "topic": "travel",
+    "de": "der Zug",
+    "article": "der",
+    "noun": "Zug",
+    "plural": "Züge",
+    "uk": "поїзд",
+    "example": {
+      "de": "Der Zug fährt nach Köln.",
+      "uk": "Поїзд їде до Кельна."
+    },
+    "image": "cards/train.webp"
+  },
+  {
+    "id": "plane",
+    "topic": "travel",
+    "de": "das Flugzeug",
+    "article": "das",
+    "noun": "Flugzeug",
+    "plural": "Flugzeuge",
+    "uk": "літак",
+    "example": {
+      "de": "Das Flugzeug landet gleich.",
+      "uk": "Літак ось-ось приземлиться."
+    },
+    "image": "cards/plane.webp"
+  },
+  {
+    "id": "suitcase",
+    "topic": "travel",
+    "de": "der Koffer",
+    "article": "der",
+    "noun": "Koffer",
+    "plural": "Koffer",
+    "uk": "валіза",
+    "example": {
+      "de": "Ich packe meinen Koffer.",
+      "uk": "Я пакую валізу."
+    },
+    "image": "cards/suitcase.webp"
+  },
+  {
+    "id": "map",
+    "topic": "travel",
+    "de": "die Landkarte",
+    "article": "die",
+    "noun": "Landkarte",
+    "plural": "Landkarten",
+    "uk": "географічна карта",
+    "example": {
+      "de": "Zeig mir Bonn auf der Landkarte.",
+      "uk": "Покажи мені Бонн на карті."
+    },
+    "image": "cards/map.webp"
+  },
+  {
+    "id": "wallet",
+    "topic": "travel",
+    "de": "der Geldbeutel",
+    "article": "der",
+    "noun": "Geldbeutel",
+    "plural": "Geldbeutel",
+    "uk": "гаманець",
+    "example": {
+      "de": "Mein Geldbeutel ist in der Tasche.",
+      "uk": "Мій гаманець у сумці."
+    },
+    "image": "cards/wallet.webp"
+  },
+  {
+    "id": "camera",
+    "topic": "travel",
+    "de": "die Kamera",
+    "article": "die",
+    "noun": "Kamera",
+    "plural": "Kameras",
+    "uk": "фотоапарат",
+    "example": {
+      "de": "Die Kamera macht gute Fotos.",
+      "uk": "Цей фотоапарат робить гарні знімки."
+    },
+    "image": "cards/camera.webp"
+  },
+  {
+    "id": "jacket",
+    "topic": "clothing-weather",
+    "de": "die Jacke",
+    "article": "die",
+    "noun": "Jacke",
+    "plural": "Jacken",
+    "uk": "куртка",
+    "example": {
+      "de": "Zieh deine Jacke an!",
+      "uk": "Одягни куртку!"
+    },
+    "image": "cards/jacket.webp"
+  },
+  {
+    "id": "jeans",
+    "topic": "clothing-weather",
+    "de": "die Jeans",
+    "article": "die",
+    "noun": "Jeans",
+    "plural": "Jeans",
+    "uk": "джинси",
+    "example": {
+      "de": "Die Jeans passt mir gut.",
+      "uk": "Ці джинси мені якраз."
+    },
+    "image": "cards/jeans.webp"
+  },
+  {
+    "id": "shoe",
+    "topic": "clothing-weather",
+    "de": "der Schuh",
+    "article": "der",
+    "noun": "Schuh",
+    "plural": "Schuhe",
+    "uk": "черевик",
+    "example": {
+      "de": "Der linke Schuh drückt.",
+      "uk": "Лівий черевик тисне."
+    },
+    "image": "cards/shoe.webp"
+  },
+  {
+    "id": "hat",
+    "topic": "clothing-weather",
+    "de": "die Mütze",
+    "article": "die",
+    "noun": "Mütze",
+    "plural": "Mützen",
+    "uk": "шапка",
+    "example": {
+      "de": "Die Mütze hält meine Ohren warm.",
+      "uk": "Шапка зігріває мені вуха."
+    },
+    "image": "cards/hat.webp"
+  },
+  {
+    "id": "sun",
+    "topic": "clothing-weather",
+    "de": "die Sonne",
+    "article": "die",
+    "noun": "Sonne",
+    "plural": null,
+    "uk": "сонце",
+    "example": {
+      "de": "Heute scheint die Sonne.",
+      "uk": "Сьогодні світить сонце."
+    },
+    "image": "cards/sun.webp"
+  },
+  {
+    "id": "cloud",
+    "topic": "clothing-weather",
+    "de": "die Wolke",
+    "article": "die",
+    "noun": "Wolke",
+    "plural": "Wolken",
+    "uk": "хмара",
+    "example": {
+      "de": "Da ist eine große Wolke.",
+      "uk": "Он велика хмара."
+    },
+    "image": "cards/cloud.webp"
+  },
+  {
+    "id": "snowflake",
+    "topic": "clothing-weather",
+    "de": "die Schneeflocke",
+    "article": "die",
+    "noun": "Schneeflocke",
+    "plural": "Schneeflocken",
+    "uk": "сніжинка",
+    "example": {
+      "de": "Eine Schneeflocke landet auf meiner Hand.",
+      "uk": "Сніжинка падає мені на руку."
+    },
+    "image": "cards/snowflake.webp"
+  },
+  {
+    "id": "rainbow",
+    "topic": "clothing-weather",
+    "de": "der Regenbogen",
+    "article": "der",
+    "noun": "Regenbogen",
+    "plural": "Regenbögen",
+    "uk": "веселка",
+    "example": {
+      "de": "Siehst du den Regenbogen?",
+      "uk": "Бачиш веселку?"
+    },
+    "image": "cards/rainbow.webp"
+  },
+  {
+    "id": "banana",
+    "topic": "produce",
+    "de": "die Banane",
+    "article": "die",
+    "noun": "Banane",
+    "plural": "Bananen",
+    "uk": "банан",
+    "example": {
+      "de": "Ich esse eine Banane.",
+      "uk": "Я їм банан."
+    },
+    "image": "cards/banana.webp"
+  },
+  {
+    "id": "pear",
+    "topic": "produce",
+    "de": "die Birne",
+    "article": "die",
+    "noun": "Birne",
+    "plural": "Birnen",
+    "uk": "груша",
+    "example": {
+      "de": "Die Birne ist schon reif.",
+      "uk": "Груша вже стигла."
+    },
+    "image": "cards/pear.webp"
+  },
+  {
+    "id": "orange",
+    "topic": "produce",
+    "de": "die Orange",
+    "article": "die",
+    "noun": "Orange",
+    "plural": "Orangen",
+    "uk": "апельсин",
+    "example": {
+      "de": "Die Orange ist süß.",
+      "uk": "Апельсин солодкий."
+    },
+    "image": "cards/orange.webp"
+  },
+  {
+    "id": "strawberry",
+    "topic": "produce",
+    "de": "die Erdbeere",
+    "article": "die",
+    "noun": "Erdbeere",
+    "plural": "Erdbeeren",
+    "uk": "полуниця",
+    "example": {
+      "de": "Möchtest du noch eine Erdbeere?",
+      "uk": "Хочеш іще одну полуничку?"
+    },
+    "image": "cards/strawberry.webp"
+  },
+  {
+    "id": "tomato",
+    "topic": "produce",
+    "de": "die Tomate",
+    "article": "die",
+    "noun": "Tomate",
+    "plural": "Tomaten",
+    "uk": "помідор",
+    "example": {
+      "de": "Ich schneide die Tomate.",
+      "uk": "Я ріжу помідор."
+    },
+    "image": "cards/tomato.webp"
+  },
+  {
+    "id": "cucumber",
+    "topic": "produce",
+    "de": "die Gurke",
+    "article": "die",
+    "noun": "Gurke",
+    "plural": "Gurken",
+    "uk": "огірок",
+    "example": {
+      "de": "Die Gurke kommt in den Salat.",
+      "uk": "Огірок піде в салат."
+    },
+    "image": "cards/cucumber.webp"
+  },
+  {
+    "id": "potato",
+    "topic": "produce",
+    "de": "die Kartoffel",
+    "article": "die",
+    "noun": "Kartoffel",
+    "plural": "Kartoffeln",
+    "uk": "картоплина",
+    "example": {
+      "de": "Wir kochen heute Kartoffeln.",
+      "uk": "Сьогодні ми варимо картоплю."
+    },
+    "image": "cards/potato.webp"
+  },
+  {
+    "id": "onion",
+    "topic": "produce",
+    "de": "die Zwiebel",
+    "article": "die",
+    "noun": "Zwiebel",
+    "plural": "Zwiebeln",
+    "uk": "цибулина",
+    "example": {
+      "de": "Bitte ohne Zwiebeln.",
+      "uk": "Будь ласка, без цибулі."
+    },
+    "image": "cards/onion.webp"
+  },
+  {
+    "id": "egg",
+    "topic": "shopping",
+    "de": "das Ei",
+    "article": "das",
+    "noun": "Ei",
+    "plural": "Eier",
+    "uk": "яйце",
+    "example": {
+      "de": "Zum Frühstück esse ich ein Ei.",
+      "uk": "На сніданок я їм яйце."
+    },
+    "image": "cards/egg.webp"
+  },
+  {
+    "id": "fish",
+    "topic": "shopping",
+    "de": "der Fisch",
+    "article": "der",
+    "noun": "Fisch",
+    "plural": "Fische",
+    "uk": "риба",
+    "example": {
+      "de": "Der Fisch ist frisch.",
+      "uk": "Риба свіжа."
+    },
+    "image": "cards/fish.webp"
+  },
+  {
+    "id": "chicken",
+    "topic": "shopping",
+    "de": "das Hähnchen",
+    "article": "das",
+    "noun": "Hähnchen",
+    "plural": "Hähnchen",
+    "uk": "курча",
+    "example": {
+      "de": "Ein halbes Hähnchen, bitte.",
+      "uk": "Половину курчати, будь ласка."
+    },
+    "image": "cards/chicken.webp"
+  },
+  {
+    "id": "soup",
+    "topic": "shopping",
+    "de": "die Suppe",
+    "article": "die",
+    "noun": "Suppe",
+    "plural": "Suppen",
+    "uk": "суп",
+    "example": {
+      "de": "Die Suppe schmeckt gut.",
+      "uk": "Суп смачний."
+    },
+    "image": "cards/soup.webp"
+  },
+  {
+    "id": "basket",
+    "topic": "shopping",
+    "de": "der Einkaufskorb",
+    "article": "der",
+    "noun": "Einkaufskorb",
+    "plural": "Einkaufskörbe",
+    "uk": "кошик для покупок",
+    "example": {
+      "de": "Ich nehme einen Einkaufskorb.",
+      "uk": "Я беру кошик для покупок."
+    },
+    "image": "cards/basket.webp"
+  },
+  {
+    "id": "cart",
+    "topic": "shopping",
+    "de": "der Einkaufswagen",
+    "article": "der",
+    "noun": "Einkaufswagen",
+    "plural": "Einkaufswagen",
+    "uk": "візок для покупок",
+    "example": {
+      "de": "Der Einkaufswagen ist voll.",
+      "uk": "Візок для покупок повний."
+    },
+    "image": "cards/cart.webp"
+  },
+  {
+    "id": "receipt",
+    "topic": "shopping",
+    "de": "der Kassenbon",
+    "article": "der",
+    "noun": "Kassenbon",
+    "plural": "Kassenbons",
+    "uk": "касовий чек",
+    "example": {
+      "de": "Brauchen Sie den Kassenbon?",
+      "uk": "Вам потрібен чек?"
+    },
+    "image": "cards/receipt.webp"
+  },
+  {
+    "id": "bank-card",
+    "topic": "shopping",
+    "de": "die Bankkarte",
+    "article": "die",
+    "noun": "Bankkarte",
+    "plural": "Bankkarten",
+    "uk": "банківська картка",
+    "example": {
+      "de": "Ich bezahle mit meiner Bankkarte.",
+      "uk": "Я плачу банківською карткою."
+    },
+    "image": "cards/bank-card.webp"
+  }
+]

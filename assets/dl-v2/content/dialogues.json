@@ -1,0 +1,632 @@
+[
+  {
+    "id": "bakery",
+    "level": "A0",
+    "title": {
+      "de": "In der Bäckerei",
+      "uk": "У пекарні"
+    },
+    "image": "scenes/bakery.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Guten Morgen! Eine Brezel, bitte.",
+        "uk": "Доброго ранку! Один брецель, будь ласка."
+      },
+      {
+        "speaker": "B",
+        "de": "Guten Morgen! Sonst noch etwas?",
+        "uk": "Доброго ранку! Щось іще?"
+      },
+      {
+        "speaker": "A",
+        "de": "Nein, danke.",
+        "uk": "Ні, дякую."
+      }
+    ],
+    "quiz": {
+      "question": "Was kauft die Person?",
+      "options": [
+        "Ein Brot",
+        "Eine Brezel",
+        "Einen Apfel"
+      ],
+      "correctIndex": 1
+    }
+  },
+  {
+    "id": "supermarket",
+    "level": "A1",
+    "title": {
+      "de": "Im Supermarkt",
+      "uk": "У супермаркеті"
+    },
+    "image": "scenes/supermarket.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Entschuldigung, wo finde ich die Milch?",
+        "uk": "Перепрошую, де знайти молоко?"
+      },
+      {
+        "speaker": "B",
+        "de": "Hinten rechts, neben dem Käse.",
+        "uk": "У кінці праворуч, поруч із сиром."
+      },
+      {
+        "speaker": "A",
+        "de": "Vielen Dank!",
+        "uk": "Дуже дякую!"
+      }
+    ],
+    "quiz": {
+      "question": "Wo steht die Milch?",
+      "options": [
+        "Neben dem Käse",
+        "An der Kasse",
+        "Neben dem Brot"
+      ],
+      "correctIndex": 0
+    }
+  },
+  {
+    "id": "cafe",
+    "level": "A0",
+    "title": {
+      "de": "Im Café",
+      "uk": "У кав’ярні"
+    },
+    "image": "scenes/cafe.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Hallo! Einen Kaffee, bitte.",
+        "uk": "Добрий день! Одну каву, будь ласка."
+      },
+      {
+        "speaker": "B",
+        "de": "Mit Milch?",
+        "uk": "З молоком?"
+      },
+      {
+        "speaker": "A",
+        "de": "Ja, bitte. Ohne Zucker.",
+        "uk": "Так, будь ласка. Без цукру."
+      }
+    ],
+    "quiz": {
+      "question": "Was ist im Kaffee?",
+      "options": [
+        "Zucker",
+        "Eis",
+        "Milch"
+      ],
+      "correctIndex": 2
+    }
+  },
+  {
+    "id": "station",
+    "level": "A1",
+    "title": {
+      "de": "Am Bahnhof",
+      "uk": "На вокзалі"
+    },
+    "image": "scenes/station.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Wann fährt der Zug nach Köln?",
+        "uk": "Коли вирушає поїзд до Кельна?"
+      },
+      {
+        "speaker": "B",
+        "de": "Um halb zehn von Gleis drei.",
+        "uk": "О пів на десяту з третьої колії."
+      },
+      {
+        "speaker": "A",
+        "de": "Dann haben wir noch zehn Minuten.",
+        "uk": "Тоді в нас іще десять хвилин."
+      }
+    ],
+    "quiz": {
+      "question": "Wann fährt der Zug ab?",
+      "options": [
+        "Um 10.30 Uhr",
+        "Um 9.10 Uhr",
+        "Um 9.30 Uhr"
+      ],
+      "correctIndex": 2
+    }
+  },
+  {
+    "id": "bus",
+    "level": "A1",
+    "title": {
+      "de": "An der Haltestelle",
+      "uk": "На зупинці"
+    },
+    "image": "scenes/bus.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Fährt dieser Bus zum Bahnhof?",
+        "uk": "Цей автобус їде до вокзалу?"
+      },
+      {
+        "speaker": "B",
+        "de": "Nein, Sie brauchen die Linie fünf.",
+        "uk": "Ні, вам потрібен п’ятий маршрут."
+      },
+      {
+        "speaker": "A",
+        "de": "Danke, dann warte ich hier.",
+        "uk": "Дякую, тоді я почекаю тут."
+      }
+    ],
+    "quiz": {
+      "question": "Welche Linie fährt zum Bahnhof?",
+      "options": [
+        "Linie drei",
+        "Linie fünf",
+        "Linie neun"
+      ],
+      "correctIndex": 1
+    }
+  },
+  {
+    "id": "directions",
+    "level": "A1",
+    "title": {
+      "de": "Nach dem Weg fragen",
+      "uk": "Як спитати дорогу"
+    },
+    "image": "scenes/directions.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Wie komme ich zur Post?",
+        "uk": "Як мені дістатися пошти?"
+      },
+      {
+        "speaker": "B",
+        "de": "Gehen Sie geradeaus und dann nach links. Die Post ist neben der Bank.",
+        "uk": "Ідіть прямо, а потім ліворуч. Пошта поруч із банком."
+      },
+      {
+        "speaker": "A",
+        "de": "Vielen Dank für Ihre Hilfe!",
+        "uk": "Дуже дякую за допомогу!"
+      }
+    ],
+    "quiz": {
+      "question": "Wohin möchte die Person gehen?",
+      "options": [
+        "Zur Post",
+        "Zur Bank",
+        "Zur Schule"
+      ],
+      "correctIndex": 0
+    }
+  },
+  {
+    "id": "doctor",
+    "level": "A2",
+    "title": {
+      "de": "In der Praxis",
+      "uk": "На прийомі"
+    },
+    "image": "scenes/doctor.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Seit wann haben Sie Halsschmerzen?",
+        "uk": "Відколи у вас болить горло?"
+      },
+      {
+        "speaker": "B",
+        "de": "Seit Montag. Gestern ist noch Husten dazugekommen.",
+        "uk": "З понеділка. Учора додався ще й кашель."
+      },
+      {
+        "speaker": "A",
+        "de": "Hatten Sie auch Fieber?",
+        "uk": "У вас також була температура?"
+      }
+    ],
+    "quiz": {
+      "question": "Was hat am Montag angefangen?",
+      "options": [
+        "Der Husten",
+        "Das Fieber",
+        "Die Halsschmerzen"
+      ],
+      "correctIndex": 2
+    }
+  },
+  {
+    "id": "pharmacy",
+    "level": "A2",
+    "title": {
+      "de": "In der Apotheke",
+      "uk": "В аптеці"
+    },
+    "image": "scenes/pharmacy.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Haben Sie dieses Medikament vorrätig?",
+        "uk": "У вас є в наявності ці ліки?"
+      },
+      {
+        "speaker": "B",
+        "de": "Heute leider nicht. Wir können es für morgen bestellen.",
+        "uk": "Сьогодні, на жаль, немає. Можемо замовити на завтра."
+      },
+      {
+        "speaker": "A",
+        "de": "Gern, ich hole es morgen Nachmittag ab.",
+        "uk": "Добре, я заберу їх завтра після обіду."
+      }
+    ],
+    "quiz": {
+      "question": "Wann wird das Medikament abgeholt?",
+      "options": [
+        "Morgen Nachmittag",
+        "Heute Abend",
+        "Morgen früh"
+      ],
+      "correctIndex": 0
+    }
+  },
+  {
+    "id": "apartment",
+    "level": "A2",
+    "title": {
+      "de": "Die Wohnungsbesichtigung",
+      "uk": "Огляд квартири"
+    },
+    "image": "scenes/apartment.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Wie hoch ist die Warmmiete?",
+        "uk": "Яка орендна плата разом з опаленням та іншими включеними витратами?"
+      },
+      {
+        "speaker": "B",
+        "de": "Achthundert Euro im Monat. Den Strom bezahlen Sie extra.",
+        "uk": "Вісімсот євро на місяць. За електроенергію ви платите окремо."
+      },
+      {
+        "speaker": "A",
+        "de": "Ab wann ist die Wohnung frei?",
+        "uk": "Відколи квартира вільна?"
+      }
+    ],
+    "quiz": {
+      "question": "Was kostet extra?",
+      "options": [
+        "Die Heizung",
+        "Der Strom",
+        "Die Besichtigung"
+      ],
+      "correctIndex": 1
+    }
+  },
+  {
+    "id": "course",
+    "level": "A0",
+    "title": {
+      "de": "Wir lernen Deutsch",
+      "uk": "Вивчаємо німецьку"
+    },
+    "image": "scenes/course.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Hallo, ich heiße Anna. Wie heißt du?",
+        "uk": "Привіт, я Анна. Як тебе звати?"
+      },
+      {
+        "speaker": "B",
+        "de": "Ich heiße Max. Woher kommst du?",
+        "uk": "Мене звати Макс. Звідки ти?"
+      },
+      {
+        "speaker": "A",
+        "de": "Ich komme aus der Ukraine.",
+        "uk": "Я з України."
+      }
+    ],
+    "quiz": {
+      "question": "Woher kommt Anna?",
+      "options": [
+        "Aus der Ukraine",
+        "Aus Italien",
+        "Aus Deutschland"
+      ],
+      "correctIndex": 0
+    }
+  },
+  {
+    "id": "post",
+    "level": "A2",
+    "title": {
+      "de": "Ein Paket verschicken",
+      "uk": "Надіслати посилку"
+    },
+    "image": "scenes/post.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Ich möchte dieses Paket nach München schicken.",
+        "uk": "Я хочу надіслати цю посилку до Мюнхена."
+      },
+      {
+        "speaker": "B",
+        "de": "Möchten Sie die Sendung verfolgen können?",
+        "uk": "Бажаєте мати змогу відстежувати відправлення?"
+      },
+      {
+        "speaker": "A",
+        "de": "Ja, bitte. Dann weiß ich, wann es ankommt.",
+        "uk": "Так, будь ласка. Тоді я знатиму, коли воно прибуде."
+      }
+    ],
+    "quiz": {
+      "question": "Wohin geht das Paket?",
+      "options": [
+        "Nach Mainz",
+        "Nach München",
+        "Nach Köln"
+      ],
+      "correctIndex": 1
+    }
+  },
+  {
+    "id": "town-hall",
+    "level": "B1",
+    "title": {
+      "de": "Einen Termin verschieben",
+      "uk": "Перенести зустріч"
+    },
+    "image": "scenes/town-hall.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Ich würde meinen Termin gern verschieben, weil ich am Dienstag arbeiten muss.",
+        "uk": "Мені хотілося б перенести зустріч, бо у вівторок я маю працювати."
+      },
+      {
+        "speaker": "B",
+        "de": "Ich könnte Ihnen Donnerstag um elf Uhr anbieten.",
+        "uk": "Я можу запропонувати вам четвер об одинадцятій."
+      },
+      {
+        "speaker": "A",
+        "de": "Das passt mir gut. Könnten Sie mir den Termin per E-Mail bestätigen?",
+        "uk": "Мені підходить. Чи могли б ви підтвердити зустріч електронною поштою?"
+      }
+    ],
+    "quiz": {
+      "question": "Warum wird der Termin verschoben?",
+      "options": [
+        "Wegen einer Reise",
+        "Wegen einer Krankheit",
+        "Wegen der Arbeit"
+      ],
+      "correctIndex": 2
+    }
+  },
+  {
+    "id": "interview",
+    "level": "B1",
+    "title": {
+      "de": "Im Vorstellungsgespräch",
+      "uk": "На співбесіді"
+    },
+    "image": "scenes/interview.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Welche Erfahrungen haben Sie im Verkauf gesammelt?",
+        "uk": "Який досвід ви здобули у сфері продажів?"
+      },
+      {
+        "speaker": "B",
+        "de": "Ich habe an der Kasse gearbeitet und Kunden beraten. Besonders gern habe ich neuen Kollegen geholfen.",
+        "uk": "Я працював на касі й консультував покупців. Особливо мені подобалося допомагати новим колегам."
+      },
+      {
+        "speaker": "A",
+        "de": "Könnten Sie uns dafür ein Beispiel nennen?",
+        "uk": "Чи могли б ви навести приклад?"
+      }
+    ],
+    "quiz": {
+      "question": "Was hat der Bewerber besonders gern gemacht?",
+      "options": [
+        "Neue Kollegen unterstützt",
+        "Waren bestellt",
+        "Kassen gezählt"
+      ],
+      "correctIndex": 0
+    }
+  },
+  {
+    "id": "library",
+    "level": "B1",
+    "title": {
+      "de": "In der Bibliothek",
+      "uk": "У бібліотеці"
+    },
+    "image": "scenes/library.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Kann ich die Leihfrist verlängern, obwohl das Buch schon morgen fällig ist?",
+        "uk": "Чи можу я подовжити термін користування книжкою, хоча її треба повернути вже завтра?"
+      },
+      {
+        "speaker": "B",
+        "de": "Ja, sofern niemand das Buch vorgemerkt hat. Ich sehe kurz nach.",
+        "uk": "Так, якщо ніхто її не забронював. Зараз перевірю."
+      },
+      {
+        "speaker": "A",
+        "de": "Danke. Ich brauche es noch für mein Referat.",
+        "uk": "Дякую. Вона мені ще потрібна для доповіді."
+      }
+    ],
+    "quiz": {
+      "question": "Wann ist eine Verlängerung möglich?",
+      "options": [
+        "Nur am Wochenende",
+        "Erst nach der Rückgabe",
+        "Wenn keine Vormerkung vorliegt"
+      ],
+      "correctIndex": 2
+    }
+  },
+  {
+    "id": "rain",
+    "level": "A1",
+    "title": {
+      "de": "Ein Regentag",
+      "uk": "Дощовий день"
+    },
+    "image": "scenes/rain.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Es regnet. Hast du einen Schirm dabei?",
+        "uk": "Дощить. У тебе є парасолька?"
+      },
+      {
+        "speaker": "B",
+        "de": "Ja, sogar zwei. Hier ist einer für dich.",
+        "uk": "Так, навіть дві. Ось одна для тебе."
+      },
+      {
+        "speaker": "A",
+        "de": "Danke! Gehen wir trotzdem in den Park?",
+        "uk": "Дякую! Усе одно підемо до парку?"
+      }
+    ],
+    "quiz": {
+      "question": "Wie viele Schirme hat die zweite Person dabei?",
+      "options": [
+        "Einen",
+        "Zwei",
+        "Keinen"
+      ],
+      "correctIndex": 1
+    }
+  },
+  {
+    "id": "project",
+    "level": "B2",
+    "title": {
+      "de": "Ein Projekt planen",
+      "uk": "Планування проєкту"
+    },
+    "image": "scenes/project.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Wenn wir den Entwurf bis Freitag abschließen wollen, müssen wir die Aufgaben neu verteilen.",
+        "uk": "Якщо ми хочемо завершити проєктний ескіз до п’ятниці, треба перерозподілити завдання."
+      },
+      {
+        "speaker": "B",
+        "de": "Ich könnte die Kosten berechnen, vorausgesetzt, ihr liefert mir heute noch die Maße.",
+        "uk": "Я міг би розрахувати витрати за умови, що ви сьогодні ж надасте мені розміри."
+      },
+      {
+        "speaker": "A",
+        "de": "Einverstanden. Die Maße bekommst du gleich nach der Besprechung.",
+        "uk": "Домовилися. Розміри отримаєш одразу після наради."
+      }
+    ],
+    "quiz": {
+      "question": "Wovon hängt die Kostenberechnung ab?",
+      "options": [
+        "Von einer zusätzlichen Sitzung am Freitag",
+        "Von der rechtzeitigen Angabe der Maße",
+        "Von der Einstellung neuer Mitarbeiter"
+      ],
+      "correctIndex": 1
+    }
+  },
+  {
+    "id": "debate",
+    "level": "C1",
+    "title": {
+      "de": "Eine These hinterfragen",
+      "uk": "Критичний розгляд тези"
+    },
+    "image": "scenes/debate.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Sie führen den Rückgang des Autoverkehrs auf die neuen Radwege zurück. Lässt sich dieser Zusammenhang tatsächlich belegen?",
+        "uk": "Ви пояснюєте зменшення автомобільного руху новими велодоріжками. Чи можна справді довести цей зв’язок?"
+      },
+      {
+        "speaker": "B",
+        "de": "Die Entwicklung legt das nahe. Allerdings wurden zeitgleich die Parkgebühren erhöht.",
+        "uk": "Така динаміка дає підстави це припустити. Проте водночас підвищили плату за паркування."
+      },
+      {
+        "speaker": "A",
+        "de": "Dann wäre es voreilig, den Effekt allein den Radwegen zuzuschreiben.",
+        "uk": "Тоді було б передчасно приписувати цей ефект лише велодоріжкам."
+      }
+    ],
+    "quiz": {
+      "question": "Welche Einschränkung wird geltend gemacht?",
+      "options": [
+        "Der Einfluss beider Maßnahmen lässt sich schwer trennen.",
+        "Es liegen überhaupt keine Verkehrsdaten vor.",
+        "Der Autoverkehr ist unverändert geblieben."
+      ],
+      "correctIndex": 0
+    }
+  },
+  {
+    "id": "energy",
+    "level": "B2",
+    "title": {
+      "de": "Energie vor Ort",
+      "uk": "Енергетика громади"
+    },
+    "image": "scenes/energy.webp",
+    "turns": [
+      {
+        "speaker": "A",
+        "de": "Die Gemeinde will weitere Solaranlagen errichten. Wie stehen Sie dazu?",
+        "uk": "Громада хоче встановити додаткові сонячні панелі. Як ви до цього ставитеся?"
+      },
+      {
+        "speaker": "B",
+        "de": "Grundsätzlich begrüße ich den Ausbau. Mir wäre aber wichtig, dass zunächst die Dächer öffentlicher Gebäude genutzt werden.",
+        "uk": "Загалом я підтримую розширення. Але для мене важливо, щоб спочатку використали дахи громадських будівель."
+      },
+      {
+        "speaker": "A",
+        "de": "So ließe sich vermeiden, dass zusätzliche Grünflächen verloren gehen.",
+        "uk": "Так можна було б уникнути втрати додаткових зелених зон."
+      }
+    ],
+    "quiz": {
+      "question": "Was wird vorgeschlagen?",
+      "options": [
+        "Den Ausbau vollständig zu stoppen",
+        "Zunächst auf Wiesen zu bauen",
+        "Zuerst vorhandene Dachflächen zu nutzen"
+      ],
+      "correctIndex": 2
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "A0",
+    "landmark": "Das Dorf",
+    "topic": "Перші слова",
+    "image": "levels/a0-village.webp",
+    "introductory": true,
+    "dialogues": [
+      "bakery",
+      "cafe",
+      "course"
+    ]
+  },
+  {
+    "id": "A1",
+    "landmark": "Köln",
+    "topic": "Побут і знайомства",
+    "image": "levels/a1-koeln.webp",
+    "introductory": false,
+    "dialogues": [
+      "supermarket",
+      "station",
+      "bus",
+      "directions",
+      "rain"
+    ]
+  },
+  {
+    "id": "A2",
+    "landmark": "Hamburg",
+    "topic": "Щоденні справи",
+    "image": "levels/a2-hamburg.webp",
+    "introductory": false,
+    "dialogues": [
+      "doctor",
+      "pharmacy",
+      "apartment",
+      "post"
+    ]
+  },
+  {
+    "id": "B1",
+    "landmark": "Berlin",
+    "topic": "Самостійне спілкування",
+    "image": "levels/b1-berlin.webp",
+    "introductory": false,
+    "dialogues": [
+      "town-hall",
+      "interview",
+      "library"
+    ]
+  },
+  {
+    "id": "B2",
+    "landmark": "Die Alpen",
+    "topic": "Аргументація",
+    "image": "levels/b2-alps.webp",
+    "introductory": false,
+    "dialogues": [
+      "project",
+      "energy"
+    ]
+  },
+  {
+    "id": "C1",
+    "landmark": "Frankfurt am Main",
+    "topic": "Нюанси мови",
+    "image": "levels/c1-frankfurt.webp",
+    "introductory": false,
+    "dialogues": [
+      "debate"
+    ]
+  }
+]

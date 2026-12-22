@@ -1,0 +1,164 @@
+[
+  {
+    "id": "welcome",
+    "label": "Вітання",
+    "de": "Hallo! Schön, dass du da bist.",
+    "uk": "Привіт! Радий тебе бачити.",
+    "image": "mascot/welcome.webp",
+    "png": "mascot/welcome.png",
+    "animation": "motion/panda-loading.gif"
+  },
+  {
+    "id": "journey",
+    "label": "Початок курсу",
+    "de": "Bist du bereit?",
+    "uk": "Готові почати?",
+    "image": "mascot/journey.webp",
+    "png": "mascot/journey.png",
+    "animation": null
+  },
+  {
+    "id": "reading",
+    "label": "Читання",
+    "de": "Lies den Text in Ruhe.",
+    "uk": "Прочитай текст без поспіху.",
+    "image": "mascot/reading.webp",
+    "png": "mascot/reading.png",
+    "animation": null
+  },
+  {
+    "id": "listening",
+    "label": "Аудіювання",
+    "de": "Hör genau zu.",
+    "uk": "Слухай уважно.",
+    "image": "mascot/listening.webp",
+    "png": "mascot/listening.png",
+    "animation": "motion/panda-listening.gif"
+  },
+  {
+    "id": "speaking",
+    "label": "Вимова",
+    "de": "Sprich mir nach.",
+    "uk": "Повторюй за мною.",
+    "image": "mascot/speaking.webp",
+    "png": "mascot/speaking.png",
+    "animation": "motion/panda-speaking.gif"
+  },
+  {
+    "id": "writing",
+    "label": "Письмо",
+    "de": "Schreib einen ganzen Satz.",
+    "uk": "Напиши повне речення.",
+    "image": "mascot/writing.webp",
+    "png": "mascot/writing.png",
+    "animation": null
+  },
+  {
+    "id": "thinking",
+    "label": "Підказка",
+    "de": "Brauchst du einen Tipp?",
+    "uk": "Потрібна підказка?",
+    "image": "mascot/thinking.webp",
+    "png": "mascot/thinking.png",
+    "animation": null
+  },
+  {
+    "id": "joy",
+    "label": "Правильна відповідь",
+    "de": "Genau richtig!",
+    "uk": "Саме так!",
+    "image": "mascot/joy.webp",
+    "png": "mascot/joy.png",
+    "animation": "motion/panda-joy.gif"
+  },
+  {
+    "id": "support",
+    "label": "Ще одна спроба",
+    "de": "Versuch es noch einmal.",
+    "uk": "Спробуй ще раз.",
+    "image": "mascot/support.webp",
+    "png": "mascot/support.png",
+    "animation": null
+  },
+  {
+    "id": "trophy",
+    "label": "Урок завершено",
+    "de": "Geschafft!",
+    "uk": "Вийшло!",
+    "image": "mascot/trophy.webp",
+    "png": "mascot/trophy.png",
+    "animation": null
+  },
+  {
+    "id": "graduate",
+    "label": "Рівень пройдено",
+    "de": "Du hast die Prüfung bestanden!",
+    "uk": "Іспит складено!",
+    "image": "mascot/graduate.webp",
+    "png": "mascot/graduate.png",
+    "animation": null
+  },
+  {
+    "id": "teacher",
+    "label": "Граматика",
+    "de": "Schau dir das Beispiel an.",
+    "uk": "Розглянь приклад.",
+    "image": "mascot/teacher.webp",
+    "png": "mascot/teacher.png",
+    "animation": null
+  },
+  {
+    "id": "search",
+    "label": "Пошук у словнику",
+    "de": "Welches Wort suchst du?",
+    "uk": "Яке слово ти шукаєш?",
+    "image": "mascot/search.webp",
+    "png": "mascot/search.png",
+    "animation": null
+  },
+  {
+    "id": "timer",
+    "label": "Час іспиту",
+    "de": "Achte auf die Zeit.",
+    "uk": "Стеж за часом.",
+    "image": "mascot/timer.webp",
+    "png": "mascot/timer.png",
+    "animation": null
+  },
+  {
+    "id": "market",
+    "label": "Покупки",
+    "de": "Was steht auf deiner Einkaufsliste?",
+    "uk": "Що у твоєму списку покупок?",
+    "image": "mascot/market.webp",
+    "png": "mascot/market.png",
+    "animation": null
+  },
+  {
+    "id": "phone",
+    "label": "Навчання з телефона",
+    "de": "Wiederholen wir ein paar Wörter?",
+    "uk": "Повторімо кілька слів?",
+    "image": "mascot/phone.webp",
+    "png": "mascot/phone.png",
+    "animation": null
+  },
+  {
+    "id": "laptop",
+    "label": "Вступний тест",
+    "de": "Finden wir dein Niveau heraus!",
+    "uk": "Визначмо твій рівень!",
+    "image": "mascot/laptop.webp",
+    "png": "mascot/laptop.png",
+    "animation": null
+  },
+  {
+    "id": "rest",
+    "label": "Перерва",
+    "de": "Zeit für eine Pause.",
+    "uk": "Час на перерву.",
+    "image": "mascot/rest.webp",
+    "png": "mascot/rest.png",
+    "animation": null
+  }
+]
